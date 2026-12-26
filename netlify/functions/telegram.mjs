@@ -29,6 +29,11 @@ export default async (request) => {
       console.error(error.message);
       return page("Telegram did not accept the bot token. Check TELEGRAM_BOT_TOKEN in Netlify.", 502);
     }
+    if (settings().github)
+      about += await drafts().then(
+        (list) => `\nGitHub key: works, drafts waiting: ${list.length}`,
+        (error) => `\nGitHub key: does not work. ${error.message}`
+      );
     return page(`${missing.length ? `The bot is connected. Still missing in Netlify: ${missing.join(", ")}.` : "The bot is connected and ready."}\n\n${about}`);
   }
   if (request.method !== "POST" || !fromTelegram(request)) return page("Not allowed.", 401);
