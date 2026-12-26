@@ -1,6 +1,6 @@
 // Receives messages from Telegram. Open /api/telegram in a browser to connect
 // the bot to this site; it is safe to do that as often as you like.
-import { SITE, connect, drafts, draftsMessage, fromTelegram, missingSettings, publish, readCommand, readDrafts, say, settings } from "../lib/bot.mjs";
+import { SITE, connect, drafts, draftsMessage, fromTelegram, missingSettings, publish, readCommand, readDrafts, say, settings, telegram } from "../lib/bot.mjs";
 
 const page = (text, status = 200) =>
   new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -13,17 +13,28 @@ export default async (request) => {
     if (missing.includes("TELEGRAM_BOT_TOKEN")) return page("Not connected. TELEGRAM_BOT_TOKEN is missing in Netlify.", 503);
     const { origin } = new URL(request.url);
     if (origin !== SITE && !OURS.test(origin)) return page("Open this on thinkinggravity.com.", 400);
+    let about;
     try {
+      // read before connecting again, which clears the last error
+      const hook = await telegram("getWebhookInfo", {});
+      const { username } = await telegram("getMe", {});
+      about = [
+        `Bot: @${username}`,
+        `Was connected to: ${hook.url || "nothing"}`,
+        `Messages waiting: ${hook.pending_update_count}`,
+        `Last error from Telegram: ${hook.last_error_message || "none"}${hook.last_error_date ? ` at ${new Date(hook.last_error_date * 1000).toISOString()}` : ""}`,
+      ].join("\n");
       await connect(origin);
     } catch (error) {
       console.error(error.message);
       return page("Telegram did not accept the bot token. Check TELEGRAM_BOT_TOKEN in Netlify.", 502);
     }
-    return page(missing.length ? `The bot is connected. Still missing in Netlify: ${missing.join(", ")}.` : "The bot is connected and ready.");
+    return page(`${missing.length ? `The bot is connected. Still missing in Netlify: ${missing.join(", ")}.` : "The bot is connected and ready."}\n\n${about}`);
   }
   if (request.method !== "POST" || !fromTelegram(request)) return page("Not allowed.", 401);
 
   const { message } = await request.json().catch(() => ({}));
+  console.log(`Message received: ${message ? `${message.chat?.type}, text ${Boolean(message.text)}` : "none"}`);
   if (message?.text && message.from && !message.from.is_bot)
     try {
       await answer(message);
