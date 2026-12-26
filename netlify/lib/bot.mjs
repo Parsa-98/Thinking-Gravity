@@ -123,7 +123,8 @@ async function previewReady(draft) {
 
 const alreadySent = async (draft) =>
   (await github(`/issues/${draft.number}/comments?per_page=100`)).some((c) =>
-    c.body.startsWith(`${SENT} ${draft.sha}`)
+    // the repository is public, so only the owner's own note counts
+    c.author_association === "OWNER" && c.body.startsWith(`${SENT} ${draft.sha}`)
   );
 
 /* ------------------------------------------------------------ messages */
