@@ -1189,6 +1189,7 @@ const paths = [
     let armed = false;
     let guideStarted = 0;
     let lastWheel = 0;
+    let guideScroll = 0; // how far the visitor has scrolled on since the walk began
 
     // ------------------------------------------------------------ loading
     let blueLoaded = false;
@@ -1273,8 +1274,16 @@ const paths = [
         const gap = now - lastWheel;
         lastWheel = now;
         if (guiding) {
-          // A fresh scroll gesture (not the tail of the one that started the walk) skips it.
-          if (e.deltaY > 0 && gap > 220 && now - guideStarted > 450) { skip(); return; }
+          // Scrolling on skips the walk and carries on to the next section: a fresh
+          // scroll gesture skips at once, and so does a scroll that simply keeps going
+          // (a trackpad or smooth wheel never pauses between gestures). Only the short
+          // tail of the scroll that started the walk is held back.
+          if (e.deltaY > 0 && now - guideStarted > 450) {
+            if (gap > 220) { skip(); return; }
+            const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+            guideScroll += px;
+            if (guideScroll > 120) { skip(); return; }
+          }
           e.preventDefault();
           return;
         }
@@ -1358,6 +1367,7 @@ const paths = [
       guiding = true;
       armed = false;
       guideStarted = performance.now();
+      guideScroll = 0;
       keys.clear();
       target.setAttribute("opacity", "0");
       root.classList.add("is-guiding", "has-moved");
