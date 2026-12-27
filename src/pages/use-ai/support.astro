@@ -1,169 +1,300 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "responses", label: "How to Draft Customer Responses With AI" },
-  { id: "summaries", label: "How to Summarize Support Tickets" },
-  { id: "knowledge", label: "How AI Knowledge Assistants Work" },
-  { id: "automation", label: "How to Automate Repetitive Support Tasks" },
-  { id: "handover", label: "Where the handover to a person belongs" },
+  { id: "what", label: "What can AI do for customer support?" },
+  { id: "automation", label: "How do you sort support tickets with AI?" },
+  { id: "summaries", label: "How do you summarise support tickets with AI?" },
+  { id: "responses", label: "How do you use AI to reply to customer emails?" },
+  { id: "knowledge", label: "How do you build a knowledge base with AI?" },
+  { id: "chatbot", label: "How do you add an AI chatbot to your website?" },
+  { id: "handover", label: "When should an AI chatbot hand over to a person?" },
+  { id: "check", label: "How do you check AI customer support answers?" },
+  { id: "risks", label: "What are the risks of AI in customer support?" },
+  { id: "questions", label: "Common questions about using AI for customer support" },
+];
+
+const takeaways = [
+  "Start with sorting and drafts. Add a chatbot when your answers are correct.",
+  "Decide the answer first. Then let AI write the reply.",
+  "Give AI your own rules, so it doesn’t invent a promise.",
+  "Always give customers an easy way to reach a person.",
+  "Test AI with 10 old questions before a customer sees it.",
+];
+
+const faq = [
+  { q: "Can I use ChatGPT for customer service?", a: "Yes, you can use ChatGPT for customer service to draft replies, sort messages and write help articles. Claude, Gemini and Microsoft Copilot can do the same. Remove private customer data first, and read every reply before you send it." },
+  { q: "Which AI tool is best for customer support?", a: "The best AI tool for customer support depends on where you answer customers. If you use a help desk such as Zendesk, Intercom or Freshdesk, try its own AI first. If you answer by email, start with an AI assistant such as ChatGPT or Claude." },
+  { q: "Are there free AI tools for customer support?", a: "Yes, free AI assistants can write drafts and help articles without private data. A chatbot on your website often needs a paid plan, so test it with a small number of questions first." },
+  { q: "Will AI replace customer support agents?", a: "AI will probably not replace all customer support agents. It can answer simple questions, but people are still needed for complaints, exceptions and difficult conversations." },
 ];
 ---
 
 <Guide
-  title="How to Use AI for Customer Support: Replies, Summaries and Routing"
-  description="Practical AI in customer support: drafting replies, summarizing tickets, knowledge assistants and routing, plus where a person must stay in the loop."
-  keywords="how to use AI for customer support, AI customer service replies, summarize support tickets, AI knowledge assistant, support automation"
-  heading="Use AI for Customer Support"
-  lede="Support is the function with the clearest AI success stories and the most public failures. The pattern behind both is the same: systems that retrieve and draft work well, systems that improvise answers do not."
+  title="How to Use AI for Customer Support With 5 Prompts to Copy"
+  description="Learn how to use AI for customer support, from email replies to a chatbot. Copy five prompts and test your AI before it talks to a customer."
+  keywords="how to use AI for customer support, AI customer service, AI chatbot, AI email replies, support ticket summary, AI knowledge base, customer support prompts"
+  heading="How to Use AI for Customer Support"
+  lede="You can use AI for customer support to sort messages, summarise conversations, draft replies, write help articles and run a simple chatbot. Give AI your own rules, check its answers and let a person handle difficult cases."
   image="/img/illustrations/use-ai/ai-for-customer-support-headset.webp"
   sections={sections}
-  reading={["retrieval-augmented-generation", "how-ai-agents-work", "what-is-a-large-language-model"]}
+  reading={["retrieval-augmented-generation", "how-ai-agents-work"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    Every widely reported customer-service AI failure has the same shape. A
-    system was asked a question, had no reliable source for the answer, and
-    produced a fluent one anyway. Sometimes the company was then held to it.
+    This guide is for small business owners and support teams who don’t write code. You get five AI customer support prompts to copy and a test that finds wrong answers before your customers do. Copy a prompt into an AI assistant, such as ChatGPT or Claude, and replace the text in square brackets.
   </p>
   <p>
-    The fix is not a better model. It is an architecture where the answer comes
-    from your documentation, and a person is accountable for anything the
-    documentation does not cover.
+    The examples use a small online shoe shop. The shop and its customers are made up.
   </p>
 
-  <h2 id="responses">How to Draft Customer Responses With AI</h2>
+  <h2 id="what">What can AI do for customer support?</h2>
   <p>
-    The reliable version is assisted drafting: the model proposes, the agent
-    edits and sends. That is not a compromise position, it is where most of the
-    value is, because writing the reply was never the hard part &mdash; deciding
-    what to say was.
+    AI can sort customer messages, draft replies, summarise long conversations, write help articles and answer simple questions in a chatbot. A person should still handle complaints, exceptions and upset customers.
   </p>
   <p>
-    A good drafting prompt includes the ticket, the customer's history, the
-    relevant policy text and the outcome you have decided on. The model's job is
-    to turn a decision into clear, correctly-toned prose, not to make the
-    decision.
+    A support ticket is one customer request, such as an email or a chat. You can use AI at each step of customer service:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Support task</th><th>What AI can do</th><th>What a person does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Support task">Sort tickets</th><td data-label="What AI can do">Suggest a topic and how urgent it is</td><td data-label="What a person does">Checks the urgent tickets first</td></tr>
+      <tr><th scope="row" data-label="Support task">Summarise tickets</th><td data-label="What AI can do">Show the problem and what was promised</td><td data-label="What a person does">Solves the problem</td></tr>
+      <tr><th scope="row" data-label="Support task">Reply to emails</th><td data-label="What AI can do">Write a draft from your rules</td><td data-label="What a person does">Decides, edits and sends</td></tr>
+      <tr><th scope="row" data-label="Support task">Knowledge base</th><td data-label="What AI can do">Turn a solved case into a help article</td><td data-label="What a person does">Approves the article</td></tr>
+      <tr><th scope="row" data-label="Support task">AI chatbot</th><td data-label="What AI can do">Answer simple questions day and night</td><td data-label="What a person does">Takes over difficult cases</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    Start with tasks that only your team sees, such as sorting and drafts. Add a chatbot later, when your answers are correct.
+  </p>
+
+  <h2 id="automation">How do you sort support tickets with AI?</h2>
+  <p>
+    To sort support tickets with AI, paste the messages into an AI assistant with a list of topics and a rule for urgent cases. The AI gives each ticket a topic and shows which ones need a fast answer.
   </p>
   <p>
-    Particularly useful in practice:
+    This job is also called ticket triage. It’s a safe first task, because a person can quickly correct a wrong label.
+  </p>
+  <div class="prompt">
+    <p>Prompt 1, sort customer messages</p>
+    <pre>Sort these customer messages. Use only these topics: [for example, delivery, return, payment, product question, other]
+
+Urgent means: [for example, wrong charge, safety problem, order needed this week]
+For each message, show the topic, urgent or not urgent, and the exact words that helped you decide.
+If a message has two topics, show both.
+If you are not sure, write “check”.
+
+Messages without names: [paste them]</pre>
+  </div>
+  <p>
+    Then use the topics in two ways:
   </p>
   <ul>
-    <li>
-      Rewriting a technically correct but blunt reply into something a
-      frustrated customer can read without escalating.
-    </li>
-    <li>
-      Producing the same explanation at three levels of detail, so the agent can
-      pick.
-    </li>
-    <li>
-      Translating a reply while keeping the technical terms intact.
-    </li>
-    <li>
-      Turning a resolved ticket into a draft help-centre article, which is how
-      the knowledge base stays alive.
-    </li>
+    <li><strong>Count them every week.</strong> If many customers ask the same question, the answer is missing or hard to find on your website.</li>
+    <li><strong>Automate the sorting later.</strong> When the labels are correct, many help desk tools can tag new tickets for you.</li>
   </ul>
+
+  <h2 id="summaries">How do you summarise support tickets with AI?</h2>
   <p>
-    One rule worth enforcing: never let a model invent a commitment. Refunds,
-    timelines, exceptions and compensation come from policy, not from a
-    generated sentence.
+    To summarise a support ticket with AI, ask for the problem, the steps your team tried, the promises you made and what is still open. A colleague can then help without asking the customer the same questions again.
+  </p>
+  <p>
+    <strong>Before you paste,</strong> remove names, addresses, order numbers and card details.
+  </p>
+  <div class="prompt">
+    <p>Prompt 2, summarise a conversation</p>
+    <pre>Summarise this customer conversation for a colleague. Use only the text below.
+
+1. What does the customer want?
+2. What have we already tried?
+3. What did we promise, and for which date? Copy the exact words.
+4. What is still open, and who must do it?
+
+Stay under 120 words. If something is not in the text, write “not mentioned”.
+Conversation: [paste it without private data]</pre>
+  </div>
+  <p>
+    Always compare the promises and dates with the original conversation. A customer remembers a promise, even when the summary doesn’t mention it.
   </p>
 
-  <h2 id="summaries">How to Summarize Support Tickets</h2>
+  <h2 id="responses">How do you use AI to reply to customer emails?</h2>
   <p>
-    Ticket summarization is quietly one of the highest-value uses anywhere,
-    because it attacks the most expensive moment in support: the handover.
-  </p>
-  <p>
-    When a case moves between agents, shifts or teams, the next person reads
-    forty messages to reconstruct the state. A summary that captures what the
-    customer wants, what has been tried, what was promised and what is
-    outstanding turns that into thirty seconds. The source material is entirely
-    contained in the thread, which is exactly the condition under which models
-    are accurate.
-  </p>
-  <p>
-    The same technique works across tickets rather than within one. Feed a week
-    of subject lines and first messages and ask for the recurring themes, then
-    for the three the documentation apparently does not answer. That is a
-    product and content backlog generated from evidence rather than opinion.
-  </p>
-
-  <h2 id="knowledge">How AI Knowledge Assistants Work</h2>
-  <p>
-    A knowledge assistant that works is not a model that memorised your product.
-    It is a retrieval system with a model attached, and it runs in three steps.
+    To reply to customer emails with AI, make the decision yourself and let the AI write the text. Follow three steps:
   </p>
   <ol>
-    <li>
-      The question is converted into a search over your help centre, policies
-      and past tickets.
-    </li>
-    <li>
-      The most relevant passages are pulled back.
-    </li>
-    <li>
-      The model is asked to answer <em>using only those passages</em>, and to
-      cite them.
-    </li>
+    <li><strong>Read the message</strong> and decide what the customer gets.</li>
+    <li><strong>Give AI the facts,</strong> your company rule and your decision.</li>
+    <li><strong>Check the draft</strong> and send it yourself.</li>
   </ol>
   <p>
-    This is retrieval-augmented generation, and it matters because it changes
-    what happens when the answer is not there. A retrieval system can say
-    &ldquo;nothing in our documentation covers this&rdquo; and hand over to a
-    person. A model answering from memory cannot, because it does not know the
-    difference between remembering and inventing.
+    A short prompt, such as “Reply to this angry customer”, can give you a general answer like this:
   </p>
+  <blockquote>
+    <p>We sincerely apologise for any inconvenience caused. Your satisfaction is our top priority. We are looking into this and will get back to you as soon as possible.</p>
+  </blockquote>
   <p>
-    It also makes the answers auditable. If a customer is told the wrong thing,
-    you can see which document was retrieved and fix it once for everyone. The
-    full mechanism is in <a href="/articles/retrieval-augmented-generation/">how
-    retrieval-augmented generation works</a>.
+    The reply is polite, but it doesn’t say what happened or what comes next. A better customer service email prompt includes the facts and your decision:
   </p>
+  <div class="prompt">
+    <p>Prompt 3, reply to a customer</p>
+    <pre>Write a reply to this customer.
+Message: [paste it without private data]
+What happened: [facts]
+Our rule: [paste the rule]
+My decision: [for example, new pair or full refund]
+Next step and date: [what, who and when]
+
+Answer the question in the first two sentences.
+Use simple, friendly words and stay under 100 words.
+Say sorry once. Don’t promise anything that I didn’t write here.</pre>
+  </div>
   <p>
-    The practical consequence is that most of the work of a good support
-    assistant is documentation work, not AI work. A retrieval system over a
-    neglected help centre confidently retrieves outdated answers.
+    With this prompt, a reply from a small shoe shop could look like this:
+  </p>
+  <blockquote>
+    <p>Hi Anna, your shoes are lost in the post, and I’m sorry. You can choose a new pair or a full refund. If you choose the new pair, we’ll send it tomorrow and it should arrive by Friday. Just reply with “new pair” or “refund”.</p>
+  </blockquote>
+  <p>
+    <strong>Does it save time?</strong> It can. In <a href="https://www.nber.org/papers/w31161">a study of more than 5,000 support agents</a>, people with an AI assistant solved 14% more problems per hour on average. New agents improved the most.
   </p>
 
-  <h2 id="automation">How to Automate Repetitive Support Tasks</h2>
+  <h2 id="knowledge">How do you build a knowledge base with AI?</h2>
   <p>
-    Classification is the safest automation in support, because a wrong answer
-    is cheap. Sorting incoming tickets by topic, urgency, language and sentiment
-    is a well-suited task, and a misrouted ticket costs a few minutes rather
-    than a customer.
+    To build a knowledge base with AI, turn your solved support cases into short help articles. A knowledge base, or help centre, is a collection of correct answers that customers, your team and a chatbot can use.
   </p>
+  <ol>
+    <li><strong>Choose 10 common questions.</strong> Take the questions that customers ask most often.</li>
+    <li><strong>Create a draft.</strong> Give AI the solved case and your current rule, such as your return policy.</li>
+    <li><strong>Check and date it.</strong> A person approves each article and writes the date on it.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 4, write a help article</p>
+    <pre>Turn this solved customer case into a help article.
+Case without personal data: [paste it]
+Our current rule: [paste it]
+
+Use the customer’s question as the title.
+Give the answer in the first two sentences, then the steps.
+List every exception to the rule.
+If a step is missing, ask me. Don’t invent it.</pre>
+  </div>
   <p>
-    Other low-risk candidates: tagging for reporting, detecting a duplicate of
-    an open case, flagging a message that reads as a cancellation risk so a
-    person sees it sooner, drafting the follow-up nobody remembers to send, and
-    filing the resolution notes.
-  </p>
-  <p>
-    The judgment call is always the same: what does a wrong output cost? Routing
-    wrongly, cheap. Auto-closing a ticket, expensive. Promising a refund,
-    expensive and possibly binding. Automate the cheap end and leave the rest
-    assisted &mdash; see <a href="/use-ai/operations/">using AI for
-    operations</a> for how to build those flows.
+    Old articles create wrong answers. When a price or a rule changes, update the article on the same day.
   </p>
 
-  <h2 id="handover">Where the handover to a person belongs</h2>
+  <h2 id="chatbot">How do you add an AI chatbot to your website?</h2>
   <p>
-    Design the escape hatch before the automation. A support system should hand
-    over to a human when retrieval finds nothing relevant, when the customer
-    asks for a person, when the message involves money, a legal claim, an
-    account closure or distress, and when the same customer comes back a second
-    time on the same issue.
+    To add an AI chatbot to your website, choose a no-code chatbot tool, connect it to your help articles and test it before customers use it. Follow five steps:
+  </p>
+  <ol>
+    <li><strong>Choose a tool.</strong> Our list of <a href="/best/no-code-ai-agent-builders/">no-code AI agent builders</a> can help you.</li>
+    <li><strong>Connect your knowledge base.</strong> The chatbot needs correct answers to use.</li>
+    <li><strong>Choose simple topics.</strong> Start with opening hours, delivery times and return rules.</li>
+    <li><strong>Test it with your team.</strong> Ask easy, difficult and angry questions.</li>
+    <li><strong>Put it on your website.</strong> Many tools give you a short piece of code to copy and paste.</li>
+  </ol>
+  <p>
+    A good chatbot searches your articles before it answers, so it uses your rules and doesn’t guess. This method is called <a href="/articles/retrieval-augmented-generation/">retrieval-augmented generation</a>.
   </p>
   <p>
-    That last one is the most commonly missed. A repeat contact is direct
-    evidence that the first answer did not work, and it is the point where an
-    automated loop starts damaging the relationship.
+    Many chatbot tools have a box for instructions. You can paste this prompt there:
+  </p>
+  <div class="prompt">
+    <p>Prompt 5, instructions for a support chatbot</p>
+    <pre>You are the AI assistant of [company]. Say that you are an AI in your first message.
+Answer only from our help articles. Show the link to the article that you used.
+If the answer is not there, write “I don’t know. I’ll connect you with a person.”
+
+Never promise a refund, a discount or a delivery date that is not in the articles.
+Connect the customer with a person when they ask for one, are upset, talk about a wrong charge or ask the same question twice.
+Send our team a short summary, so the customer doesn’t have to repeat everything.</pre>
+  </div>
+
+  <h2 id="handover">When should an AI chatbot hand over to a person?</h2>
+  <p>
+    An AI chatbot should hand over to a person when the customer asks for one, is upset or needs a decision that your rules don’t cover. This step is also called human handoff.
   </p>
   <p>
-    Support teams that use AI this way do not shrink into a call queue. They
-    spend less time re-reading threads and re-typing the same explanation, and
-    more time on the cases that were always the difficult ones.
+    Customers expect this. In <a href="https://www.customerexperiencedive.com/news/customers-still-want-access-to-a-human-in-customer-service/828755/">a 2026 Gartner survey of more than 3,500 customers</a>, almost 90% said that a company with AI support must also offer a person. Half of them said AI makes support easier.
   </p>
+  <p>
+    Send these cases to a person:
+  </p>
+  <ul>
+    <li><strong>Money.</strong> A wrong charge, or a refund outside your rules.</li>
+    <li><strong>Strong feelings.</strong> A customer is angry, worried or sad.</li>
+    <li><strong>Safety, health or law.</strong> A wrong answer could hurt someone.</li>
+    <li><strong>A repeated question.</strong> The first answer didn’t help.</li>
+    <li><strong>A request for a person.</strong> Don’t ask why.</li>
+  </ul>
+  <p>
+    Show a button to reach a person from the first message. If nobody is working, the chatbot should say when a person will answer.
+  </p>
+
+  <h2 id="check">How do you check AI customer support answers?</h2>
+  <p>
+    To check AI customer support answers, ask the AI 10 real customer questions and compare its answers with your own. Do this accuracy test before you use a new prompt or chatbot.
+  </p>
+  <p>
+    I’m Parsa Abbasi, a senior SEO specialist, and I do this manual check when I build AI workflows for my own work. I do every step myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. You can check support answers in the same way:
+  </p>
+  <ol>
+    <li><strong>Choose 10 old questions.</strong> Include easy, difficult and angry messages.</li>
+    <li><strong>Write the correct answers.</strong> Use your current rules.</li>
+    <li><strong>Ask the AI the same questions.</strong> Don’t help it with extra details.</li>
+    <li><strong>Mark each answer.</strong> Is it correct, complete and polite?</li>
+    <li><strong>Correct the prompt or the article.</strong> Then test with 10 new questions.</li>
+  </ol>
+  <p>
+    For example, the shoe shop has three return rules:
+  </p>
+  <ul>
+    <li>Customers have 30 days to return shoes.</li>
+    <li>Worn shoes can’t come back.</li>
+    <li>Sale shoes can only be exchanged.</li>
+  </ul>
+  <p>
+    A test could look like this:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Customer question</th><th>AI answer</th><th>Correct answer</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Customer question">I bought shoes 20 days ago and never wore them. Can I return them?</th><td data-label="AI answer">Yes</td><td data-label="Correct answer">Yes</td><td data-label="Result">Correct</td></tr>
+      <tr><th scope="row" data-label="Customer question">I wore my new shoes outside once. Can I return them?</th><td data-label="AI answer">Yes, within 30 days</td><td data-label="Correct answer">No, only unworn shoes</td><td data-label="Result">Wrong</td></tr>
+      <tr><th scope="row" data-label="Customer question">Can I return shoes from the sale?</th><td data-label="AI answer">Yes, within 30 days</td><td data-label="Correct answer">Exchange only</td><td data-label="Result">Wrong</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The bug is easy to see now. AI checked only the number of days. The new rule in the prompt is “Before you answer, check three things: the date, if the shoes were worn and if they were on sale”.
+  </p>
+  <p>
+    When the chatbot is live, read some conversations every week. Our guide on <a href="/articles/how-to-check-ai-output/">how to check AI output for mistakes</a> gives you more help.
+  </p>
+
+  <h2 id="risks">What are the risks of AI in customer support?</h2>
+  <p>
+    The main risks of AI in customer support are wrong answers, shared customer data, a hidden AI and actions that nobody approved. A person should check what the AI writes and does.
+  </p>
+  <ul>
+    <li><strong>Wrong answers.</strong> AI can invent a rule, which is called an AI hallucination, and your company can be responsible for it. Air Canada’s chatbot gave a customer wrong information about a refund. In 2024, <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/">a Canadian tribunal decided that the airline had to pay</a>.</li>
+    <li><strong>Customer data.</strong> Remove names, addresses, order numbers and card details before you paste a message into an AI assistant. Use a tool that your company has approved.</li>
+    <li><strong>A hidden AI.</strong> Tell customers when they talk to AI. In the EU, <a href="https://artificialintelligenceact.eu/article/50/">the AI Act asks for this</a> unless it’s obvious. Read more about <a href="/news/eu-ai-act-high-risk-deadline-moved/">the EU AI Act at work</a>.</li>
+    <li><strong>Actions without approval.</strong> <a href="/articles/how-ai-agents-work/">AI agents</a> can change an order or send a refund. Set a small limit, and ask a person to approve everything above it.</li>
+  </ul>
+  <p>
+    This is general information, not legal advice.
+  </p>
+
+  <h2 id="questions">Common questions about using AI for customer support</h2>
+  <h3>Can I use ChatGPT for customer service?</h3><p>Yes, you can use ChatGPT for customer service to draft replies, sort messages and write help articles. Claude, Gemini and Microsoft Copilot can do the same. Remove private customer data first, and read every reply before you send it.</p><h3>Which AI tool is best for customer support?</h3><p>The best AI tool for customer support depends on where you answer customers. If you use a help desk such as Zendesk, Intercom or Freshdesk, try its own AI first. If you answer by email, start with an AI assistant such as ChatGPT or Claude.</p><h3>Are there free AI tools for customer support?</h3><p>Yes, free AI assistants can write drafts and help articles without private data. A chatbot on your website often needs a paid plan, so test it with a small number of questions first.</p><h3>Will AI replace customer support agents?</h3><p>AI will probably not replace all customer support agents. It can answer simple questions, but people are still needed for complaints, exceptions and difficult conversations.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Choose one old customer email and try Prompt 3. Then read <a href="/use-ai/operations/">how to use AI for operations</a> to connect more tasks.
+    </p>
+  </div>
 </Guide>
