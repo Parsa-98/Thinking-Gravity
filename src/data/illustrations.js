@@ -31,6 +31,7 @@ export const illustrations = {
   "/img/illustrations/news/claude-opus-5-thinking-profile.webp": "Profile of a head filled with red arcs facing a yellow sun, an illustration of an AI model that thinks before it answers",
   "/img/illustrations/news/eu-ai-act-deadline-calendar.webp": "Calendar page inside a ring of gold European stars, an illustration of the EU AI Act deadline",
   "/img/illustrations/news/prompt-injection-envelope-through-the-gate.webp": "Envelope marked with a red arrow slipping through an open iron gate, an illustration of a prompt injection attack on an AI agent",
+  "/img/illustrations/news/turn-off-ai-overviews-light-switch.webp": "Big red wall switch turned down beside an unlit bulb and a window where a traveller with a red umbrella walks along a winding path, an illustration of turning off Google AI Overviews",
   "/img/illustrations/shared/thinking-gravity-newsletter-envelope.webp": "Sealed envelope flying over green hills along a dotted path, the Thinking Gravity newsletter",
   "/img/illustrations/use-ai/ai-for-customer-support-headset.webp": "Support agent wearing a headset beside two speech bubbles, an illustration of AI for customer support",
   "/img/illustrations/use-ai/ai-for-everyday-life-kitchen-table.webp": "Kitchen table with a paper bag of groceries, fruit bowl and house keys, an illustration of using AI in everyday life",
