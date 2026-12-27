@@ -152,7 +152,7 @@ schema: [{"@type": "Article", "headline": "Best LLMs in 2027, Ranked by Performa
 
 <p>Both need a paid plan. For free, Claude Sonnet 5.6 has 1,509 and Gemini Helium has 1,504. The free ChatGPT model has 1,406.</p>
 
-<p><strong>Weak point.</strong> The test is about creative writing, not company reports. Give the AI one sample of your own writing first. Our guide shows <a href="/use-ai/create/">how to write and create content with AI</a>.</p>
+<p><strong>Weak point.</strong> The test is about creative writing, not company reports. Give the AI one sample of your own writing first. Our guide shows <a href="/use-ai/marketing/">how to write and create content with AI</a>.</p>
 
 <h3>Best AI for PDFs and long documents</h3>
 

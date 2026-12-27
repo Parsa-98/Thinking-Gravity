@@ -62,9 +62,9 @@ export const practical = [
   },
   {
     id: "create",
-    title: "Create More",
-    desc: "Turn ideas into writing, images, presentations, plans and creative projects.",
-    href: "/use-ai/create/",
+    title: "Create Images",
+    desc: "Make better pictures with AI: prompts to copy, fixes step by step and checks for hands, text and logos.",
+    href: "/use-ai/create-images/",
   },
   {
     id: "everyday",

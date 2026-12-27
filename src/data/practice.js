@@ -5,7 +5,7 @@ export const practice = {
   "what-is-artificial-intelligence": "/use-ai/work/",
   "what-is-machine-learning": "/use-ai/learn/",
   "what-are-neural-networks": "/use-ai/learn/",
-  "what-is-generative-ai": "/use-ai/create/",
+  "what-is-generative-ai": "/use-ai/create-images/",
   "what-is-agi": "/articles/how-to-check-ai-output/",
   "what-is-a-large-language-model": "/articles/how-to-check-ai-output/",
   "how-language-models-work": "/articles/how-to-check-ai-output/",

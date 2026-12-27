@@ -103,4 +103,4 @@ First drafts. Summaries of documents you will still skim. Code you will review a
 
 ---
 
-For the mechanics underneath the text side, read [how large language models actually work](/articles/how-language-models-work/). If you would rather start using it, the [creative guide](/use-ai/create/) is written for exactly that.
+For the mechanics underneath the text side, read [how large language models actually work](/articles/how-language-models-work/). If you would rather start using it, the [creative guide](/use-ai/create-images/) is written for exactly that.

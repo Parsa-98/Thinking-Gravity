@@ -30,3 +30,6 @@ http://www.thinkinggravity.com/*           https://thinkinggravity.com/:splat   
 /affiliate-disclosure/  /editorial-policy/   301!
 /write-for-us           /contact/            301!
 /write-for-us/          /contact/            301!
+
+# The broad Create guide was replaced by the images guide (Dec 2026).
+/use-ai/create/   /use-ai/create-images/   301

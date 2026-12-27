@@ -1,0 +1,342 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
+
+const sections = [
+  { id: "why", label: "Why do AI images look wrong?" },
+  { id: "tools", label: "What is the best AI image generator for beginners?" },
+  { id: "prompt", label: "How do you write a good AI image prompt?" },
+  { id: "example", label: "What does a good AI image prompt look like?" },
+  { id: "style", label: "Which words make AI images look better?" },
+  { id: "help", label: "How can ChatGPT help you write an image prompt?" },
+  { id: "improve", label: "How do you create better AI images step by step?" },
+  { id: "photo", label: "How do you edit your own photo with AI?" },
+  { id: "text", label: "How do you add text to AI images and keep one style?" },
+  { id: "check", label: "How do you find mistakes in an AI image?" },
+  { id: "rules", label: "Can you use AI images for your business?" },
+  { id: "questions", label: "Frequently asked questions about AI images" },
+];
+
+const takeaways = [
+  "Say what the picture is for before you describe it.",
+  "Describe the subject, place, style, light, view and format.",
+  "Change one thing at a time.",
+  "Zoom in and check hands, text and logos.",
+  "Tell people when a picture looks real but isn’t.",
+];
+
+const faq = [
+  { q: "Can I create AI images for free?", a: "Yes, you can create AI images for free with ChatGPT, Gemini, Canva or Adobe Firefly. Free versions limit how many pictures you can make. Midjourney has only paid plans." },
+  { q: "How do I make AI images look more realistic?", a: "To make AI images look more realistic, ask for a natural photo with window light, natural skin and small imperfections. Leave out words like “perfect”, “8K” and “masterpiece”." },
+  { q: "Can ChatGPT make my picture better?", a: "Yes, ChatGPT can change the light, background or small objects in a photo that you upload. Name one change and compare the faces with the original, because AI can change them a little." },
+  { q: "Why does AI make mistakes with hands and text?", a: "AI learns patterns from many pictures and doesn’t count fingers or spell words like a person. New tools make fewer mistakes, but you should still zoom in and check." },
+  { q: "Do I need to be good at drawing?", a: "No, you don’t need to draw. You need to describe clearly what you want to see and notice what is wrong in the result." },
+];
+---
+
+<Guide
+  title="How to Create Better Images With AI for Beginners"
+  description="Learn how to create better images with AI. Copy five prompts, improve a picture step by step and find mistakes in hands, text and logos."
+  keywords="how to create better images with AI, AI image prompts, AI image generator for beginners, how to write an AI image prompt, edit photos with AI, realistic AI images"
+  heading="How to Create Better Images With AI"
+  lede="To create better images with AI, describe the subject, place, style, light, view and format in your prompt. Then change one thing at a time and zoom in to find mistakes before you share the picture."
+  image="/img/illustrations/use-ai/creating-with-ai-paintbrush-landscape.webp"
+  sections={sections}
+  reading={["what-is-generative-ai", "how-multimodal-ai-works"]}
+  updated="2026-12-27"
+  faq={faq}
+>
+  <Takeaways items={takeaways} />
+
+  <p>
+    This guide is for people who want a good picture for a blog, a post or an invitation and don’t have design skills. You get five AI image prompts to copy, a list of useful words and a simple check for mistakes. Replace the text in square brackets with your own idea.
+  </p>
+  <p>
+    I’m Parsa Abbasi, a senior SEO specialist, and I build AI workflows for my own work. Near the end, you’ll see my manual check and how to use it for pictures.
+  </p>
+
+  <h2 id="why">Why do AI images look wrong?</h2>
+  <p>
+    AI images often look wrong because the prompt leaves out important details, so the AI image generator has to guess them.
+  </p>
+  <p>
+    “A dog by a fire” says nothing about the dog, the place or the light. These are the most common problems with AI images:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Problem</th><th>Usual reason</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Problem">It looks like every other AI image</th><td data-label="Usual reason">You gave only a subject</td><td data-label="What to do">Add a place, a style and light</td></tr>
+      <tr><th scope="row" data-label="Problem">The heads are cut off</th><td data-label="Usual reason">You gave no format</td><td data-label="What to do">Ask for a square, tall or wide picture</td></tr>
+      <tr><th scope="row" data-label="Problem">There is no space for a title</th><td data-label="Usual reason">You didn’t say what the picture is for</td><td data-label="What to do">Name the use and ask for empty space</td></tr>
+      <tr><th scope="row" data-label="Problem">The skin looks like plastic</th><td data-label="Usual reason">You used words like “perfect” or “ultra HD”</td><td data-label="What to do">Ask for natural light and natural skin</td></tr>
+      <tr><th scope="row" data-label="Problem">Hands or words look strange</th><td data-label="Usual reason">These are difficult for AI</td><td data-label="What to do">Make them simple or correct them later</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tools">What is the best AI image generator for beginners?</h2>
+  <p>
+    The best AI image generator for beginners is the one that you already use for chatting, such as ChatGPT or Gemini, because you can correct the picture in normal sentences.
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Tool</th><th>Good for</th><th>Free version</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Tool"><a href="https://chatgpt.com/images">ChatGPT</a></th><td data-label="Good for">First pictures and changes in a chat</td><td data-label="Free version">Yes, with limits</td></tr>
+      <tr><th scope="row" data-label="Tool"><a href="https://gemini.google.com/">Gemini</a></th><td data-label="Good for">Editing your own photos</td><td data-label="Free version">Yes, with limits</td></tr>
+      <tr><th scope="row" data-label="Tool"><a href="https://www.canva.com/ai-image-generator/">Canva</a></th><td data-label="Good for">Posts and invitations with text</td><td data-label="Free version">Yes, with limits</td></tr>
+      <tr><th scope="row" data-label="Tool"><a href="https://www.adobe.com/products/firefly.html">Adobe Firefly</a></th><td data-label="Good for">Business pictures. Adobe says that it trains its own models on licensed content</td><td data-label="Free version">Yes, with limits</td></tr>
+      <tr><th scope="row" data-label="Tool"><a href="https://www.midjourney.com/">Midjourney</a></th><td data-label="Good for">Artistic pictures and special styles</td><td data-label="Free version">No</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    Start with one tool. If a good prompt fails three times, try the same words in a second one, because tools have different strengths.
+  </p>
+
+  <h2 id="prompt">How do you write a good AI image prompt?</h2>
+  <p>
+    To write a good AI image prompt, first say what the picture is for. Then describe the subject, place, style, light, view and format.
+  </p>
+  <p>
+    You don’t need special words. Two or three normal sentences work well:
+  </p>
+  <ol>
+    <li><strong>Subject.</strong> Who or what do we see, and what is happening?</li>
+    <li><strong>Place.</strong> Where is it, and what is behind it?</li>
+    <li><strong>Style.</strong> Is it a photo, a drawing or a painting?</li>
+    <li><strong>Light and colours.</strong> For example, soft morning light and warm colours.</li>
+    <li><strong>View.</strong> Is it close or far away? From above or from the front?</li>
+    <li><strong>Format.</strong> Square, tall or wide, with or without empty space.</li>
+  </ol>
+  <p>
+    The format is also called the aspect ratio. It compares the width with the height:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Format</th><th>Aspect ratio</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Format">Square</th><td data-label="Aspect ratio">1:1</td><td data-label="Good for">Profile pictures and simple posts</td></tr>
+      <tr><th scope="row" data-label="Format">Tall</th><td data-label="Aspect ratio">4:5</td><td data-label="Good for">Posts on Instagram</td></tr>
+      <tr><th scope="row" data-label="Format">Very tall</th><td data-label="Aspect ratio">9:16</td><td data-label="Good for">Stories and phone screens</td></tr>
+      <tr><th scope="row" data-label="Format">Wide</th><td data-label="Aspect ratio">16:9</td><td data-label="Good for">Blog covers and slides</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prompt">
+    <p>Prompt 1, describe a picture</p>
+    <pre>Create a picture for: [blog, invitation, social media post]
+
+Subject: [who or what, and what is happening]
+Place: [where, and what is in the background]
+Style: [photo, watercolour, flat illustration]
+Light and colours: [for example, soft morning light, green and cream]
+View: [close, far away, from above]
+Format: [for example, wide, 16:9], with empty space on the [left, right or top]
+
+Don’t add text or logos.</pre>
+  </div>
+  <p>
+    <strong>Good to know.</strong> Describe what you want to see. “An empty street” often works better than “a street without cars”, because AI can add the thing that you name. A short rule at the end, like “Don’t add text or logos”, is fine.
+  </p>
+
+  <h2 id="example">What does a good AI image prompt look like?</h2>
+  <p>
+    A good AI image prompt describes a picture so clearly that another person could draw it. Let’s take a poster of a paintbrush that paints a mountain lake.
+  </p>
+  <p>
+    A weak prompt would be “a brush and mountains”. The six parts make it much clearer:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Part</th><th>Paintbrush poster</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Part">Subject</th><td data-label="Paintbrush poster">A large paintbrush with a red handle paints a landscape</td></tr>
+      <tr><th scope="row" data-label="Part">Place</th><td data-label="Paintbrush poster">A blue lake with dark pine trees and snowy mountains</td></tr>
+      <tr><th scope="row" data-label="Part">Style</th><td data-label="Paintbrush poster">A flat, old travel poster with a paper texture</td></tr>
+      <tr><th scope="row" data-label="Part">Light and colours</th><td data-label="Paintbrush poster">Calm blue and green on a cream background</td></tr>
+      <tr><th scope="row" data-label="Part">View</th><td data-label="Paintbrush poster">The brush is on the left, and the landscape moves to the right in one curve</td></tr>
+      <tr><th scope="row" data-label="Part">Format</th><td data-label="Paintbrush poster">Wide, 16:9, with empty space above and below</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    You can see this idea in the picture at the top of the page. Put the six lines into Prompt 1 and compare your result with ours. It won’t be the same, because AI makes a new picture each time.
+  </p>
+
+  <h2 id="style">Which words make AI images look better?</h2>
+  <p>
+    Words that describe the style, colours and light make AI images look better. Simple words work better than names of trends.
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>You want</th><th>Words to use in your prompt</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="You want">A real photo</th><td data-label="Words to use in your prompt">Natural photo, window light, small imperfections</td></tr>
+      <tr><th scope="row" data-label="You want">A product picture</th><td data-label="Words to use in your prompt">Plain background, soft shadow, product in the middle</td></tr>
+      <tr><th scope="row" data-label="You want">A friendly drawing</th><td data-label="Words to use in your prompt">Flat illustration, simple shapes, thick lines</td></tr>
+      <tr><th scope="row" data-label="You want">An old look</th><td data-label="Words to use in your prompt">Old travel poster, paper texture, three colours</td></tr>
+      <tr><th scope="row" data-label="You want">A calm feeling</th><td data-label="Words to use in your prompt">Soft light, light blue and cream, a lot of empty space</td></tr>
+      <tr><th scope="row" data-label="You want">Energy</th><td data-label="Words to use in your prompt">Bright colours, strong shadows, low camera</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    <strong>Does AI not understand your style?</strong> Explain it in simple words. Don’t write “cosy autumn café mood”. Write “wooden table, warm lamp light, orange and brown, rain on the window”.
+  </p>
+  <p>
+    <strong>Good to know.</strong> Don’t ask for the style of a living artist. Describe the colours, lines and materials that you like.
+  </p>
+
+  <h2 id="help">How can ChatGPT help you write an image prompt?</h2>
+  <p>
+    ChatGPT can help you write an image prompt by asking questions about your idea. Gemini and Claude can do this too.
+  </p>
+  <p>
+    This helps when you have a feeling in mind but not the right words. ChatGPT could ask, “Where will people see the picture?” or “Should it look like a photo or a drawing?”
+  </p>
+  <div class="prompt">
+    <p>Prompt 2, turn my idea into image prompts</p>
+    <pre>I want a picture for: [where you’ll use it]
+My idea: [describe it in normal words]
+People should feel: [for example, calm or curious]
+
+First, ask me up to 4 questions about the subject, style, colours and format. Wait for my answers.
+Then write 3 different image prompts. Each one has fewer than 60 words.
+Use simple words that describe what we see.
+Don’t make a picture yet.</pre>
+  </div>
+  <p>
+    <strong>Save what works.</strong> Keep a list with the prompt, the tool and the picture. After some time, you’ll see which words give you good results.
+  </p>
+
+  <h2 id="improve">How do you create better AI images step by step?</h2>
+  <p>
+    To create better AI images, choose the best version, change one thing at a time and say what must stay the same.
+  </p>
+  <p>
+    The first picture is rarely the last one. The photographer Darren Rowse says that <a href="https://digital-photography-school.com/ai-images/">one series took him up to 100 tries</a>. For a blog picture, a few rounds are often enough:
+  </p>
+  <ol>
+    <li><strong>Make four versions.</strong> Don’t judge your prompt by one picture.</li>
+    <li><strong>Choose one.</strong> Take the picture with the best composition, which means where things are.</li>
+    <li><strong>Change one thing.</strong> For example, only the light.</li>
+    <li><strong>Compare.</strong> Did something else change too?</li>
+    <li><strong>Stop or start again.</strong> After five changes without success, write a new prompt.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 3, change one thing</p>
+    <pre>Change only this: [for example, make the sky darker]
+
+Keep everything else exactly the same: the people, faces, objects, colours, view and format.
+Don’t add anything new.</pre>
+  </div>
+  <p>
+    OpenAI also recommends <a href="https://openai.com/academy/image-generation">small changes, one after another</a>. Save every good version, because many edits can slowly damage a picture.
+  </p>
+  <h3>How do you make an AI image sharp enough to print?</h3>
+  <p>
+    Download the largest size. If it’s still too small, use an upscaler. This is a tool that makes a picture larger and sharper. Then print one test page.
+  </p>
+
+  <h2 id="photo">How do you edit your own photo with AI?</h2>
+  <p>
+    To edit your own photo with AI, upload it, name one change and ask the tool to keep the people and the place as they are.
+  </p>
+  <p>
+    ChatGPT and Gemini can edit a photo in the chat. This is called image to image, because you start with a picture and not only with words. Good first changes are a calmer background, better light or removing a bin.
+  </p>
+  <div class="prompt">
+    <p>Prompt 4, edit my photo</p>
+    <pre>Use the photo that I uploaded.
+Change only: [for example, remove the cars in the background]
+
+Keep the faces, bodies, clothes and expressions exactly the same.
+Match the light and shadows of the original photo.
+The result should look like a normal photo, not like an advertisement.</pre>
+  </div>
+  <p>
+    Google Photos also has <a href="https://support.google.com/photos/answer/16763021">ready templates called Photo remix</a>. You choose a style and don’t write a prompt. It’s only for adults and only in some countries.
+  </p>
+  <p>
+    <strong>Ask first.</strong> Upload photos of other people only if they agree. Be extra careful with pictures of children.
+  </p>
+
+  <h2 id="text">How do you add text to AI images and keep one style?</h2>
+  <p>
+    To add text to an AI image, write the exact words in quotation marks. To keep one style, use the same style description in every prompt.
+  </p>
+  <h3>How do you get readable text?</h3>
+  <p>
+    Keep it short, for example a title with three words.
+    AI is much better with text than it was, but small words can still be wrong. For a long text, leave empty space and add the words later in Canva or another design tool.
+  </p>
+  <h3>How do you keep the same style in every picture?</h3>
+  <p>
+    Describe your style once and use it again. This helps when you need several pictures for one website:
+  </p>
+  <div class="prompt">
+    <p>Prompt 5, make a series in one style</p>
+    <pre>My style for all pictures:
+[for example, flat illustration, dark green and cream, thick lines, paper texture, one small red detail]
+
+Make picture 1: [subject and place]
+Format: [for example, square, 1:1]
+Text in the picture: “[exact words, or no text]”
+
+Use the same style for the next pictures. I’ll send you only a new subject.</pre>
+  </div>
+  <p>
+    You can also upload your best picture as an example. This is called a reference image. Midjourney has style codes for the same job.
+  </p>
+
+  <h2 id="check">How do you find mistakes in an AI image?</h2>
+  <p>
+    To find mistakes in an AI image, zoom in and check the hands, text, logos, shadows and background before you share it.
+  </p>
+  <p>
+    When I build an AI workflow for my own work, I do every step myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. This is my manual check. For a picture, it works like this:
+  </p>
+  <ol>
+    <li><strong>Write five things</strong> that the picture must show, before you make it.</li>
+    <li><strong>Make the picture</strong> and zoom in to 200%.</li>
+    <li><strong>Check your five things.</strong> Mark each one as correct, wrong or invented.</li>
+    <li><strong>Look at the edges.</strong> Mistakes often hide in the background.</li>
+    <li><strong>Find the reason.</strong> Which words were missing in your prompt?</li>
+  </ol>
+  <p>
+    Here is a made up example. Maya wants a picture for the opening of her bakery, and she checks the result:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>What she checks</th><th>What she sees</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="What she checks">Hands of the baker</th><td data-label="What she sees">Two hands with five fingers each</td><td data-label="Check">Correct</td></tr>
+      <tr><th scope="row" data-label="What she checks">Sign above the door</th><td data-label="What she sees">“BAKREY”</td><td data-label="Check">Wrong</td></tr>
+      <tr><th scope="row" data-label="What she checks">Paper cup on the table</th><td data-label="What she sees">A logo that looks like a famous brand</td><td data-label="Check">Invented</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The bug is in the prompt. Maya asked for “a bakery with a sign” but didn’t give the exact word. She also didn’t say that she wanted no logos. So she adds two lines, “The sign says ‘BAKERY’” and “Plain white cups”.
+  </p>
+  <p>
+    Our guide on <a href="/articles/how-to-check-ai-output/">how to check AI output</a> helps you with texts and facts too.
+  </p>
+
+  <h2 id="rules">Can you use AI images for your business?</h2>
+  <p>
+    Yes, you can often use AI images for your business, but you must check the rules of your tool, the rights of other people and the law in your country.
+  </p>
+  <ul>
+    <li><strong>Rules of the tool.</strong> Read if your plan allows business use. Free plans can have different rules.</li>
+    <li><strong>Copyright.</strong> In the US, the Copyright Office says that <a href="https://www.copyright.gov/newsnet/2025/1060.html">a prompt alone isn’t enough</a> to protect a picture. So another person may be able to copy it.</li>
+    <li><strong>Real people.</strong> Don’t show a real person in a situation that never happened. Ask before you use a face.</li>
+    <li><strong>Brands and characters.</strong> Don’t use a famous logo, film figure or product.</li>
+    <li><strong>Labels.</strong> In the EU, since 2 August 2026, <a href="https://commission.europa.eu/news-and-media/news/safer-and-more-transparent-ai-2026-08-02_en">companies must label some AI pictures</a>. This includes pictures that look like real people, places or events.</li>
+  </ul>
+  <h3>Should you say that an image is made with AI?</h3>
+  <p>
+    Yes, say it when the picture looks real, because people often can’t see the difference. In <a href="https://arxiv.org/html/2507.18640v1">a Microsoft study from 2025</a>, more than 12,500 people looked at real and AI images. They were right only 62% of the time.
+  </p>
+  <p>
+    This is general information, not legal advice. Our article about <a href="/news/eu-ai-act-high-risk-deadline-moved/">the EU AI Act</a> explains more.
+  </p>
+
+  <h2 id="questions">Frequently asked questions about AI images</h2>
+  <h3>Can I create AI images for free?</h3><p>Yes, you can create AI images for free with ChatGPT, Gemini, Canva or Adobe Firefly. Free versions limit how many pictures you can make. Midjourney has only paid plans.</p><h3>How do I make AI images look more realistic?</h3><p>To make AI images look more realistic, ask for a natural photo with window light, natural skin and small imperfections. Leave out words like “perfect”, “8K” and “masterpiece”.</p><h3>Can ChatGPT make my picture better?</h3><p>Yes, ChatGPT can change the light, background or small objects in a photo that you upload. Name one change and compare the faces with the original, because AI can change them a little.</p><h3>Why does AI make mistakes with hands and text?</h3><p>AI learns patterns from many pictures and doesn’t count fingers or spell words like a person. New tools make fewer mistakes, but you should still zoom in and check.</p><h3>Do I need to be good at drawing?</h3><p>No, you don’t need to draw. You need to describe clearly what you want to see and notice what is wrong in the result.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Choose one picture that you need this week and use Prompt 1. For posts and ads, read <a href="/use-ai/marketing/">how to use AI for marketing</a>.
+    </p>
+  </div>
+</Guide>

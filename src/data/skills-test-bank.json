@@ -993,7 +993,7 @@
     "Asking it to choose without telling it your goal",
     "Proving that an idea has never been used before"
    ],
-   "u": "/use-ai/create/",
+   "u": "/articles/what-is-generative-ai/",
    "e": "AI is good at quantity. You know which idea fits."
   },
   {
@@ -1006,7 +1006,7 @@
     "Only the word \"beautiful\"",
     "The brand of computer you're using"
    ],
-   "u": "/use-ai/create/",
+   "u": "/use-ai/create-images/",
    "e": "A clear description of the picture works better than a general wish."
   },
   {
@@ -1188,7 +1188,7 @@
     "A search result that appears on the last page",
     "A password that is easy to guess"
    ],
-   "u": "/use-ai/create/",
+   "u": "/use-ai/create-images/",
    "e": "Deepfakes can show people saying or doing things that never happened."
   },
   {
@@ -1214,7 +1214,7 @@
     "Only when the AI has made a mistake",
     "Always, even if AI only corrected one letter"
    ],
-   "u": "/use-ai/create/",
+   "u": "/use-ai/create-images/",
    "e": "Think about what your reader expects. Some schools, employers and laws have clear rules."
   },
   {
@@ -1227,7 +1227,7 @@
     "Always the AI, because it made the picture",
     "Nobody, in any country and in every case"
    ],
-   "u": "/use-ai/create/",
+   "u": "/use-ai/create-images/",
    "e": "The rules differ and are still developing. Read the tool's terms and get advice for important work."
   },
   {
@@ -1253,7 +1253,7 @@
     "Checking code that another developer in your team wrote",
     "Teaching an AI model to recognise feelings in a voice"
    ],
-   "u": "/use-ai/create/",
+   "u": "/articles/what-is-generative-ai/",
    "e": "You describe the software in plain words and AI writes the code. You still need to test it."
   },
   {

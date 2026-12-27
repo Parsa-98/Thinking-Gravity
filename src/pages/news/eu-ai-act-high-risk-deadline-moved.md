@@ -121,7 +121,7 @@ schema: [{"@type": "Article", "headline": "Does the EU AI Act Affect You If You 
 
 <p>You label AI content when it goes out to the public and people could take it for real. The <a href="https://artificialintelligenceact.eu/article/50/" rel="noopener" target="_blank">transparency rules</a> cover three common cases.</p>
 
-<ul><li><strong>Realistic fakes.</strong> If your company shares an AI image, voice or video that looks real, it must say so. Keep that in mind when you <a href="/use-ai/create/">create content with AI</a>.</li><li><strong>Public information.</strong> AI text about news or public topics needs a label. It doesn't if a person has checked it and someone takes responsibility for it.</li><li><strong>Chatbots.</strong> Customers must know they're talking to AI. Here is how to use <a href="/use-ai/support/">AI for customer support</a> well.</li></ul>
+<ul><li><strong>Realistic fakes.</strong> If your company shares an AI image, voice or video that looks real, it must say so. Keep that in mind when you <a href="/use-ai/create-images/">create content with AI</a>.</li><li><strong>Public information.</strong> AI text about news or public topics needs a label. It doesn't if a person has checked it and someone takes responsibility for it.</li><li><strong>Chatbots.</strong> Customers must know they're talking to AI. Here is how to use <a href="/use-ai/support/">AI for customer support</a> well.</li></ul>
 
 <h2 id="how-it-protects-you">How does the EU AI Act protect you at work?</h2>
 
