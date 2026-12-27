@@ -20,6 +20,7 @@ export const illustrations = {
   "/img/illustrations/articles/what-is-artificial-intelligence-eye-and-apple.webp": "Large watchful eye with a green apple as its pupil above an orchard, an illustration of how AI learns to recognise things",
   "/img/illustrations/articles/what-is-artificial-intelligence-lightbulb-orchard.webp": "Traveller with a red umbrella looking up at an orchard tree hung with glowing light bulbs, an illustration of what artificial intelligence is",
   "/img/illustrations/articles/what-is-machine-learning-sorting-pears.webp": "Hand sorting rows of red, green and yellow pears by ripeness, an illustration of machine learning finding patterns in examples",
+  "/img/illustrations/best/ai-booking-assistants-telephone-calendar.webp": "Traveller with a red umbrella standing on a hill beside a telephone cord that runs from a big red telephone to one circled day on a calendar, an illustration of AI assistants for booking appointments",
   "/img/illustrations/best/best-large-language-models-three-typewriters.webp": "Three typewriters in green, blue and orange each typing a different picture, an illustration comparing the best large language models",
   "/img/illustrations/best/hire-ai-development-help-building-a-bridge.webp": "Two people building a wooden bridge together over a blueprint, an illustration of hiring AI development help",
   "/img/illustrations/home/build-with-ai-marble-run.webp": "Red marble rolling along a brass marble run of gears and tracks, the third step: build AI into your workflows",
