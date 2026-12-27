@@ -172,7 +172,7 @@ const clip = (text, max) => (text.length > max ? text.slice(0, max - 1).trimEnd(
 /** One message per draft, in plain words, with a link for every page that changes. */
 export async function detailMessage(d, n) {
   const { pages, pictures, other } = changes(d.files);
-  const lines = [`Draft ${n}: ${d.title}`];
+  const lines = [`Here’s draft ${n}, bro 👇`, d.title];
   const about = d.body.replace(NOTE, "").replace(/\r/g, "").trim();
   if (about) lines.push("", clip(about, 1800));
   if (pages.length) {
@@ -216,7 +216,7 @@ async function previewReady(draft) {
 // and the version that was listed, so what goes live is what was reviewed.
 export function draftsMessage(list) {
   const lines = list.map((d, i) => `${i + 1}. ${d.title} (#${d.number} ${d.sha.slice(0, 7)})`);
-  return `${lines.join("\n")}\n\nReply: publish, publish 2, or details 2`;
+  return `Here’s what’s cooking, bro 🍳\n\n${lines.join("\n")}\n\nReply publish to ship them all, publish 2 for just one, or details 2 for the full story.`;
 }
 
 /** Reads the drafts back out of one of the bot's lists, new or old style. */
@@ -276,19 +276,19 @@ async function buildNow() {
  */
 export async function publish(reviewed, only) {
   const bad = only.filter((n) => n < 1 || n > reviewed.length);
-  if (bad.length) return `There is no number ${bad.join(", ")} in that message. Nothing was published.`;
+  if (bad.length) return `Bro, there’s no number ${bad.join(", ")} in that list 🤔 Nothing was published.`;
   const chosen = only.length ? [...new Set(only)].map((n) => reviewed[n - 1]) : reviewed;
 
   const open = await drafts();
   const list = [];
   for (const r of chosen) {
     const now = open.find((d) => d.number === r.number);
-    if (!now) return `Draft #${r.number} is not open any more. It may be live already. Nothing was published now. Send /drafts to see what is waiting.`;
+    if (!now) return `Draft #${r.number} isn’t waiting any more, bro. Maybe it’s live already. Nothing was published. Write Jimmy for a fresh list.`;
     if (!now.sha.startsWith(r.version))
-      return `"${now.title}" changed after that message. Nothing was published. Send /drafts, check the new version and reply to the new message.`;
+      return `Hold up bro ✋ "${now.title}" changed after that list. Nothing was published. Write Jimmy, check the new version and reply to the new list.`;
     const { mergeable } = await github(`/pulls/${now.number}`);
-    if (mergeable === false) return `"${now.title}" can't be added to the site because the same file changed there. Nothing was published. Ask Claude to fix draft #${now.number}.`;
-    if (!(await previewReady(now))) return `The preview of "${now.title}" is not ready or has an error. Nothing was published.`;
+    if (mergeable === false) return `Uh oh bro, "${now.title}" clashes with something already on the site. Nothing was published. Ask Claude to fix draft #${now.number}.`;
+    if (!(await previewReady(now))) return `Not so fast bro ⏳ The preview of "${now.title}" isn’t ready yet or has an error. Nothing was published.`;
     list.push(now);
   }
 
@@ -302,9 +302,9 @@ export async function publish(reviewed, only) {
     if (!done.length) throw error;
     await buildNow();
     const left = list.filter((d) => !done.includes(d));
-    return `Published:\n${links(done)}\n\nNot published because of an error:\n${left.map((d) => d.title).join("\n")}\n${error.message}`;
+    return `Half done, bro 😬 Published:\n${links(done)}\n\nNot published because of an error:\n${left.map((d) => d.title).join("\n")}\n${error.message}`;
   }
-  return `Published ${done.length === 1 ? done[0].title : `${done.length} drafts`}. The site is live in a few minutes.`;
+  return `Boom 💥 Published ${done.length === 1 ? done[0].title : `${done.length} drafts`}. Live in a few minutes, bro.`;
 }
 
 const links = (list) => list.map((d) => `${d.title}\n${SITE}${d.path}`).join("\n\n");

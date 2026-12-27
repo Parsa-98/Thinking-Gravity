@@ -47,14 +47,14 @@ export default async (request) => {
       await pressed(tap);
     } catch (error) {
       console.error(error.message);
-      await say(tap.message.chat.id, `Something went wrong: ${error.message}`).catch(() => {});
+      await say(tap.message.chat.id, `Oops bro, something broke 🛠 ${error.message}`).catch(() => {});
     }
   if (message?.text && message.from && !message.from.is_bot)
     try {
       await answer(message);
     } catch (error) {
       console.error(error.message);
-      await say(message.chat.id, `Something went wrong: ${error.message}`, message.message_id).catch(() => {});
+      await say(message.chat.id, `Oops bro, something broke 🛠 ${error.message}`, message.message_id).catch(() => {});
     }
   // Always 200, or Telegram sends the same message again.
   return page("ok");
@@ -69,12 +69,12 @@ async function answer(message) {
   if (!chat || !approver) return word === "/start" ? reply("I'm here. Send /id to finish the setup.") : undefined;
   if (String(message.chat.id) !== chat) return; // only the team's group
 
-  if (callsJimmy(message.text)) return reply("Hi! What do you want to see?", MENU);
+  if (callsJimmy(message.text)) return reply("Yo bro 👋 What do you want to see?", MENU);
   if (word === "/start" || word === "/help")
-    return reply("Write Jimmy and tap a button. To publish, reply to the list with: publish, or publish 2", MENU);
+    return reply("Just write Jimmy and tap a button, bro. To publish, reply to my list with publish, or publish 2 😎", MENU);
   if (word === "/drafts") {
     const list = await drafts();
-    return reply(list.length ? draftsMessage(list) : "Nothing is waiting.");
+    return reply(list.length ? draftsMessage(list) : "All clear bro, nothing is waiting 😎");
   }
 
   const from = message.reply_to_message;
@@ -85,18 +85,18 @@ async function answer(message) {
     // the number means the same draft as in the list replied to, else as in /drafts now
     const open = await drafts();
     const d = reviewed.length ? open.find((x) => x.number === reviewed[n - 1]?.number) : open[n - 1];
-    if (!d) return reply(`There is no draft ${n}. Send /drafts to see the list.`);
+    if (!d) return reply(`Bro, there’s no draft ${n} 🤔 Write Jimmy to see the list.`);
     return sendDetails(message.chat.id, d, n, message.message_id);
   }
 
   const command = readCommand(message.text);
   if (!command) return;
-  if (String(message.from.id) !== approver) return reply("Only Parsa can publish. Nothing was changed.");
-  if (!reviewed.length) return reply("Please reply to my message that lists the articles. Send /drafts to get a new one.");
+  if (String(message.from.id) !== approver) return reply("Nice try 😄 Only Parsa can publish. Nothing was changed.");
+  if (!reviewed.length) return reply("Reply to my list, bro, so I know which drafts you mean. Write Jimmy to get a fresh one.");
   return reply(await publish(reviewed, command.only));
 }
 
-const MENU = buttons([[["Drafts", "drafts"], ["Details of a draft", "details"]]]);
+const MENU = buttons([[["📋 Drafts", "drafts"], ["🔍 Details", "details"]]]);
 
 /** Someone tapped one of the bot's buttons. */
 async function pressed(tap) {
@@ -107,19 +107,19 @@ async function pressed(tap) {
 
   if (tap.data === "drafts") {
     const list = await drafts();
-    return say(here, list.length ? draftsMessage(list) : "Nothing is waiting.");
+    return say(here, list.length ? draftsMessage(list) : "All clear bro, nothing is waiting 😎");
   }
   if (tap.data === "details") {
     const list = await drafts();
-    if (!list.length) return say(here, "Nothing is waiting.");
+    if (!list.length) return say(here, "All clear bro, nothing is waiting 😎");
     const short = (t) => (t.length > 45 ? t.slice(0, 44).trimEnd() + "…" : t);
-    return say(here, "Which draft?", undefined, buttons(list.map((d, i) => [[`${i + 1}. ${short(d.title)}`, `d:${d.number}`]])));
+    return say(here, "Which one, bro?", undefined, buttons(list.map((d, i) => [[`${i + 1}. ${short(d.title)}`, `d:${d.number}`]])));
   }
   const m = /^d:(\d+)$/.exec(tap.data || "");
   if (m) {
     const list = await drafts();
     const i = list.findIndex((d) => d.number === +m[1]);
-    if (i < 0) return say(here, "That draft is not waiting any more. Write Jimmy to see what is.");
+    if (i < 0) return say(here, "That one’s gone, bro. Maybe it’s live already. Write Jimmy to see what’s left.");
     return sendDetails(here, list[i], i + 1);
   }
 }
