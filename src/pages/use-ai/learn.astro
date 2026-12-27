@@ -1,149 +1,319 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "tutor", label: "Use AI as a Tutor" },
-  { id: "research", label: "Research With AI" },
-  { id: "summaries", label: "Summarize With AI" },
-  { id: "skills", label: "Learn New Skills With AI" },
-  { id: "trap", label: "The comprehension trap" },
+  { id: "does", label: "Can AI really help you learn faster?" },
+  { id: "plan", label: "How do you make a study plan with AI?" },
+  { id: "research", label: "How do you find good sources with AI?" },
+  { id: "tutor", label: "How do you use AI as a tutor?" },
+  { id: "explain", label: "How do you use the Feynman technique with AI?" },
+  { id: "skills", label: "How do you practise a new skill with AI?" },
+  { id: "remember", label: "How do you remember more with AI and active recall?" },
+  { id: "check", label: "How do you check what AI teaches you?" },
+  { id: "risks", label: "What are the risks of learning with AI?" },
+  { id: "questions", label: "Frequently asked questions about learning with AI" },
+];
+
+const takeaways = [
+  "Let AI plan, explain and quiz you. Do the thinking yourself.",
+  "Try first, then ask for a hint.",
+  "Learn from sources that you trust, not only from the chat.",
+  "Explain each idea without the chat to see if you know it.",
+  "Repeat a short quiz after a few days.",
+];
+
+const faq = [
+  { q: "Which AI tool is best for learning?", a: "The best AI tool for learning depends on your task. ChatGPT with Study mode and Gemini with Guided Learning are made for tutoring. Gemini Notebook, which was called NotebookLM, is good for learning from your own files. Claude can be a tutor too, with a prompt like Prompt 3." },
+  { q: "Can I learn anything with AI for free?", a: "Yes, you can learn many topics with free AI tools. ChatGPT, Gemini and Claude have free versions with limits. For a skill that needs your hands, such as cooking or first aid, you also need real practice and a real teacher." },
+  { q: "Does AI make you lazy?", a: "AI can make you lazy if you ask for the answer before you try. Try first, ask for a hint second and explain the idea in your own words at the end." },
+  { q: "Can AI replace a teacher?", a: "No, AI can’t fully replace a teacher. It can answer questions at any time, but a teacher knows you, sees when you’re stuck and is responsible for correct information." },
 ];
 ---
 
 <Guide
-  title="How to Use AI to Learn Faster: Tutoring, Research and Real Skills"
-  description="How to use AI as a tutor, research partner and summarizer without undermining your own understanding, and the fluency trap to watch out for."
-  keywords="how to use AI to learn, AI tutor, learning with AI, AI study help, summarize with AI"
-  eyebrow="Learn faster"
-  heading="Learn Faster With AI"
-  lede="An explainer that never runs out of patience and will answer the same question five different ways is a real advance in learning. It also makes it very easy to feel like you understand something you do not."
+  title="How to Learn Faster With AI and Remember More"
+  description="Learn how to learn faster with AI. Copy six prompts for a study plan, an AI tutor, practice and quizzes, and see how to check what AI teaches you."
+  keywords="how to learn faster with AI, how to use AI to learn anything, AI tutor, AI study plan, AI prompts for learning, active recall, spaced repetition"
+  heading="How to Learn Faster With AI"
+  lede="To learn faster with AI, use it to make a study plan, explain difficult ideas and quiz you. Do the thinking and the practice yourself, because that’s how you remember."
   image="/img/illustrations/use-ai/learning-with-ai-staircase-of-books.webp"
   sections={sections}
-  reading={["what-is-artificial-intelligence", "how-language-models-work", "what-is-machine-learning"]}
+  reading={["what-is-artificial-intelligence", "how-language-models-work"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    The best thing about learning with a model is that you can ask the stupid
-    question. Not the question you would ask a colleague after rehearsing it,
-    but the one that reveals you missed something three steps back. There is no
-    social cost, so you ask it, and that is where most learning stalls.
+    This guide is for people who learn for work, for school or for fun and don’t write code. You get six prompts to learn almost any topic. Copy a prompt into an AI assistant, such as ChatGPT, Gemini or Claude, and replace the text in square brackets.
   </p>
   <p>
-    The worst thing is that a clear explanation feels like understanding, and it
-    is not. This guide covers both.
+    I’m Parsa Abbasi, a senior SEO specialist, and I build AI workflows for my own work. Near the end, you’ll see the manual check that I use for them and how it works for learning.
   </p>
 
-  <h2 id="tutor">Use AI as a Tutor</h2>
+  <h2 id="does">Can AI really help you learn faster?</h2>
   <p>
-    A tutor is not a lecturer. If you only ask for explanations, you are getting
-    a very patient textbook. The value comes from the two things a textbook
-    cannot do: adapt to what you already know, and test you.
+    Yes, AI can help you learn faster when it guides you and tests you. It can slow you down when it does the work for you.
   </p>
   <p>
-    Adaptation is a matter of telling it where you are. &ldquo;Explain gradient
-    descent&rdquo; gets a generic answer. &ldquo;I understand functions and
-    basic calculus but have never studied optimization &mdash; explain gradient
-    descent and tell me which part usually confuses people&rdquo; gets something
-    aimed at you.
+    Two experiments show the difference:
   </p>
+  <ul>
+    <li><strong>AI as a tutor.</strong> In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/">a Harvard study with 194 physics students</a>, people learned more with an AI tutor than in class. They needed about 49 minutes, and the class took 60. Teachers built this tutor and gave it the correct answers.</li>
+    <li><strong>AI as an answer machine.</strong> In <a href="https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education">a Wharton study with nearly 1,000 school students</a>, one group practised maths with a normal AI chat. Later, in an exam without AI, they scored 17% worse than students who never had it.</li>
+  </ul>
   <p>
-    Testing is the part people skip. Ask it to quiz you before it explains
-    anything more. Ask it to give you a problem, wait for your answer, and tell
-    you what your mistake reveals about your model of the subject. Explain the
-    idea back in your own words and ask what you got wrong &mdash; this is the
-    single highest-value prompt in learning, because attempting the explanation
-    is what shows you the hole.
+    So the question is which part of the work you give away:
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>Part of learning</th><th>Who does it</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Part of learning">Finding sources and making a plan</th><td data-label="Who does it">AI, then you check</td><td data-label="Why">It leaves more time for learning</td></tr>
+      <tr><th scope="row" data-label="Part of learning">Explaining a difficult idea</th><td data-label="Who does it">AI and you together</td><td data-label="Why">You can ask until it’s clear</td></tr>
+      <tr><th scope="row" data-label="Part of learning">Remembering, practising and explaining</th><td data-label="Who does it">You</td><td data-label="Why">This is the learning</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="plan">How do you make a study plan with AI?</h2>
   <p>
-    Also useful: ask for the same concept three ways &mdash; formally, by
-    analogy, and by worked example. Different explanations fail for different
-    people, and you can cycle until one lands.
+    To make a study plan with AI, tell it your goal, what you already know and how much time you have each week. Follow four steps:
+  </p>
+  <ol>
+    <li><strong>Write one clear goal.</strong> “Read a sales report without help” is better than “learn statistics”.</li>
+    <li><strong>Write what you know.</strong> Add what confuses you too.</li>
+    <li><strong>Ask for small parts.</strong> Each part should fit into one session.</li>
+    <li><strong>Add a test to each part.</strong> It shows when you can move on.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 1, make a study plan</p>
+    <pre>I want to learn: [topic]
+My goal: [what I want to do with it]
+I already know: [your level]
+I have [number] hours each week for [number] weeks.
+
+First, ask me up to 3 questions about my goal and level. Wait for my answers.
+Then make a plan with one small part for each session.
+For each part, give me the main idea, one exercise and one test question.
+Put the parts in an order where each one helps with the next.</pre>
+  </div>
+  <p>
+    <strong>Good to know.</strong> Don’t know where to start? Use voice mode and talk about the topic for five minutes. Then ask AI to turn your words into questions.
   </p>
 
-  <h2 id="research">Research With AI</h2>
+  <h2 id="research">How do you find good sources with AI?</h2>
   <p>
-    For learning, the goal is a map before the details: what are the main ideas
-    in this field, how do they relate, what is settled and what is contested,
-    what should I read first and what should wait.
+    To find good sources with AI, ask an AI search tool, such as Perplexity or Google AI Mode, for a short list. Open every link and choose three to five sources that you trust.
   </p>
   <p>
-    Models are good at that shape, and the reason is worth knowing &mdash; the
-    structure of a well-established field is repeated across a huge amount of
-    text, so it is well represented. Specific facts, dates, figures and
-    attributions are not, and that is where errors appear.
+    Then learn from these sources, not only from the AI’s memory:
   </p>
+  <ol>
+    <li><strong>Choose different types.</strong> For example, one book, one video and one official guide.</li>
+    <li><strong>Put them in one place.</strong> <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/">Gemini Notebook</a>, which was called NotebookLM until July 2026, answers from the sources that you add.</li>
+    <li><strong>Ask for a summary first.</strong> It helps you decide what to read.</li>
+    <li><strong>Read the important parts yourself.</strong> A summary leaves out examples and reasons.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 2, choose what to read</p>
+    <pre>Use only these sources: [add files, links or text]
+My goal: [your goal]
+
+1. Give me the main idea of each source in two sentences.
+2. Tell me which parts I should read myself, and why.
+3. Show where the sources disagree.
+4. List the words that I need to know first.
+Name the source and the page or minute for each point.</pre>
+  </div>
   <p>
-    So use it for orientation and named sources for detail. Ask what to read,
-    then read it. Ask what a critic of this view argues, then find the critic.
-    A model is an excellent guide to the terrain and an unreliable citation.
-  </p>
-  <p>
-    One habit worth forming: when it states something surprising, ask how
-    confident it is and what would change the answer. The response is not a
-    calibrated probability, but the reasoning it produces usually reveals
-    whether the claim is well-supported or improvised.
+    Our guide on <a href="/articles/ai-search-engines-explained/">how AI search engines work</a> explains why a link doesn’t always support the answer.
   </p>
 
-  <h2 id="summaries">Summarize With AI</h2>
+  <h2 id="tutor">How do you use AI as a tutor?</h2>
   <p>
-    Summarising is reliable when the source is in the prompt and unreliable when
-    the model is recalling something it read during training. Paste the text.
+    To use AI as a tutor, ask it to give you hints and questions, one at a time, and to wait for your answer.
   </p>
   <p>
-    For learning specifically, the useful summary is not the shortest one. Ask
-    for the argument the author is making and the evidence given for it; the
-    three claims a critical reader should check; the terms assumed but not
-    defined; and what the piece does not address.
+    Some tools have a mode for this. ChatGPT has <a href="https://help.openai.com/en/articles/11780217">Study mode</a>, and Gemini has Guided Learning. In another AI assistant, such as Claude, use this prompt:
+  </p>
+  <div class="prompt">
+    <p>Prompt 3, get an AI tutor</p>
+    <pre>Be my tutor for: [topic]
+My level: [beginner, or what I already know]
+
+Explain one small idea in under 80 words. Use simple words and one example.
+Then ask me one question and wait for my answer.
+If I’m wrong, give me a hint first. Don’t give the answer until I’ve tried twice.
+Go to the next idea only when I can explain this one.</pre>
+  </div>
+  <h3>What if you still don’t understand?</h3>
+  <p>
+    Ask AI to explain the same idea in another way:
+  </p>
+  <ul>
+    <li><strong>Make it simpler.</strong> “Explain it in simple English, for a person who is new to this.”</li>
+    <li><strong>Ask for a comparison.</strong> “Compare it with something from a kitchen.”</li>
+    <li><strong>Ask for a picture.</strong> “Draw it as a simple diagram or table.”</li>
+    <li><strong>Compare similar ideas.</strong> “Show the difference between these two in a table.”</li>
+  </ul>
+
+  <h2 id="explain">How do you use the Feynman technique with AI?</h2>
+  <p>
+    To use the Feynman technique with AI, explain a topic in your own words and ask AI to find what is wrong or missing.
   </p>
   <p>
-    That last question is the one that turns a summary into thinking. A
-    conventional précis flattens a text into its most agreeable form; asking
-    what is missing keeps it in view as an argument someone made.
+    The Feynman technique means explaining an idea so simply that a beginner could follow it. It’s named after the physicist Richard Feynman. The place where you stop is the part that you need to learn again.
   </p>
+  <ol>
+    <li><strong>Close your notes and the chat.</strong></li>
+    <li><strong>Explain the idea.</strong> Write five sentences or use voice mode.</li>
+    <li><strong>Give your text to AI</strong> with the prompt below.</li>
+    <li><strong>Go back to your source.</strong> Read only the part that you missed, then explain it again.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 4, find what I don’t understand</p>
+    <pre>I’ll explain [topic] in my own words: [your explanation]
+
+Don’t explain it again for me.
+Show me:
+1. What is correct
+2. What is wrong
+3. What is missing
+4. Which word I used without explaining it
+Then ask me one question about my weakest point.</pre>
+  </div>
   <p>
-    And a summary is not a substitute for the source when the source is what you
-    are trying to learn from. Use it to decide what to read closely, and to
-    check your reading afterwards.
+    <strong>Good to know.</strong> Reading a clear answer feels like learning. It isn’t proof. If you can’t explain it without the chat, you don’t know it yet.
   </p>
 
-  <h2 id="skills">Learn New Skills With AI</h2>
+  <h2 id="skills">How do you practise a new skill with AI?</h2>
   <p>
-    Skills are different from knowledge: you cannot acquire them by reading a
-    good explanation. The model's role is scaffolding around your own practice.
+    To practise a new skill with AI, try the task yourself first, ask for feedback on one mistake and then try a slightly harder version.
   </p>
   <p>
-    What works well: producing a sequence &mdash; what to learn in what order,
-    and how to tell when you are ready to move on. Generating exercises at your
-    level, endlessly, which is usually the constraint. Reviewing what you
-    produced and pointing at the specific weakness rather than praising it.
-    Being the thing you explain your work to, which forces you to articulate it.
+    Knowing and doing are different. You can read a whole book about negotiation and still not know what to say in a real meeting. AI can give you situations to practise:
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>Skill</th><th>What you do</th><th>What AI does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Skill">A language</th><td data-label="What you do">Speak or write</td><td data-label="What AI does">Plays the waiter and corrects you after the talk</td></tr>
+      <tr><th scope="row" data-label="Skill">Writing</th><td data-label="What you do">Write the text</td><td data-label="What AI does">Shows the weakest sentence and says why</td></tr>
+      <tr><th scope="row" data-label="Skill">Negotiation</th><td data-label="What you do">Make your offer</td><td data-label="What AI does">Plays a customer who says no</td></tr>
+      <tr><th scope="row" data-label="Skill">Spreadsheets</th><td data-label="What you do">Build the formula</td><td data-label="What AI does">Gives you a small table with one problem</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prompt">
+    <p>Prompt 5, practise a skill</p>
+    <pre>I want to practise: [skill]
+My level: [your level]
+
+Give me one short, realistic task. Wait for my answer.
+Then tell me one thing that was good and the one mistake that matters most.
+Don’t correct it for me. Give me a hint and let me try again.
+When I get it right, make the next task a little harder.</pre>
+  </div>
   <p>
-    What does not work is letting it produce the artifact. If you want to learn
-    to write, having it write is exactly the wrong use. If you want to learn to
-    code, reading generated code teaches you far less than writing broken code
-    and fixing it. The friction is not an obstacle to the learning; in a lot of
-    cases it <em>is</em> the learning.
-  </p>
-  <p>
-    A reasonable rule: use it before and after the effort, not instead of it.
+    <strong>Good to know.</strong> If the first task is too hard, ask for a finished example with one step missing. You fill in this step.
   </p>
 
-  <h2 id="trap">The comprehension trap</h2>
+  <h2 id="remember">How do you remember more with AI and active recall?</h2>
   <p>
-    This is the thing to watch for. Language models produce fluent, confident,
-    well-organized prose, and reading fluent prose about a difficult subject
-    creates a strong feeling of understanding. The feeling is not evidence.
+    To remember more, let AI quiz you while your notes are closed. Then repeat the quiz after a few days.
   </p>
   <p>
-    The test is straightforward and slightly uncomfortable: close the window and
-    explain it. If you cannot, you read an explanation rather than learned
-    something. Do that check often enough and the tool becomes genuinely
-    powerful, because you find the gaps immediately instead of at the point
-    where somebody asks you a question.
+    This uses two methods from memory research:
+  </p>
+  <ul>
+    <li><strong>Active recall</strong> means getting an answer out of your own memory, without looking.</li>
+    <li><strong>Spaced repetition</strong> means doing it again after some time.</li>
+  </ul>
+  <p>
+    <strong>Does it work better than reading?</strong> Yes. In <a href="https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/">a memory study from 2006</a>, one group read a text about 14 times. Another group read it about three times and tested themselves. One week later, the test group remembered 61% and the reading group 40%.
   </p>
   <p>
-    Start with <a href="/learn/">Learn</a> if you want to apply this to
-    understanding AI itself &mdash; the fundamentals are ordered so each piece
-    builds on the last.
+    <strong>When should you repeat?</strong> It depends on when you need the knowledge. These times come from <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">a study with more than 1,350 people</a>:
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>You need it in</th><th>Repeat it after</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="You need it in">One week</th><td data-label="Repeat it after">One to three days</td></tr>
+      <tr><th scope="row" data-label="You need it in">One year</th><td data-label="Repeat it after">About three to five weeks</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prompt">
+    <p>Prompt 6, make a quiz from my notes</p>
+    <pre>Use only my notes: [paste them]
+
+Ask me 8 questions, one at a time. Wait for each answer.
+Mix easy and difficult questions. Ask at least two about a new situation.
+After each answer, say if it’s correct and show the line in my notes.
+At the end, make flashcards only for the questions that I got wrong.</pre>
+  </div>
+  <p>
+    Write your own notes first, by hand if you can. When you choose the important points, you’re already learning. Then take a photo and ask AI to make the notes tidy.
+  </p>
+  <p>
+    <strong>Good to know.</strong> Put the next quiz in your calendar. Some AI assistants can also send you five questions at a fixed time.
+  </p>
+
+  <h2 id="check">How do you check what AI teaches you?</h2>
+  <p>
+    To check what AI teaches you, compare its main points with a book, a course or an official page before you learn them.
+  </p>
+  <p>
+    AI can explain something wrong in a very clear way. This is called an AI hallucination. A beginner often can’t see it, so check the first lesson of every new topic.
+  </p>
+  <p>
+    When I build an AI workflow for my own work, I do every step myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. This is my manual check, and you can use it for an AI lesson too:
+  </p>
+  <ol>
+    <li><strong>Choose five main points</strong> from the lesson.</li>
+    <li><strong>Find each point</strong> in a source that you trust.</li>
+    <li><strong>Do one example yourself.</strong> Use a pen or a calculator.</li>
+    <li><strong>Mark each point</strong> as correct, wrong or invented.</li>
+    <li><strong>Correct the lesson.</strong> Add your source to the chat and ask again.</li>
+  </ol>
+  <p>
+    For example, Nora works in a shop and wants to understand sales reports. She checks an AI lesson about numbers. The result could look like this:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>What AI said</th><th>What Nora found</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="What AI said">The median is the middle number in a sorted list</th><td data-label="What Nora found">Her book says the same</td><td data-label="Check">Correct</td></tr>
+      <tr><th scope="row" data-label="What AI said">Sales go up 20%, then down 20%, so nothing changes</th><td data-label="What Nora found">100 becomes 120, and 120 becomes 96</td><td data-label="Check">Wrong</td></tr>
+      <tr><th scope="row" data-label="What AI said">“See page 45 of your book”</th><td data-label="What Nora found">Page 45 is about another topic</td><td data-label="Check">Invented</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The bug is that the lesson never tested its own rule with real numbers. So Nora adds one line to her prompt, “Show each rule with a calculation that I can repeat”. Nora and her lesson are made up, but the calculation is real.
+  </p>
+  <p>
+    Our guide on <a href="/articles/how-to-check-ai-output/">how to check AI output</a> gives you more help.
+  </p>
+
+  <h2 id="risks">What are the risks of learning with AI?</h2>
+  <p>
+    The main risks of learning with AI are false confidence, wrong facts, less practice, shared private data and broken school rules. A simple habit helps with each one:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Risk</th><th>What happens</th><th>Simple habit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Risk">False confidence</th><td data-label="What happens">A clear text feels easy, so you think you know it</td><td data-label="Simple habit">Explain it without the chat</td></tr>
+      <tr><th scope="row" data-label="Risk">Wrong facts</th><td data-label="What happens">AI invents a source or shows only one side</td><td data-label="Simple habit">Open the source and ask what other experts say</td></tr>
+      <tr><th scope="row" data-label="Risk">Less practice</th><td data-label="What happens">AI writes your text, so AI does the exercise</td><td data-label="Simple habit">Try for 10 minutes before you ask</td></tr>
+      <tr><th scope="row" data-label="Risk">Shared private data</th><td data-label="What happens">You paste a work file or personal details</td><td data-label="Simple habit">Remove names, prices and private facts first</td></tr>
+      <tr><th scope="row" data-label="Risk">Broken school rules</th><td data-label="What happens">Your teacher doesn’t allow AI for this homework</td><td data-label="Simple habit">Ask first and say how you used AI</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    <strong>Is it bad if learning feels difficult?</strong> No. A bad explanation wastes your time, but thinking about a difficult question helps you learn. Let AI remove the first one and keep the second.
+  </p>
+
+  <h2 id="questions">Frequently asked questions about learning with AI</h2>
+  <h3>Which AI tool is best for learning?</h3><p>The best AI tool for learning depends on your task. ChatGPT with Study mode and Gemini with Guided Learning are made for tutoring. Gemini Notebook, which was called NotebookLM, is good for learning from your own files. Claude can be a tutor too, with a prompt like Prompt 3.</p><h3>Can I learn anything with AI for free?</h3><p>Yes, you can learn many topics with free AI tools. ChatGPT, Gemini and Claude have free versions with limits. For a skill that needs your hands, such as cooking or first aid, you also need real practice and a real teacher.</p><h3>Does AI make you lazy?</h3><p>AI can make you lazy if you ask for the answer before you try. Try first, ask for a hint second and explain the idea in your own words at the end.</p><h3>Can AI replace a teacher?</h3><p>No, AI can’t fully replace a teacher. It can answer questions at any time, but a teacher knows you, sees when you’re stuck and is responsible for correct information.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Choose one topic and copy Prompt 1. If you want to understand AI itself, start with <a href="/learn/">our simple AI lessons</a>.
+    </p>
+  </div>
 </Guide>
