@@ -1,7 +1,7 @@
 ---
 // Where can AI lend a hand? Pick a team and see the same jobs without AI and
 // with AI. Copied from lend-a-hand.html (the part between its START and END
-// comments) with its text, design and movement unchanged. Fonts and colours
+// comments), with an intro added under the heading. Fonts and colours
 // come from the site; the brain picture is public/img/home/brain-maze-ai.webp.
 // All the text is in the HTML; the script only shows one team at a time.
 ---
@@ -12,7 +12,7 @@
  background:var(--lh-bg);color:var(--lh-ink);font:400 1.0625rem/1.5 var(--lh-body);padding:clamp(56px,7vw,96px) 0}
 .lh *{box-sizing:border-box}.lh-in{max-width:1200px;margin:0 auto;padding:0 clamp(20px,3.2vw,40px)}.lh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .lh h2,.lh h3{font-family:var(--lh-head);font-weight:400;font-style:normal;font-synthesis:none;margin:0;text-wrap:balance}
-.lh h2{text-align:center;font-size:clamp(2.125rem,1.43rem + 2.95vw,3.25rem);line-height:1.08;letter-spacing:-.01em;color:inherit}.lh-lead{margin:12px 0 0;text-align:center;font-size:1.1875rem;color:var(--lh-mute)}
+.lh h2{text-align:center;font-size:clamp(2.125rem,1.43rem + 2.95vw,3.25rem);line-height:1.08;letter-spacing:-.01em;color:inherit}.lh-lead{margin:12px 0 0;text-align:center;font-size:1.1875rem;color:var(--lh-mute)}.lh-intro{max-width:720px;margin:16px auto 0;text-wrap:pretty}
 .lh-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}.lh-tabs[hidden]{display:none}
 .lh-tabs button{font:600 1.0625rem/1.25 var(--lh-body);color:var(--lh-ink);background:none;border:1.5px solid var(--lh-ink);border-radius:999px;padding:13px 24px;cursor:pointer;transition:background .2s,color .2s}.lh-tabs button:hover{background:#ffecc8}.lh-tabs button[aria-selected=true]{background:#07513f;border-color:#07513f;color:#fff}.lh button:focus-visible,.lh a:focus-visible{outline:3px solid #c8372d;outline-offset:3px}
 .lh-stage{position:relative;margin-top:32px}.lh-p{display:grid;grid-template-columns:1fr 1fr}.lh-p+.lh-p{margin-top:32px}.lh-js .lh-p{margin-top:0}.lh-js .lh-p:not(.on){display:none}
@@ -22,12 +22,13 @@
 .lh-link{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:12px;margin-top:24px;font-weight:600;color:var(--lh-ink);text-decoration:none}.lh-link:hover{color:var(--tg-kick,#96341b)}.lh-link svg{width:20px;height:12px;transition:transform .2s}.lh-link:hover svg{transform:translateX(4px)}
 .lh-end{margin:14px 0 0;text-align:center;font:400 1.3125rem/1.35 var(--lh-head);text-wrap:balance}
 .lh-go .lh-a li{animation:lh-a .4s ease-out}.lh-go .lh-z li{animation:lh-z .45s .12s ease-out backwards}@keyframes lh-a{from{opacity:0;transform:translateX(-10px)}}@keyframes lh-z{from{opacity:0;transform:translateX(-10px)}}
-@media(max-width:900px){.lh h2,.lh-lead{text-align:left}.lh-tabs{justify-content:flex-start}.lh-p{grid-template-columns:minmax(0,1fr)}.lh-a{border-right:1px solid #94a99a88;border-bottom:0;padding:24px 22px 92px}.lh-z{padding:92px 22px 24px}.lh:not(.lh-js) .lh-a,.lh:not(.lh-js) .lh-z{padding:24px 22px}.lh li{min-height:0}.lh-brain{width:150px}.lh-link{justify-self:start}.lh-end{text-align:left}}
+@media(max-width:900px){.lh h2,.lh-lead{text-align:left}.lh-intro{margin-inline:0}.lh-tabs{justify-content:flex-start}.lh-p{grid-template-columns:minmax(0,1fr)}.lh-a{border-right:1px solid #94a99a88;border-bottom:0;padding:24px 22px 92px}.lh-z{padding:92px 22px 24px}.lh:not(.lh-js) .lh-a,.lh:not(.lh-js) .lh-z{padding:24px 22px}.lh li{min-height:0}.lh-brain{width:150px}.lh-link{justify-self:start}.lh-end{text-align:left}}
 @media(max-width:560px){.lh-tabs{display:grid;grid-template-columns:1fr 1fr}.lh-tabs button{padding:13px 6px}}
 @media(prefers-reduced-motion:reduce){.lh *{animation:none!important;transition:none!important}}
 </style>
 <div class="lh-in">
 <h2 id="lh-title">Where can AI lend a hand?</h2>
+<p class="lh-lead lh-intro">Every team has small jobs that come back each week, such as reports, notes and emails. AI can do a big part of that work, and you check the result. Thinking Gravity shows you how, with free guides in plain words.</p>
 <p class="lh-lead">Choose your team and see what changes.</p>
 <div class="lh-tabs" role="tablist" aria-label="Teams" hidden><button type="button" role="tab" id="lh-t-mkt" aria-controls="lh-mkt">Marketing</button><button type="button" role="tab" id="lh-t-dev" aria-controls="lh-dev">Programming</button><button type="button" role="tab" id="lh-t-sal" aria-controls="lh-sal">Sales</button><button type="button" role="tab" id="lh-t-sup" aria-controls="lh-sup">Customer support</button></div>
 <div class="lh-stage">
