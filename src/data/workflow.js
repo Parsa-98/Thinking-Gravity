@@ -17,6 +17,13 @@ export const departments = [
       "Research, drafting, campaign planning and performance analysis, and where a marketer still has to make the call.",
   },
   {
+    id: "sales",
+    hub: "/use-ai/sales/",
+    hubTitle: "Use AI for Sales",
+    hubBlurb:
+      "Call prep, call notes, follow up emails and stalled deals, with five prompts to copy and what to check before you send.",
+  },
+  {
     id: "hr",
     hub: "/use-ai/hr/",
     hubTitle: "Use AI for HR",
