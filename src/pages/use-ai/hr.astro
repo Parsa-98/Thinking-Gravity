@@ -1,163 +1,253 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "job-descriptions", label: "How to Use AI for Job Descriptions" },
-  { id: "candidates", label: "How to Use AI for Candidate Research" },
-  { id: "communications", label: "How to Use AI for Employee Communications" },
-  { id: "administration", label: "How to Use AI for HR Administration" },
-  { id: "limits", label: "The limits that are not optional" },
+  { id: "what", label: "What can AI do in human resources?" },
+  { id: "first", label: "Which HR tasks can you use AI for first?" },
+  { id: "job-descriptions", label: "How do you write a job description with AI?" },
+  { id: "candidates", label: "How can AI help with resume screening and interviews?" },
+  { id: "onboarding", label: "How do you use AI for employee onboarding?" },
+  { id: "policies", label: "How do you use AI for HR policy questions?" },
+  { id: "feedback", label: "How do you use AI to analyse employee feedback?" },
+  { id: "check", label: "How do you check AI results in HR?" },
+  { id: "risks", label: "What are the risks and legal rules of AI in HR?" },
+  { id: "questions", label: "Common questions about using AI in HR" },
+];
+
+const takeaways = [
+  "Use AI for HR writing, such as job descriptions, interview questions, onboarding plans and policy answers.",
+  "Read each resume yourself before you ask AI. People often copy the AI’s choice, even when it’s unfair.",
+  "Remove names and private details, and use only AI tools that your company has approved.",
+  "Give AI your own policy text, so it doesn’t guess the answer.",
+  "A person makes every decision about hiring, pay, performance and dismissal.",
+];
+
+const faq = [
+  { q: "Is ChatGPT good for HR?", a: "Yes, ChatGPT is good for HR writing tasks, such as job descriptions, interview questions and drafts of HR policies. It’s not a safe way to choose candidates or give legal advice. Claude, Gemini and Microsoft Copilot can do similar writing tasks." },
+  { q: "What is the best AI tool for HR?", a: "The best AI tool for a small HR team to start with is the general AI assistant that your company already approves. Add special HR software only when you know which task needs it." },
+  { q: "Can I use AI for HR for free?", a: "Yes, you can use free AI assistants for HR tasks without personal data, such as a job description. For resumes or employee data, use a business tool that your company has approved." },
+  { q: "Will AI replace HR?", a: "No, AI is unlikely to replace HR completely. It can take over some writing and admin work, such as interview scheduling. People are still needed for hiring decisions, difficult conversations and trust." },
 ];
 ---
 
 <Guide
-  title="How to Use AI in HR: Job Descriptions, Candidates and Communication"
-  description="How to use AI for job descriptions, candidate research, employee communication and HR admin, plus the fairness and privacy limits you cannot ignore."
-  keywords="how to use AI in HR, AI job descriptions, AI candidate screening, AI employee communications, HR automation"
-  heading="Use AI for HR"
-  lede="HR runs on writing, reading and record-keeping, which is why AI fits it well. It is also the function where getting it wrong has the most direct consequences for individual people, so the limits deserve as much attention as the uses."
+  title="How to Use AI for HR With 5 Prompts You Can Copy"
+  description="Learn how to use AI for HR, from job descriptions to onboarding. Copy five prompts and see which decisions about people AI should never make."
+  keywords="how to use AI for HR, AI in HR, AI for human resources, AI resume screening, AI job description, AI onboarding, HR prompts, AI HR policy"
+  heading="How to Use AI for HR"
+  lede="You can use AI for HR to write job descriptions, prepare interviews, plan onboarding, answer policy questions and sort employee feedback. Give the AI real information, remove personal data and check the result. A person should make every decision about people."
   image="/img/illustrations/use-ai/ai-for-hr-team-meeting.webp"
   sections={sections}
-  reading={["what-is-a-large-language-model", "retrieval-augmented-generation", "what-is-machine-learning"]}
+  reading={["retrieval-augmented-generation", "what-is-machine-learning"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    Almost every HR task is a document task: describing a role, comparing
-    applications, explaining a policy, recording what was agreed. Language
-    models are good at document tasks. That makes HR one of the most immediately
-    useful places to apply them &mdash; and one where a careless application can
-    affect somebody's job.
+    This guide is for HR managers, small HR teams and business owners who do HR themselves. You get five AI prompts for HR to copy and a safe order for using AI in hiring.
   </p>
   <p>
-    This guide covers four practical uses and then the constraints that are not
-    negotiable.
+    The examples use a small hotel with 30 employees. The hotel is made up, but the tasks are the same in most small companies.
   </p>
 
-  <h2 id="job-descriptions">How to Use AI for Job Descriptions</h2>
+  <h2 id="what">What can AI do in human resources?</h2>
   <p>
-    Most job descriptions are bad in a predictable way: a list of everything
-    anybody could imagine the role touching, written to protect the company
-    rather than to attract the right person.
+    Human resources (HR) teams can use AI for recruitment, onboarding, HR policies and employee feedback. It’s best at reading, writing and sorting text. A person still makes every decision about hiring, pay and performance.
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>HR task</th><th>What AI can do</th><th>What a person decides</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="HR task">Recruitment</th><td data-label="What AI can do">Draft job descriptions and interview questions</td><td data-label="What a person decides">Who gets an interview and the job</td></tr>
+      <tr><th scope="row" data-label="HR task">Onboarding</th><td data-label="What AI can do">Draft a first week plan and welcome emails</td><td data-label="What a person decides">What the new employee needs</td></tr>
+      <tr><th scope="row" data-label="HR task">HR policies</th><td data-label="What AI can do">Find the answer in your own policy text</td><td data-label="What a person decides">Special cases and exceptions</td></tr>
+      <tr><th scope="row" data-label="HR task">Employee feedback</th><td data-label="What AI can do">Group survey comments by topic</td><td data-label="What a person decides">What the company changes</td></tr>
+    </tbody>
+  </table></div>
   <p>
-    A model helps most when you give it the raw truth and ask it to shape it.
-    Start by writing, in plain notes, what the person will actually do in their
-    first ninety days, who they work with, what the hard part of the job is, and
-    what genuinely cannot be taught. Hand that over and ask for a description
-    that leads with the work rather than the company boilerplate.
-  </p>
-  <p>
-    Then use it as an editor. Ask which requirements would exclude a capable
-    candidate without improving the hire &mdash; degree requirements for roles
-    that do not need one, arbitrary year counts, tool names that could be
-    learned in a week. Ask it to flag language that skews the applicant pool.
-    This is a text-pattern task and models are reasonably good at it, though
-    they are a prompt for your judgment rather than a substitute for it.
-  </p>
-  <p>
-    Finally, ask for the description rewritten at two lengths: a full version
-    and a short one for job boards. That is a formatting job, and the model does
-    it instantly.
+    Recruitment is the most common use of AI in HR. In <a href="https://www.shrm.org/topics-tools/news/ai-hr-2026-from-hype-to-measured-human-centered-impact">a 2026 SHRM survey of 1,908 HR professionals</a>, 39% said their organisation uses AI in HR, and 27% said it uses AI for recruiting.
   </p>
 
-  <h2 id="candidates">How to Use AI for Candidate Research</h2>
+  <h2 id="first">Which HR tasks can you use AI for first?</h2>
   <p>
-    There is a safe version of this and an unsafe version, and the line is
-    sharp.
+    To use AI for HR safely, start with tasks that repeat, use no private data and are easy to check. A job description is a good first task. A decision about a person is not, because a mistake can hurt someone.
   </p>
+  <ul>
+    <li><strong>Start here.</strong> Job descriptions, interview questions, onboarding plans, training quizzes and staff announcements.</li>
+    <li><strong>Be careful.</strong> Resumes, survey comments and performance notes. They contain personal data. Remove names first, and use only an AI tool that your company has approved.</li>
+    <li><strong>Keep for people.</strong> Hiring, promotion, pay, warnings, dismissal and conversations about health or conflict.</li>
+  </ul>
   <p>
-    The safe version is summarization for your own reading. Paste in an
-    application and ask for a factual summary against the criteria you defined
-    in advance: which requirements are evidenced, which are not mentioned, what
-    questions you should ask at interview. You still read the application. The
-    summary is a reading aid.
-  </p>
-  <p>
-    It is also useful after the fact: turning your own messy interview notes
-    into a structured record, or drafting the questions for a competency you
-    have not interviewed for before.
-  </p>
-  <p>
-    The unsafe version is asking a model to rank, score or reject candidates.
-    Models learn patterns from historical text, and historical hiring text
-    carries historical bias. A system that scores applications can reproduce
-    that bias at a scale no individual interviewer could, while looking
-    objective. In several jurisdictions automated decision-making in employment
-    is directly regulated; assume that anything touching a hiring outcome needs
-    a legal review before it goes anywhere near production.
-  </p>
-  <p>
-    A workable rule: AI can help you read faster. It should not decide who you
-    read.
+    Before you use AI for an HR task, ask one question. What happens to a person if the AI is wrong? If the answer is “they could lose a job, money or trust”, a person must do that part. You can read more in <a href="#risks">the risks and legal rules</a> below.
   </p>
 
-  <h2 id="communications">How to Use AI for Employee Communications</h2>
+  <h2 id="job-descriptions">How do you write a job description with AI?</h2>
   <p>
-    Internal communication has a specific failure mode &mdash; the writer knows
-    the context so well that the message assumes things the reader does not
-    know. Models are useful precisely because they do not have that context.
+    To write a job description with AI, give an AI assistant the real daily tasks, the must-have skills and the pay. Then ask it to find requirements that the job doesn’t need. You can use the same text as a job posting. Follow these three steps:
   </p>
+  <ol>
+    <li><strong>Collect the facts.</strong> Ask the manager what the person will do in the first three months.</li>
+    <li><strong>Create the draft.</strong> Paste the facts into ChatGPT, Claude or Gemini with the prompt below.</li>
+    <li><strong>Check every requirement.</strong> Delete each one that a good candidate could learn at work.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 1, write a job description</p>
+    <pre>Write a job description for [job title] at [type of company]. Use only these facts.
+Main tasks: [list]
+Must-have skills: [list]
+Skills we can teach: [list]
+Pay, hours and place: [details]
+
+Use simple words and stay under 300 words.
+Then list every word or requirement that could keep a good candidate from applying, and explain why.
+If a fact is missing, ask me. Don’t invent it.</pre>
+  </div>
   <p>
-    Draft the announcement, then ask: what would somebody who has not been in
-    these meetings misunderstand here? What question will people ask that this
-    does not answer? Where does this sound like it is avoiding something?
-  </p>
-  <p>
-    For policy questions, the reliable pattern is retrieval rather than recall.
-    Paste the relevant policy text into the prompt and ask the model to answer
-    the employee's question <em>from that text</em>, saying explicitly if the
-    text does not cover it. Without the document, it will answer from a general
-    impression of how policies usually work, which is not the same as your
-    policy.
-  </p>
-  <p>
-    Tone changes are also easy wins: the same message written for a whole
-    company, for one team, and as an FAQ.
+    For example, a small hotel needs a receptionist. The manager’s notes ask for a university degree. AI may mark the degree as a problem, because the daily tasks are welcoming guests, answering calls and handling bookings. The manager can then replace the degree with “friendly, organised and able to speak English”.
   </p>
 
-  <h2 id="administration">How to Use AI for HR Administration</h2>
+  <h2 id="candidates">How can AI help with resume screening and interviews?</h2>
   <p>
-    Administration is the least glamorous and probably the highest-value
-    category, because it is where the hours actually go.
+    AI can help with resume screening by comparing each resume with your written job criteria. It can also prepare interview questions. Don’t let AI score, rank or reject candidates, because it can copy unfair choices from past hiring. This problem is called hiring bias.
   </p>
   <p>
-    Realistic uses: summarizing a long email thread into a decision and its
-    owner; turning a recorded meeting transcript into notes and actions;
-    drafting the twelve slightly different onboarding emails a new joiner needs;
-    converting a process somebody explained verbally into a written checklist;
-    keeping a running list of what is outstanding across several cases.
+    A human check at the end is not enough. In <a href="https://www.washington.edu/news/2025/11/10/people-mirror-ai-systems-hiring-biases-study-finds/">a 2025 University of Washington study</a>, 528 people chose candidates with help from AI. When the AI was strongly biased, people followed its choice about 90% of the time.
   </p>
   <p>
-    Where a workflow is genuinely repeatable and the steps are stable, this is
-    the part worth automating properly rather than doing by hand in a chat
-    window. That is the difference between using AI and building with it, and it
-    is covered in <a href="/use-ai/operations/">using AI for operations</a>.
+    So do your own review before you ask AI.
+  </p>
+  <h3>A safe order for resume screening with AI</h3>
+  <p>
+    Use these four steps for every candidate:
+  </p>
+  <ol>
+    <li><strong>Write your criteria.</strong> Choose three to five job criteria before you open any resume.</li>
+    <li><strong>Read the resume yourself.</strong> Write down your own opinion.</li>
+    <li><strong>Ask AI what you missed.</strong> Remove the name, photo, age and address first.</li>
+    <li><strong>Make the decision yourself.</strong> Write a reason that you can explain to the candidate.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 2, prepare for an interview</p>
+    <pre>Here are my job criteria: [3 to 5 criteria]
+Here is a resume without personal details: [paste it]
+
+For each criterion, show the exact words in the resume that support it. If there is nothing, write “not mentioned”.
+Then write one interview question for each point that is not clear.
+Don’t score, rank or recommend the candidate.</pre>
+  </div>
+  <p>
+    Tell candidates how you use AI. In <a href="https://www.gartner.com/en/newsroom/press-releases/2025-07-31-gartner-survey-shows-just-26-percent-of-job-applicants-trust-ai-will-fairly-evaluate-them">a 2025 Gartner survey of 2,918 job candidates</a>, only 26% trusted AI to evaluate them fairly.
   </p>
 
-  <h2 id="limits">The limits that are not optional</h2>
+  <h2 id="onboarding">How do you use AI for employee onboarding?</h2>
   <p>
-    Three constraints apply to every use above.
+    To use AI for employee onboarding, give an AI assistant the job title, the tools and the roles the new employee will work with. Then ask for an onboarding checklist and a training plan for the first week.
+  </p>
+  <div class="prompt">
+    <p>Prompt 3, plan the first week</p>
+    <pre>Create a first week plan for a new [job title].
+Working hours: [hours]
+Tools to learn: [list]
+People to meet: [roles, not names]
+Must finish in week one: [forms, training, safety rules]
+
+Make a table with the day, the task, who helps and how we know it’s done.
+Plan no more than three main tasks a day.
+At the end, list 5 questions a new employee may be afraid to ask.</pre>
+  </div>
+  <p>
+    The last line of the prompt is useful, because new employees often don’t ask simple questions. At the hotel, a new receptionist may want to know who to call when a guest gets angry at night. Add the answer to the plan before the first day.
   </p>
   <p>
-    <strong>Personal data.</strong> Applications, performance notes and health
-    information are personal data under most privacy regimes. Whether they may
-    be pasted into a given tool depends on your contract with that vendor and
-    on where the data is processed. This is a question for whoever owns data
-    protection at your organization, and the answer is often
-    &ldquo;only in the enterprise tenancy, not the consumer app.&rdquo;
+    A manager should still welcome the new employee in person. When the plan works well, you can automate the reminders and forms. Our guide to <a href="/use-ai/operations/">using AI for operations</a> explains how.
+  </p>
+
+  <h2 id="policies">How do you use AI for HR policy questions?</h2>
+  <p>
+    To answer an HR policy question with AI, give the AI your own policy text and tell it to use only that text. Without it, AI can give a general answer that is wrong for your company or country. Follow these three steps:
+  </p>
+  <ol>
+    <li><strong>Copy the policy.</strong> Take the correct part of your employee handbook and check its date.</li>
+    <li><strong>Ask the question.</strong> Use the prompt below and leave out the employee’s name.</li>
+    <li><strong>Check the quote.</strong> Find the quoted sentence in your handbook before you answer.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 4, answer from your policy</p>
+    <pre>Answer the employee question using only the policy below.
+Quote the sentence you used.
+If the policy doesn’t answer the question, write “The policy doesn’t say. Ask HR.”
+
+Policy: [paste the text and its date]
+Question: [paste the question without names]</pre>
+  </div>
+  <p>
+    For example, a hotel employee asks, “Can I move five holiday days to next year?” A general AI answer may say yes, because many companies allow it. The hotel’s policy may allow only three days. The quote shows HR where to check the rule.
   </p>
   <p>
-    <strong>Decisions about people.</strong> Hiring, promotion, discipline and
-    termination should have a human decision-maker who can explain the reasoning
-    without referring to a model. If the explanation is &ldquo;the system said
-    so,&rdquo; the process is not defensible.
+    An HR chatbot can work in the same way. It searches your documents first and then writes an answer. Read how this method, called <a href="/articles/retrieval-augmented-generation/">retrieval-augmented generation</a>, works. Always give employees a way to reach a person, especially for questions about health, pay or conflict.
+  </p>
+
+  <h2 id="feedback">How do you use AI to analyse employee feedback?</h2>
+  <p>
+    To analyse employee feedback with AI, remove names from the employee survey, ask an AI assistant to group the comments by topic and check the numbers yourself. Then read the original comments before you act.
+  </p>
+  <ol>
+    <li><strong>Protect people.</strong> Remove names, job titles and details that show who wrote a comment.</li>
+    <li><strong>Group the comments.</strong> Use the prompt below in an AI tool that your company has approved.</li>
+    <li><strong>Check the count.</strong> For example, count every comment about work hours yourself. Then compare your number with the AI number.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 5, group survey comments</p>
+    <pre>Here are employee survey comments without names: [paste them]
+
+Group them by topic. For each topic, show the number of comments and 2 exact quotes.
+List comments that don’t fit any topic. Don’t hide them.
+Don’t guess who wrote a comment or how a person feels.
+Don’t suggest actions yet.</pre>
+  </div>
+  <p>
+    Don’t try this with a very small team. If only four people answered, everyone may know who wrote each comment. Talk to the team in person.
+  </p>
+
+  <h2 id="check">How do you check AI results in HR?</h2>
+  <p>
+    To check AI results in HR, do a small part of the task yourself, give AI the same material and compare the two results. Look for wrong facts, missing information and unfair treatment.
   </p>
   <p>
-    <strong>Accuracy.</strong> A confident summary of a document you did not
-    read is a risk, not a shortcut. Spot-check against the source, especially
-    for anything that will be quoted back to an employee.
+    I’m Parsa Abbasi, a senior SEO specialist. I do this manual check when I build AI workflows for my own work. I do the steps myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. You can use the same method for HR tasks:
   </p>
+  <ol>
+    <li><strong>Do a small part yourself.</strong> Take five policy questions or 10 survey comments.</li>
+    <li><strong>Give AI the same material.</strong> Use the same rules that you used.</li>
+    <li><strong>Compare line by line.</strong> Check every name, date, number and quote.</li>
+    <li><strong>Test for fairness.</strong> Change only the name or gender in an example and run it again. The answer should stay the same.</li>
+    <li><strong>Correct the prompt.</strong> Then test it on new material.</li>
+  </ol>
   <p>
-    Used within those limits, AI removes a large amount of drafting and
-    reading from HR work and leaves the judgment where it belongs.
+    For more help, read <a href="/articles/how-to-check-ai-output/">how to check AI output for mistakes</a>.
   </p>
+
+  <h2 id="risks">What are the risks and legal rules of AI in HR?</h2>
+  <p>
+    The main risks of AI in HR are unfair decisions, leaked personal data and wrong information. Employment law, privacy law and AI law can all apply. These risks matter because one mistake can cost a person a job.
+  </p>
+  <ul>
+    <li><strong>Bias.</strong> AI can treat groups of people differently. Test the tool, and let a person decide.</li>
+    <li><strong>Data privacy.</strong> Resumes, health details and performance notes are personal data. Don’t paste them into a personal or free AI account.</li>
+    <li><strong>Wrong information.</strong> AI can invent a law or a policy. Check legal points with an official source or a lawyer.</li>
+    <li><strong>GDPR.</strong> In the EU, people have <a href="https://gdpr-info.eu/art-22-gdpr/">the right not to be judged only by a computer</a> in important decisions, with a few exceptions. An automatic rejection of a job application can be one of these decisions.</li>
+    <li><strong>EU AI Act.</strong> This law lists <a href="https://artificialintelligenceact.eu/annex/3/">AI that filters job applications or evaluates employees</a> as high-risk. Strict rules for these systems start on 2 December 2027. See <a href="/news/eu-ai-act-high-risk-deadline-moved/">what the EU AI Act means at work</a>.</li>
+  </ul>
+  <p>
+    Write a short AI policy for your HR team. It should name the approved tools, the data nobody may paste and the person who checks the result. Rules are different in the US, the UK and other countries, so check your local employment law. This is general information, not legal advice.
+  </p>
+
+  <h2 id="questions">Common questions about using AI in HR</h2>
+  <h3>Is ChatGPT good for HR?</h3><p>Yes, ChatGPT is good for HR writing tasks, such as job descriptions, interview questions and drafts of HR policies. It’s not a safe way to choose candidates or give legal advice. Claude, Gemini and Microsoft Copilot can do similar writing tasks.</p><h3>What is the best AI tool for HR?</h3><p>The best AI tool for a small HR team to start with is the general AI assistant that your company already approves. Add special HR software only when you know which task needs it.</p><h3>Can I use AI for HR for free?</h3><p>Yes, you can use free AI assistants for HR tasks without personal data, such as a job description. For resumes or employee data, use a business tool that your company has approved.</p><h3>Will AI replace HR?</h3><p>No, AI is unlikely to replace HR completely. It can take over some writing and admin work, such as interview scheduling. People are still needed for hiring decisions, difficult conversations and trust.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Take one job description that you already have and use Prompt 1 to find requirements you don’t need. Then <a href="/ai-skills-test/">take the free AI skills test</a> to see which guide to read next.
+    </p>
+  </div>
 </Guide>

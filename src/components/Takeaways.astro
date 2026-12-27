@@ -34,6 +34,9 @@ const { items = [], heading = "The short version", html = false } = Astro.props;
     font-size: var(--fs-h4);
     line-height: 1.35;
     color: var(--slate);
+    /* inside a guide's text, article headings get a big top gap: not here */
+    margin-top: 0;
+    padding-top: 0;
   }
 
   .takeaways ul {
