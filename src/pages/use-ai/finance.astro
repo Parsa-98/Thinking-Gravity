@@ -1,162 +1,241 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "spreadsheets", label: "How to Analyze Spreadsheets With AI" },
-  { id: "research", label: "How to Use AI for Financial Research" },
-  { id: "documents", label: "How to Summarize Financial Documents" },
-  { id: "forecasting", label: "How to Use AI for Forecasting" },
-  { id: "checks", label: "The checks that make it safe" },
+  { id: "what", label: "What can AI do for small business finance?" },
+  { id: "spreadsheets", label: "How do you use AI for financial calculations?" },
+  { id: "documents", label: "How do you summarise contracts and invoices with AI?" },
+  { id: "expenses", label: "How do you use AI to categorise business expenses?" },
+  { id: "analysis", label: "How do you use AI for financial analysis?" },
+  { id: "cash-flow", label: "How do you use AI for cash flow forecasting?" },
+  { id: "check", label: "How do you check AI finance work for accuracy?" },
+  { id: "risks", label: "What are the risks of using AI in finance?" },
+  { id: "questions", label: "Common questions about using AI for finance" },
+];
+
+const takeaways = [
+  "Let AI read, sort and explain. Let a spreadsheet calculate.",
+  "Ask AI for a formula, not for a final number.",
+  "Compare the total before and after AI sorts your transactions.",
+  "Remove account numbers, bank logins and names before you paste anything.",
+  "A person approves every payment, tax return and final report.",
+];
+
+const faq = [
+  { q: "What is the best AI tool for small business finance?", a: "The best AI tool for a small business to start with is the AI inside its own spreadsheet or accounting software, such as Copilot in Excel or Gemini in Google Sheets. A general AI assistant, such as ChatGPT or Claude, can also help with formulas, explanations and summaries." },
+  { q: "Can I use AI for finance for free?", a: "Yes, you can start with a free AI assistant for formulas, simple explanations and examples without private data. For real company numbers, use a business tool with clear privacy rules." },
+  { q: "Can AI replace an accountant?", a: "No, AI can’t replace an accountant. It can sort transactions and prepare drafts, but an accountant knows the tax rules, asks about missing details and takes responsibility for the result." },
+  { q: "Can I use AI for my personal finances?", a: "Yes, AI can help you plan a monthly budget, explain money terms and compare ways to pay back a debt. Use a spreadsheet for the calculations, keep your bank logins private and ask a professional before a big decision." },
 ];
 ---
 
 <Guide
-  title="How to Use AI in Finance: Spreadsheets, Research and Forecasting"
-  description="How to use AI for spreadsheet analysis, financial research, document summaries and forecasting, including why language models get arithmetic wrong and how to work around it."
-  keywords="how to use AI in finance, analyze spreadsheets with AI, AI financial research, AI document summary, AI forecasting"
-  heading="Use AI for Finance"
-  lede="Finance is the function where AI's single biggest weakness &mdash; producing confident numbers that are not correct &mdash; matters most. It is also a function full of document work where it helps a great deal. The trick is knowing which is which."
+  title="How to Use AI for Finance With 5 Prompts to Copy"
+  description="Learn how to use AI for finance, from expenses to cash flow. Copy five prompts, let your spreadsheet do the maths and find AI mistakes early."
+  keywords="how to use AI for finance, AI in finance, AI financial analysis, AI cash flow forecasting, AI bookkeeping, AI finance prompts, AI for small business finance"
+  heading="How to Use AI for Finance"
+  lede="You can use AI for finance to read contracts, categorise expenses, explain budget changes and test a cash flow forecast. Let AI work with the words and let a spreadsheet calculate the numbers. Then check the result before you make a decision."
   image="/img/illustrations/use-ai/ai-for-finance-balance-scale.webp"
   sections={sections}
-  reading={["how-language-models-work", "how-reasoning-models-work", "how-ai-models-are-evaluated"]}
+  reading={["how-language-models-work", "what-is-machine-learning"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    Start with the thing that causes the most trouble. A language model does not
-    calculate. It predicts text. When you ask one to add a column of figures, it
-    is producing the most probable-looking answer rather than performing
-    arithmetic, and on anything longer than a few steps it will sometimes be
-    wrong in a way that looks entirely normal.
+    This guide is for small business owners, freelancers and finance teams who don’t write code. You get five AI prompts for finance to copy and a simple way to find mistakes.
   </p>
   <p>
-    That single fact determines how every use below should be set up.
+    The examples use a small coffee shop. The shop and its numbers are made up.
   </p>
 
-  <h2 id="spreadsheets">How to Analyze Spreadsheets With AI</h2>
+  <h2 id="what">What can AI do for small business finance?</h2>
   <p>
-    There are two distinct ways a product can answer a question about your
-    spreadsheet, and they have very different reliability.
+    AI can help with small business finance in four ways. It can summarise contracts and invoices, categorise expenses, explain budget changes and test a cash flow forecast. A person still approves every payment, tax return and final report.
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>Finance task</th><th>What AI can do</th><th>What the spreadsheet does</th><th>What a person decides</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Finance task">Contracts and invoices</th><td data-label="What AI can do">Find dates, fees and unusual terms</td><td data-label="What the spreadsheet does">Compare the amounts</td><td data-label="What a person decides">What to sign or pay</td></tr>
+      <tr><th scope="row" data-label="Finance task">Business expenses</th><td data-label="What AI can do">Suggest a category</td><td data-label="What the spreadsheet does">Add the totals</td><td data-label="What a person decides">Which category is correct</td></tr>
+      <tr><th scope="row" data-label="Finance task">Financial analysis</th><td data-label="What AI can do">Suggest reasons for a change</td><td data-label="What the spreadsheet does">Compare budget and actual costs</td><td data-label="What a person decides">What to change</td></tr>
+      <tr><th scope="row" data-label="Finance task">Cash flow forecast</th><td data-label="What AI can do">Ask what is missing</td><td data-label="What the spreadsheet does">Calculate each month</td><td data-label="What a person decides">Which plan to use</td></tr>
+    </tbody>
+  </table></div>
   <p>
-    <strong>Predicted answers.</strong> You paste a table into a chat window and
-    ask for the total. The model reads the numbers as text and generates a
-    plausible result. Sometimes right, sometimes not, with no signal telling
-    them apart.
-  </p>
-  <p>
-    <strong>Computed answers.</strong> The model writes code or a formula, a
-    real engine runs it against the real data, and you are shown what came back.
-    The model is doing the part it is good at &mdash; translating your question
-    into an operation &mdash; and the machine is doing the arithmetic. Most
-    dedicated data-analysis features work this way.
-  </p>
-  <p>
-    Prefer the second. A practical test: ask the tool to show its working. If it
-    can show you the formula, the query or the code, you can check the logic and
-    the number came from a calculation. If it cannot, treat the figure as a
-    guess.
-  </p>
-  <p>
-    Good questions for the computed mode: which line items moved most against
-    budget, which customers account for the majority of the variance, which
-    entries look inconsistent with the rest of the column. Then have the model
-    explain the result in prose you can put in front of someone. Explanation is
-    where it excels.
+    The table shows the main rule of this guide. AI reads and explains, the spreadsheet calculates, and you decide.
   </p>
 
-  <h2 id="research">How to Use AI for Financial Research</h2>
+  <h2 id="spreadsheets">How do you use AI for financial calculations?</h2>
   <p>
-    Never ask a model to recall a financial figure. Share prices, revenue,
-    multiples, rates and filings all change, and the model's training data has a
-    cut-off it will not warn you about.
+    To use AI for financial calculations, ask an AI assistant to write a spreadsheet formula, and let Excel or Google Sheets calculate the result. Don’t trust a final number from a chat, because a wrong number can look right.
   </p>
   <p>
-    Instead, supply the source. Paste in the filing, the report, the rate table,
-    and ask questions about the text in front of it. This turns a recall problem
-    into a reading problem, and reading is the strength.
+    A language model writes the next likely words. It isn’t a calculator. Some AI tools can run code to calculate, which is safer, but you often can’t see which method they used. Read <a href="/articles/how-language-models-work/">how language models predict text</a> to see why.
   </p>
   <p>
-    Where research assistance is genuinely strong: comparing several documents
-    to find where they disagree, extracting a consistent set of fields from
-    twenty inconsistent PDFs, explaining an unfamiliar instrument or accounting
-    treatment in plain terms, and listing what a document conspicuously does not
-    say.
+    AI accuracy in accounting is getting better, but it isn’t perfect. In its Accounting AI Benchmark, the software company DualEntry <a href="https://www.businesswire.com/news/home/20261111339279/en/Google-Now-Has-Two-of-the-Top-AI-Models-for-Accounting-Work-DualEntry-Benchmark-Finds">tested 24 AI models on 101 accounting tasks</a> in 2026. The best model got 91.1% right. That means about one wrong answer in every 11 tasks.
   </p>
-  <p>
-    Tools that search the web as they answer reduce the staleness problem but
-    introduce a sourcing one: a summary is only as good as the page it happened
-    to find. Always follow the citation before the number leaves your desk.
-  </p>
+  <div class="prompt">
+    <p>Prompt 1, get a formula and not a number</p>
+    <pre>I use [Excel or Google Sheets].
+My columns are: [for example, A date, B supplier, C category, D amount]
+I want to know: [for example, total cost per category for March]
 
-  <h2 id="documents">How to Summarize Financial Documents</h2>
-  <p>
-    summarization is the most dependable use in this guide, with one
-    qualification: a summary is a lossy compression, and which parts get lost is
-    not under your control unless you specify it.
-  </p>
-  <p>
-    So specify it. Rather than &ldquo;summarize this contract,&rdquo; ask for
-    the payment terms, the termination rights, the liability cap, the notice
-    periods and anything unusual compared with a standard agreement of this
-    type. Structured extraction against a checklist you wrote is far more useful
-    than a free-form précis, and far easier to verify.
-  </p>
-  <p>
-    For long documents, ask for the summary with references &mdash; section
-    numbers or short quotations &mdash; so each claim can be traced back. A
-    summary you cannot trace is a summary you have to re-read the document to
-    trust, which defeats the purpose.
-  </p>
+Write the formula and tell me which cell to put it in.
+Explain each part in simple words.
+Don’t calculate the answer yourself.
+Give me a small test with 3 rows, so I can check that the formula works.</pre>
+  </div>
 
-  <h2 id="forecasting">How to Use AI for Forecasting</h2>
+  <h2 id="documents">How do you summarise contracts and invoices with AI?</h2>
   <p>
-    A language model is not a forecasting model. It has no view of your business
-    and cannot extrapolate a time series in any statistically meaningful sense.
-    Asking one for next quarter's revenue produces a number-shaped opinion.
-  </p>
-  <p>
-    What it does well is everything around the forecast:
+    To summarise a contract or an invoice with AI, tell it exactly what to find and ask for the page number and the exact words. Then compare the answers with the original document. Ask for these five points:
   </p>
   <ul>
-    <li>
-      Building the model structure. Describe the business and ask what drivers
-      the forecast should be decomposed into, and what the sheet should look
-      like.
-    </li>
-    <li>
-      Generating scenarios. Ask for the assumptions that would have to be true
-      for a downside case, and which of them you could check today.
-    </li>
-    <li>
-      Stress-testing yours. Give it your assumptions and ask which is doing the
-      most work, and what happens if that one is wrong by twenty percent.
-    </li>
-    <li>
-      Writing the commentary. Once the numbers exist and are computed properly,
-      turning variance into readable narrative is quick and reliable.
-    </li>
+    <li>Total price and extra fees</li>
+    <li>Payment dates</li>
+    <li>Price increases</li>
+    <li>End date and automatic renewal</li>
+    <li>How to cancel</li>
   </ul>
+  <div class="prompt">
+    <p>Prompt 2, read a contract or a report</p>
+    <pre>Read this [contract, invoice or report]. Use only this document.
+
+Find: the total price, extra fees, payment dates, price increases, end date, automatic renewal and how to cancel.
+For each point, show the page or section and the exact words.
+Write “not in the document” if something is missing.
+Then list 3 questions to ask before I sign or pay.</pre>
+  </div>
   <p>
-    Statistical forecasting is a different branch of machine learning entirely
-    &mdash; useful, well established, and not what a chat interface is doing.
-    <a href="/articles/what-is-machine-learning/">What machine learning actually
-    is</a> covers the distinction.
+    A short summary can leave out the one sentence that costs you money. For example, the coffee shop’s contract for its card reader may renew for another year if nobody cancels in time. A question about the end date finds this rule. “Summarise this contract” may not.
   </p>
 
-  <h2 id="checks">The checks that make it safe</h2>
+  <h2 id="expenses">How do you use AI to categorise business expenses?</h2>
   <p>
-    Four habits make the difference between a useful assistant and an
-    embarrassing error in a board pack.
+    To categorise business expenses with AI, give an AI assistant your category list and a list of transactions without account numbers. Ask it to mark every transaction that it isn’t sure about.
+  </p>
+  <ol>
+    <li><strong>Prepare the list.</strong> Export the date, supplier and amount from your bank or accounting software. Remove account numbers and personal names.</li>
+    <li><strong>Give AI your categories.</strong> Use the same category names as your accountant.</li>
+    <li><strong>Check the “ask me” transactions first.</strong> Then check the largest amounts.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 3, categorise expenses</p>
+    <pre>Categorise these business transactions. Use only these categories: [your list]
+
+For each one, show the date, supplier, amount, category and a short reason.
+Write “ask me” if you are not sure. Don’t guess.
+Mark loan payments, refunds, equipment and possible private costs.
+Don’t change, remove or add any amount.
+Give me a table that I can paste into a spreadsheet.
+
+Transactions: [paste date, supplier and amount]</pre>
+  </div>
+  <p>
+    Copy the result back into your spreadsheet. The total must be the same as before. If the totals are different, AI changed or missed a transaction.
+  </p>
+
+  <h2 id="analysis">How do you use AI for financial analysis?</h2>
+  <p>
+    To use AI for financial analysis, calculate the differences in a spreadsheet first. Then ask an AI assistant which numbers changed the most and what could be the reason. You can do this for a budget, monthly costs or profit margin. Comparing a budget with the real result is called variance analysis.
+  </p>
+  <div class="prompt">
+    <p>Prompt 4, explain a budget change</p>
+    <pre>Here is my budget and my actual result for [month].
+The differences are already calculated. Don’t recalculate them.
+
+1. Which 3 differences matter most, and why?
+2. Give possible reasons. Mark each one as a guess.
+3. What document or person can confirm each reason?
+4. Write a summary of 5 sentences for someone who doesn’t work in finance.
+
+What I already know: [for example, new supplier, price change, holiday]
+Table: [paste it]</pre>
+  </div>
+  <p>
+    For example, the coffee shop planned to spend $900 on milk and spent $1,080. That is $180 more, or 20% over budget. AI may say that the shop sold more coffee. The invoices may show that the supplier raised the price. Always check the reasons from AI against real documents, such as invoices, before you make a decision.
+  </p>
+
+  <h2 id="cash-flow">How do you use AI for cash flow forecasting?</h2>
+  <p>
+    To use AI for cash flow forecasting, let AI find missing costs and suggest scenarios, and let a spreadsheet calculate the numbers. A cash flow forecast shows how much money comes in, goes out and stays in the bank.
+  </p>
+  <ol>
+    <li><strong>Start with your bank balance.</strong> Add the money you expect to receive and pay each month.</li>
+    <li><strong>Ask AI what is missing.</strong> Yearly insurance, taxes and repairs are easy to forget.</li>
+    <li><strong>Test a bad month.</strong> Change the numbers in Excel or Google Sheets and see if you still have enough cash.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 5, test a cash flow forecast</p>
+    <pre>Act as a careful finance manager for a small business. Here is my cash flow forecast for [number] months: [paste it]
+
+First, ask me up to 5 questions about costs or income that may be missing.
+Then list the 3 numbers that are most likely to be wrong, and explain why.
+Suggest a normal, a good and a bad scenario. Tell me which cells to change for each one.
+Don’t predict sales and don’t invent numbers.</pre>
+  </div>
+  <p>
+    For example, the coffee shop starts the month with $6,000. It expects to receive $9,000 and pay $10,500, so $4,500 is left. If one office customer pays its $3,000 bill a month late, only $1,500 is left. Now the owner knows which customer to call first.
   </p>
   <p>
-    Insist on computed rather than predicted numbers. Verify anything that will
-    be quoted, against the source, every time. Keep confidential material inside
-    whatever tenancy your organization has actually approved for it. And record
-    where AI was involved in a piece of work, because when a number is
-    questioned six months later, knowing how it was produced is the whole
-    answer.
+    A chat assistant doesn’t know your future sales. Special forecasting tools learn from past data with <a href="/articles/what-is-machine-learning/">machine learning</a>, but they need good data and a human check too.
+  </p>
+
+  <h2 id="check">How do you check AI finance work for accuracy?</h2>
+  <p>
+    To check AI finance work, do a small part yourself, compare the two results line by line and make sure the totals match. This manual check helps you find bookkeeping mistakes before they reach your reports.
   </p>
   <p>
-    None of this is exotic. It is the same skepticism finance already applies to
-    a spreadsheet somebody else built.
+    I’m Parsa Abbasi, a senior SEO specialist, and I do this manual check when I build AI workflows for my own work. I do every step myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. You can check finance work in the same way:
   </p>
+  <ol>
+    <li><strong>Sort 10 transactions yourself.</strong> Write down the reason for each category.</li>
+    <li><strong>Give AI the same 10.</strong> Use the same category list.</li>
+    <li><strong>Compare line by line.</strong> Mark every difference, even a small one.</li>
+    <li><strong>Correct the prompt.</strong> Add the missing rule and test it with new transactions.</li>
+    <li><strong>Check the totals every time.</strong> They must match your bank statement.</li>
+  </ol>
+  <p>
+    Here is what a check of the coffee shop’s transactions could show:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Transaction</th><th>Sorted by AI</th><th>Sorted by a person</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Transaction">Loan payment, $500</th><td data-label="Sorted by AI">Expense, $500</td><td data-label="Sorted by a person">Loan $450, interest $50</td></tr>
+      <tr><th scope="row" data-label="Transaction">Coffee machine, $2,400</th><td data-label="Sorted by AI">Shop supplies</td><td data-label="Sorted by a person">Equipment</td></tr>
+      <tr><th scope="row" data-label="Transaction">Refund to a customer, $40</th><td data-label="Sorted by AI">Other costs</td><td data-label="Sorted by a person">Lower sales</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The bug is the same in all three lines. AI saw money leaving the bank and called it a normal cost. The new rule in the prompt is “First decide if the payment is a cost, a loan, equipment or a refund”. Ask your accountant which rules apply in your country.
+  </p>
+  <p>
+    For other tasks, read <a href="/articles/how-to-check-ai-output/">how to check AI output for mistakes</a>.
+  </p>
+
+  <h2 id="risks">What are the risks of using AI in finance?</h2>
+  <p>
+    The main risks of using AI in finance are wrong numbers, bad tax advice, leaked financial data and payments that nobody checked. Here is one simple rule for each risk.
+  </p>
+  <ul>
+    <li><strong>AI hallucinations.</strong> AI can give wrong numbers with confidence. In <a href="https://www.morningstar.com/news/pr-newswire/20261006ln64736/finance-teams-now-spend-a-quarter-of-their-week-fact-checking-ai-new-datarails-survey-finds">a 2026 Datarails survey of 270 US finance leaders</a>, 65% said their most common problem is a confident answer based on the wrong data. Compare every AI number with your bank statement, invoice or spreadsheet.</li>
+    <li><strong>Wrong tax advice.</strong> AI can mix up countries and years. In <a href="https://www.cpapracticeadvisor.com/2026/01/13/are-businesses-losing-money-by-using-chatgpt-style-tax-and-financial-advice/176233/">a Dext survey of 500 Canadian accountants and bookkeepers</a>, 50% knew a business that lost money because of wrong AI advice. Use AI to prepare questions, and let an accountant or the official tax website answer them.</li>
+    <li><strong>Data privacy.</strong> Never paste bank logins, card numbers, tax numbers or salaries with names. Use an AI tool that your company has approved.</li>
+    <li><strong>Payments without approval.</strong> <a href="/articles/how-ai-agents-work/">AI agents</a> can work inside your apps. Don’t let an agent send money without approval from a person.</li>
+  </ul>
+  <p>
+    This is general information, not financial, tax or legal advice.
+  </p>
+
+  <h2 id="questions">Common questions about using AI for finance</h2>
+  <h3>What is the best AI tool for small business finance?</h3><p>The best AI tool for a small business to start with is the AI inside its own spreadsheet or accounting software, such as Copilot in Excel or Gemini in Google Sheets. A general AI assistant, such as ChatGPT or Claude, can also help with formulas, explanations and summaries.</p><h3>Can I use AI for finance for free?</h3><p>Yes, you can start with a free AI assistant for formulas, simple explanations and examples without private data. For real company numbers, use a business tool with clear privacy rules.</p><h3>Can AI replace an accountant?</h3><p>No, AI can’t replace an accountant. It can sort transactions and prepare drafts, but an accountant knows the tax rules, asks about missing details and takes responsibility for the result.</p><h3>Can I use AI for my personal finances?</h3><p>Yes, AI can help you plan a monthly budget, explain money terms and compare ways to pay back a debt. Use a spreadsheet for the calculations, keep your bank logins private and ask a professional before a big decision.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Choose 10 old transactions and try Prompt 3. When the results are correct, read <a href="/use-ai/operations/">how to use AI for operations</a> to make the task repeatable. You can also <a href="/ai-skills-test/">take the free AI skills test</a>.
+    </p>
+  </div>
 </Guide>
