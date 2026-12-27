@@ -1,158 +1,261 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "planning", label: "How to Use AI for Project Planning" },
-  { id: "automation", label: "How to Automate Repetitive Workflows" },
-  { id: "documentation", label: "How to Create Documentation With AI" },
-  { id: "processes", label: "How to Use AI to Improve Processes" },
-  { id: "failure", label: "Designing for the day it gets it wrong" },
+  { id: "what", label: "What can AI do for business operations?" },
+  { id: "choose", label: "Which tasks should you automate first?" },
+  { id: "documentation", label: "How do you write an SOP with AI?" },
+  { id: "processes", label: "How do you find bottlenecks with AI?" },
+  { id: "automation", label: "How do you automate a workflow with AI?" },
+  { id: "planning", label: "How do you use AI for project planning?" },
+  { id: "check", label: "How do you check an AI workflow?" },
+  { id: "failure", label: "What are the risks of AI in operations?" },
+  { id: "questions", label: "Common questions about using AI for operations" },
+];
+
+const takeaways = [
+  "Use a rule for steps that never change, AI for messy text and a person for decisions.",
+  "Start with one task that you do often and can check easily.",
+  "Write the steps down before you automate them.",
+  "Let AI do one step of a workflow, not all of them.",
+  "Test with 10 old examples, and approve every result in the first two weeks.",
+];
+
+const faq = [
+  { q: "What is the difference between AI and automation?", a: "Automation follows fixed rules, such as “save every new order in this folder”. AI can work with text that is different every time, such as an email. Many good workflows use both." },
+  { q: "Can ChatGPT automate my business tasks?", a: "ChatGPT can do single steps, such as writing an SOP or reading an order that you paste. If a task must start by itself when an email arrives, you usually need an automation tool, such as Zapier or Make, that connects your apps to AI." },
+  { q: "Do I need to write code to automate operations with AI?", a: "No, you don’t need to write code for a simple workflow. No-code tools let you connect your apps with blocks and menus. Ask a developer for help when the workflow handles payments, health data or a big database." },
+  { q: "Will AI replace operations managers?", a: "AI will probably not replace operations managers. It can prepare information and do repeated steps, but a person still chooses the priorities, solves unusual problems and is responsible for the result." },
 ];
 ---
 
 <Guide
-  title="How to Use AI for Operations: Planning, Automation and Documentation"
-  description="Using AI in operations: project planning, automating workflows, writing documentation and analyzing processes, plus where automation reliably breaks."
-  keywords="how to use AI for operations, AI workflow automation, AI project planning, AI documentation, process improvement with AI"
-  heading="Use AI for Operations"
-  lede="Operations is where using AI turns into building with it. The step from asking a model a question to wiring it into a workflow that runs without you is the step most people skip, and it is where the durable gains are."
+  title="How to Use AI for Operations With 5 Prompts to Copy"
+  description="Learn how to use AI for operations, from SOPs to simple workflows. Copy five prompts, choose your first task and test AI before you trust it."
+  keywords="how to use AI for operations, AI in business operations, AI workflow automation, write SOP with AI, AI project planning, process improvement with AI, find bottlenecks"
+  heading="How to Use AI for Operations"
+  lede="You can use AI for operations to write work instructions, find slow steps, read orders, automate workflows and plan projects. Start with one repeated task, let AI do one step and let a person approve the result."
   image="/img/illustrations/use-ai/ai-for-operations-conveyor-belt.webp"
   sections={sections}
-  reading={["how-ai-agents-work", "how-reasoning-models-work", "retrieval-augmented-generation"]}
+  reading={["how-ai-agents-work", "how-reasoning-models-work"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    Every other guide on this site describes a person sitting at a keyboard,
-    asking for something and reading the answer. That is a real gain and it
-    stops the moment you stop typing.
+    This guide is for small business owners and managers who don’t write code. You get five AI prompts for operations and a test that finds the mistakes before your customers do. Copy a prompt into an AI assistant, such as ChatGPT or Claude, and replace the text in square brackets.
   </p>
   <p>
-    Operations is the function that turns a repeated manual action into a
-    process that runs whether or not anyone remembers it. Applied to AI, that is
-    the difference between a useful habit and a capability the organization
-    owns.
+    The examples use a small print shop. The shop, its orders and its numbers are made up.
   </p>
 
-  <h2 id="planning">How to Use AI for Project Planning</h2>
+  <h2 id="what">What can AI do for business operations?</h2>
   <p>
-    Models are strong at decomposition. Describe an outcome, the constraints and
-    the people available, and ask for the work broken into phases with
-    dependencies and the things that could block each one. The first pass is
-    usually generic, which is fine &mdash; it is a checklist to argue with, not
-    a plan to adopt.
+    AI can write work instructions, read orders and forms, find slow steps, plan projects and prepare weekly reports. It works best with text that looks different every time, such as emails. For steps that never change, a simple rule is usually cheaper and safer.
   </p>
   <p>
-    The second pass is where it earns its place. Feed your plan back and ask
-    which task is most likely to slip, which dependency is implicit rather than
-    stated, what has to be true for the timeline to hold, and what nobody has
-    been assigned. Those are pattern-recognition questions across a large amount
-    of project text, and that is a strength.
+    So each step in your work can go to one of three places:
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>Who does it</th><th>Good for</th><th>Example in a print shop</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Who does it">A simple rule</th><td data-label="Good for">Steps that are always the same</td><td data-label="Example in a print shop">Save every new order in one folder</td></tr>
+      <tr><th scope="row" data-label="Who does it">AI</th><td data-label="Good for">Text that is different every time</td><td data-label="Example in a print shop">Find the size and quantity in an email</td></tr>
+      <tr><th scope="row" data-label="Who does it">A person</th><td data-label="Good for">Decisions that cost money or trust</td><td data-label="Example in a print shop">Approve a discount or a late delivery</td></tr>
+    </tbody>
+  </table></div>
   <p>
-    A pre-mortem is the single most useful prompt in this category: <em>it is
-    three months later and this project failed &mdash; write the explanation.</em>
-    You get a list of risks in narrative form, and narrative risks are far
-    easier for a team to react to than a risk register.
-  </p>
-  <p>
-    What it cannot supply is politics, capacity and history. Who is already
-    overloaded, which team will resist, what happened the last time this was
-    attempted. That context has to come from you or the plan is fiction.
+    Most small teams are still at the start. In <a href="https://www.uschamberfoundation.org/workforce/half-of-small-business-workers-use-ai-most-to-boost-productivity-not-automate-jobs">a 2026 US survey of 1,070 small business workers</a>, half used AI at work. Only 6% of those AI users said that their main use was a workflow that runs almost alone.
   </p>
 
-  <h2 id="automation">How to Automate Repetitive Workflows</h2>
+  <h2 id="choose">Which tasks should you automate first?</h2>
   <p>
-    Not everything repetitive should be automated with AI. Deterministic steps
-    &mdash; move this file, copy this field, send when this happens &mdash;
-    belong in ordinary automation, which is cheaper, faster and predictable.
+    Automate a task first if you do it often, the steps are nearly the same and a mistake is easy to see and correct. Don’t start with the task that you hate most or the one that looks most impressive.
   </p>
   <p>
-    AI earns its place at the steps that need judgment over unstructured text:
-    reading a message and deciding what it is about, extracting fields from a
-    document that has no fixed format, summarizing, drafting, classifying.
+    Write down your repeated tasks for one week. Note how often you do each task and how many minutes it takes. Then use this prompt:
   </p>
+  <div class="prompt">
+    <p>Prompt 1, choose your first task</p>
+    <pre>Help me choose one task to automate first.
+My tasks: [task, times per week, minutes each time]
+
+For each task, tell me:
+1. Is the input always the same, or different every time?
+2. What happens if the result is wrong?
+3. Should a simple rule, AI or a person do it?
+
+Show the answers in a table. Then choose one task and give your reason.
+Ask me if something is missing. Don’t guess the time.</pre>
+  </div>
   <p>
-    A well-built workflow usually alternates. A trigger fires. A rule routes it.
-    A model reads the messy input and produces structured output. A rule checks
-    the output is within expected bounds. A person approves anything consequential.
-    A rule files the result. The AI step is one link in a chain that is otherwise
-    deterministic and inspectable.
-  </p>
-  <p>
-    Two design rules save most of the pain. Ask the model for structured output
-    &mdash; specific fields, fixed options &mdash; rather than prose you then
-    have to parse. And validate before you act: if a field is missing or a value
-    is outside the allowed set, route to a person instead of proceeding.
-  </p>
-  <p>
-    Agent frameworks that plan their own steps are the more ambitious version of
-    this, and they fail in characteristic ways.
-    <a href="/articles/how-ai-agents-work/">How AI agents work</a> covers the loop
-    and where it breaks.
+    <strong>Check the numbers yourself.</strong> A task that takes 5 minutes and comes 30 times a week costs you 150 minutes. A task that takes one hour each month can wait.
   </p>
 
-  <h2 id="documentation">How to Create Documentation With AI</h2>
+  <h2 id="documentation">How do you write an SOP with AI?</h2>
   <p>
-    Documentation is unwritten because writing it is boring and the person who
-    knows the process has better things to do. That is precisely a task worth
-    handing over.
+    To write an SOP with AI, record the person who does the job, turn the recording into text and ask AI to write the steps. An SOP, or standard operating procedure, is a short instruction that shows how to do a task in the same way every time.
   </p>
+  <ol>
+    <li><strong>Talk for 10 minutes.</strong> Explain the task while you do it. Ask your colleague before you record.</li>
+    <li><strong>Turn it into text.</strong> Many phones and meeting tools can make a transcript.</li>
+    <li><strong>Let AI write the steps.</strong> Use the prompt below.</li>
+    <li><strong>Test it.</strong> Ask someone who has never done the task to follow it.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 2, write an SOP</p>
+    <pre>Turn this recording into a standard operating procedure.
+Transcript: [paste it without private data]
+
+Write numbered steps. Start each step with a verb.
+Mark every decision as “If this happens, do this”.
+At the end, list the questions that the transcript doesn’t answer.
+Use only the transcript. Don’t add steps that you think are missing.</pre>
+  </div>
   <p>
-    The best method is transcription-first. Have the person who does the job
-    talk through it for ten minutes while recording. Feed the transcript in and
-    ask for a step-by-step procedure, with the decision points marked and the
-    ambiguities listed as open questions. Then hand the open questions back to
-    the same person. Ten minutes of talking plus five minutes of answering
-    produces a document that would otherwise never have existed.
-  </p>
-  <p>
-    The same trick works on existing artifacts: a Slack thread where a problem
-    was solved becomes a troubleshooting entry, a series of tickets becomes an
-    FAQ, a spreadsheet becomes a description of what it calculates.
-  </p>
-  <p>
-    Keeping documentation current is the harder problem and it is a process
-    problem, not an AI one. What helps is making the update cheap: a monthly
-    prompt that compares the document with the last quarter's tickets and lists
-    what appears to have changed.
+    The list of open questions is the most useful part. It shows what only one person in your team knows. Write the SOP before you automate the task, because an unclear task stays unclear after you automate it.
   </p>
 
-  <h2 id="processes">How to Use AI to Improve Processes</h2>
+  <h2 id="processes">How do you find bottlenecks with AI?</h2>
   <p>
-    Process analysis needs data you probably already have &mdash; timestamps,
-    ticket logs, project histories &mdash; and a way to reason about it. Use
-    computed analysis for the numbers, then the model for interpretation: where
-    does work wait longest, which handovers repeat, which steps get skipped when
-    people are busy.
+    To find bottlenecks with AI, collect the start and end time of each step, let a spreadsheet calculate the waiting time and ask AI for possible reasons. A bottleneck is the slow step that makes everything after it wait.
   </p>
   <p>
-    The interpretation step is the valuable one. Given a bottleneck, ask for
-    several possible causes and, for each, what evidence would confirm or rule
-    it out. That converts a dashboard into an investigation.
+    For example, the print shop writes down four times for every order:
   </p>
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>Average waiting time</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Step">From order to price</th><td data-label="Average waiting time">3 hours</td></tr>
+      <tr><th scope="row" data-label="Step">From price to customer approval</th><td data-label="Average waiting time">26 hours</td></tr>
+      <tr><th scope="row" data-label="Step">From approval to printing</th><td data-label="Average waiting time">5 hours</td></tr>
+    </tbody>
+  </table></div>
   <p>
-    Keep the arithmetic honest: a language model reading raw numbers in a chat
-    window is guessing.
-    <a href="/use-ai/finance/#spreadsheets">The finance guide</a> explains how to
-    tell a computed answer from a predicted one.
+    The team wanted a faster printer. But the longest wait is for the customer’s approval, so a new printer won’t help much.
+  </p>
+  <div class="prompt">
+    <p>Prompt 3, find the reason for a slow step</p>
+    <pre>This is how our process works: [steps]
+These are the average waiting times from my spreadsheet: [table]
+
+Which step makes the others wait?
+Give me 4 possible reasons for the delay.
+For each reason, tell me what I can check this week to see if it’s true.
+Don’t calculate new numbers. Don’t choose one reason as the answer.</pre>
+  </div>
+  <p>
+    AI can make mistakes with numbers, so let the spreadsheet calculate. Our guide on <a href="/use-ai/finance/">how to use AI for finance</a> shows you how.
   </p>
 
-  <h2 id="failure">Designing for the day it gets it wrong</h2>
+  <h2 id="automation">How do you automate a workflow with AI?</h2>
   <p>
-    Any workflow with a model in it will produce a wrong output eventually. The
-    question is what happens next.
+    To automate a workflow with AI, connect your apps in a no-code automation tool, let AI do one step and let a person approve the result. A workflow is a group of steps that always leads to the same result, such as a finished order.
   </p>
   <p>
-    Log the input and output of every AI step, so a bad result can be traced
-    rather than argued about. Put approval gates where the cost of being wrong
-    is high, and nowhere else &mdash; gates everywhere just means nobody reads
-    them. Make sure the workflow can be run manually, because a process only one
-    system can execute is a fragile process. And review the logs periodically:
-    the errors cluster, and the clusters tell you which step needs a better
-    prompt, better retrieval, or a human.
+    A simple order workflow has five parts:
+  </p>
+  <ol>
+    <li><strong>Start.</strong> A new order email arrives.</li>
+    <li><strong>Read.</strong> AI finds the product, size, quantity and date.</li>
+    <li><strong>Check.</strong> A rule looks for empty or strange fields.</li>
+    <li><strong>Approve.</strong> A person looks at the order and says yes.</li>
+    <li><strong>Save.</strong> The tool writes the order into your spreadsheet.</li>
+  </ol>
+  <p>
+    AI does only the second part. This makes a mistake easy to find.
+  </p>
+  <div class="prompt">
+    <p>Prompt 4, read an order email</p>
+    <pre>Read this order email and fill in these fields:
+Product, size, quantity, paper, delivery date, open questions
+
+Use only the email. If a field is not in the email, write “missing”.
+Don’t choose a size, a date or a quantity for the customer.
+If there are boxes, write the number of boxes and the pieces in each box.
+If the customer writes “same as last time”, write “check the old order”.
+Copy the exact words from the email next to each field.
+
+Email: [paste it without private data]</pre>
+  </div>
+  <p>
+    Try the prompt by hand with old emails first. When it works, put it in a tool. Our list of <a href="/best/no-code-ai-agent-builders/">no-code AI agent builders</a> can help you choose one. In the first two weeks, a person should approve every order.
+  </p>
+
+  <h2 id="planning">How do you use AI for project planning?</h2>
+  <p>
+    To use AI for project planning, give it your goal, your team and your deadline, and ask for the tasks and their order. Then ask AI to find what could go wrong, because the first plan is often too general.
   </p>
   <p>
-    Built this way, AI in operations is not a leap of faith. It is one more
-    component with known failure modes, which is how operations treats
-    everything else.
+    A good way to do this is a pre-mortem. You imagine that the project has already failed, and you look for the reasons.
   </p>
+  <div class="prompt">
+    <p>Prompt 5, test your project plan</p>
+    <pre>This is my project plan: [goal, tasks, people, dates]
+
+Imagine that it’s [date] and the project has failed.
+1. Give me the 5 most likely reasons.
+2. For each reason, show the first sign that I would see.
+3. Which task has no person or no date?
+4. Which task can’t start before another one is finished?
+
+Use my plan. If you need to guess, write “guess”.</pre>
+  </div>
+  <p>
+    AI doesn’t know who is already too busy or what went wrong last year. Add these facts yourself, and talk to your team before you change a date.
+  </p>
+
+  <h2 id="check">How do you check an AI workflow?</h2>
+  <p>
+    To check an AI workflow, do the task yourself with 10 real examples, give AI the same examples and compare the results. Look at every field, not only at the first impression.
+  </p>
+  <p>
+    I’m Parsa Abbasi, a senior SEO specialist, and I do this manual check when I build AI workflows for my own work. I do every step myself first. Then I compare my result with the AI result and look for the bug, which is the step where the AI goes wrong. You can check your workflow in the same way:
+  </p>
+  <ol>
+    <li><strong>Choose 10 old examples.</strong> Include short, long and unclear ones.</li>
+    <li><strong>Do the task yourself.</strong> Write down the correct result.</li>
+    <li><strong>Run the AI step.</strong> Use the same 10 examples.</li>
+    <li><strong>Compare every field.</strong> Mark what is wrong or invented.</li>
+    <li><strong>Correct the prompt.</strong> Then test it with 10 new examples.</li>
+  </ol>
+  <p>
+    In the print shop, a test of a first, shorter prompt could look like this:
+  </p>
+  <div class="tw"><table>
+    <thead><tr><th>Words in the email</th><th>AI result</th><th>Correct result</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-label="Words in the email">500 flyers, A5</th><td data-label="AI result">500 flyers, A5</td><td data-label="Correct result">500 flyers, A5</td><td data-label="Check">Correct</td></tr>
+      <tr><th scope="row" data-label="Words in the email">2 boxes with 250 cards each</th><td data-label="AI result">250 cards</td><td data-label="Correct result">500 cards</td><td data-label="Check">Wrong</td></tr>
+      <tr><th scope="row" data-label="Words in the email">Same as last time, please</th><td data-label="AI result">500 flyers, A5</td><td data-label="Correct result">Check the old order</td><td data-label="Check">Invented</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The table shows two bugs. AI didn’t multiply the boxes, and it filled an empty field with a guess. So the prompt needs one new rule for boxes and one for “same as last time”. You can see both rules in Prompt 4.
+  </p>
+  <p>
+    Check 10 results again every month, because emails, products and AI tools change. Our guide on <a href="/articles/how-to-check-ai-output/">how to check AI output for mistakes</a> gives you more help.
+  </p>
+
+  <h2 id="failure">What are the risks of AI in operations?</h2>
+  <p>
+    The main risks of AI in operations are actions without approval, wrong data, shared private information and a workflow that nobody controls. You can reduce them with small permissions and one responsible person.
+  </p>
+  <ul>
+    <li><strong>Actions without approval.</strong> In 2025, <a href="https://www.aol.com/news/replits-ceo-apologizes-ai-agent-065312436.html">an AI agent from Replit deleted a live company database</a>, although it was told not to change anything. Don’t give an <a href="/articles/how-ai-agents-work/">AI agent</a> the right to delete, pay or send without a person.</li>
+    <li><strong>Extra work.</strong> In <a href="https://zapier.com/blog/ai-workslop/">a 2026 Zapier survey of 572 AI users in the US</a>, 48% spent three hours or more each week on correcting AI results. Count this time before you say that AI saves time.</li>
+    <li><strong>Hidden instructions.</strong> An email can contain text that tries to control your AI. This is called <a href="/news/prompt-injection-still-breaks-ai-agents/">prompt injection</a>, and it’s another reason for the approval step.</li>
+    <li><strong>Private data.</strong> Remove names, addresses and prices before you paste text into an AI assistant. Use a tool that your company has approved.</li>
+    <li><strong>No owner.</strong> Choose one person who checks the workflow every month and knows how to do the work by hand.</li>
+  </ul>
+
+  <h2 id="questions">Common questions about using AI for operations</h2>
+  <h3>What is the difference between AI and automation?</h3><p>Automation follows fixed rules, such as “save every new order in this folder”. AI can work with text that is different every time, such as an email. Many good workflows use both.</p><h3>Can ChatGPT automate my business tasks?</h3><p>ChatGPT can do single steps, such as writing an SOP or reading an order that you paste. If a task must start by itself when an email arrives, you usually need an automation tool, such as Zapier or Make, that connects your apps to AI.</p><h3>Do I need to write code to automate operations with AI?</h3><p>No, you don’t need to write code for a simple workflow. No-code tools let you connect your apps with blocks and menus. Ask a developer for help when the workflow handles payments, health data or a big database.</p><h3>Will AI replace operations managers?</h3><p>AI will probably not replace operations managers. It can prepare information and do repeated steps, but a person still chooses the priorities, solves unusual problems and is responsible for the result.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Write down your repeated tasks this week and use Prompt 1 on Friday. If most of them are customer messages, read <a href="/use-ai/support/">how to use AI for customer support</a>.
+    </p>
+  </div>
 </Guide>
