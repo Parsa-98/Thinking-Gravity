@@ -1,169 +1,335 @@
 ---
 import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
 
 const sections = [
-  { id: "research", label: "How to Use AI for Research" },
-  { id: "content", label: "How to Use AI for Content Creation" },
-  { id: "planning", label: "How to Use AI for Campaign Planning" },
-  { id: "data", label: "How to Use AI to Analyze Marketing Data" },
-  { id: "judgment", label: "What stays with you" },
+  { id: "what", label: "Which marketing tasks can AI do for a small business?" },
+  { id: "first", label: "Which marketing task should you use AI for first?" },
+  { id: "research", label: "How do you use AI for market research?" },
+  { id: "plan", label: "How do you plan a small business marketing campaign with AI?" },
+  { id: "content", label: "How do you use AI to write marketing content?" },
+  { id: "results", label: "How can a small business use AI for marketing data analysis?" },
+  { id: "check", label: "How do you check AI marketing work manually?" },
+  { id: "automate", label: "When should a small business automate marketing with AI?" },
+  { id: "risks", label: "What are the risks of using AI in marketing?" },
+  { id: "questions", label: "Common questions about using AI for marketing" },
+];
+
+const takeaways = [
+  "Use AI for marketing tasks that repeat and take a lot of time, such as sorting reviews or writing first drafts.",
+  "Give AI real information, such as customer reviews, your sales numbers and examples of your own writing.",
+  "Do the task yourself once. Then compare your result with the AI result to find mistakes.",
+  "Automate a marketing task only after AI gets it right three times in a row.",
+  "You decide the message, the budget and what gets published.",
+];
+
+const faq = [
+  { q: "How can beginners start using AI for marketing?", a: "Beginners can start using AI for marketing with one weekly task, such as writing social media posts or sorting reviews. Do the task yourself, give the same task to an AI assistant and compare the two results. Add the next task after three correct results in a row." },
+  { q: "Which AI tool is best for small business marketing?", a: "The best AI tool for a small business to start with is a general AI assistant, such as ChatGPT, Claude or Gemini. One AI assistant can help with market research, campaign plans and first drafts. Add a special tool for design, email or reports when you know which task needs it." },
+  { q: "Can I use AI for marketing for free?", a: "Yes, you can use AI for marketing for free. The free plans of ChatGPT, Claude and Gemini are enough to start with market research, planning and first drafts. Free plans have usage limits, so a busy marketing team may need a paid plan." },
+  { q: "Can AI replace a marketing team?", a: "No, AI can’t replace a marketing team. AI can do some marketing tasks, but a person still has to know the customer, choose the message, check the facts and approve the budget." },
+  { q: "Is AI content bad for SEO?", a: "No, AI content isn’t bad for SEO only because AI helped to write it. Google’s spam policies are against websites that publish many unhelpful pages. Check the facts and add your own experience before you publish." },
 ];
 ---
 
 <Guide
-  title="How to Use AI for Marketing: Research, Content, Planning and Data"
-  description="A practical guide to using AI in marketing work: gathering research, drafting content, planning campaigns and reading performance data, plus what still needs a marketer."
-  keywords="how to use AI for marketing, AI marketing research, AI content creation, AI campaign planning, AI marketing analytics"
-  heading="Use AI for Marketing"
-  lede="Marketing work is mostly gathering context, turning it into words, and checking whether the words worked. AI is genuinely useful at the first and second of those, and useful with supervision at the third."
+  title="How to Use AI for Marketing With 4 Prompts to Copy"
+  description="Learn how to use AI for marketing, from customer research to results. Copy four prompts and check AI’s work with a senior SEO specialist’s manual method."
+  keywords="how to use AI for marketing, AI for market research, AI marketing prompts, AI content marketing, AI marketing strategy, AI marketing automation"
+  heading="How to Use AI for Marketing"
+  lede="A small business can use AI for marketing in three steps. Give an AI assistant, such as ChatGPT, Claude or Gemini, real information about your customers. Ask for research, a campaign plan or a first draft. Then check the result before you publish it."
   image="/img/illustrations/use-ai/ai-for-marketing-megaphone-paper-birds.webp"
   sections={sections}
-  reading={["what-is-generative-ai", "ai-search-engines-explained", "how-ai-agents-work"]}
+  reading={["how-ai-agents-work", "ai-search-engines-explained", "what-is-generative-ai"]}
+  updated="2026-12-27"
+  faq={faq}
 >
+  <Takeaways items={takeaways} />
+
   <p>
-    Marketing was one of the first functions where AI tools spread quickly, and
-    also one where the results vary most. The difference is rarely the tool. It
-    is whether the person using it gave the model enough context to produce
-    something specific, and whether anyone checked the output against reality
-    before it was published.
+    This guide is for small business owners, freelancers and marketers in small teams. You get four AI marketing prompts to copy and a simple way to check the results yourself. A free AI assistant is enough to start.
   </p>
   <p>
-    This guide walks through the four jobs marketers most often hand to AI, in
-    the order they usually happen.
+    Every step uses the same example, a small bakery that wants more birthday cake orders. The bakery is made up, but the steps work for other small businesses too.
   </p>
 
-  <h2 id="research">How to Use AI for Research</h2>
+  <h2 id="what">Which marketing tasks can AI do for a small business?</h2>
   <p>
-    Research is the strongest use case, because it plays to what language models
-    do well: reading a large amount of text quickly and reorganizing it around
-    your question.
-  </p>
-  <p>
-    A useful pattern is to give the model the raw material rather than asking it
-    to recall facts. Paste in five competitor landing pages and ask what claims
-    they all make, which ones only one of them makes, and what none of them
-    mention. The last question is usually the most valuable, and it is one a
-    model can answer well because it is a comparison task over text you supplied
-    rather than a recall task over its training data.
-  </p>
-  <p>
-    Where this goes wrong is asking for facts the model has to remember. Market
-    sizes, funding rounds, pricing and product features change constantly, and a
-    model will produce a confident, plausible, wrong number rather than saying
-    it does not know. If a figure matters, get it from the source and paste it
-    in. Tools with live search reduce this problem but do not remove it &mdash;
-    they can still summarize a weak source as though it were authoritative.
-  </p>
-  <p>
-    A reasonable research loop looks like this: collect sources yourself, ask
-    the model to summarize and compare them, ask it to list what is still
-    unknown, then go and fill those gaps. You stay responsible for what enters
-    the pile.
-  </p>
-
-  <h2 id="content">How to Use AI for Content Creation</h2>
-  <p>
-    The common mistake is asking for a finished piece. &ldquo;Write a blog post
-    about email marketing&rdquo; produces exactly what you would expect: text
-    that could have been written about any company, by anyone, at any time.
-  </p>
-  <p>
-    Better results come from treating the model as a drafting assistant that
-    needs a brief. Give it the audience, the single point the piece must land,
-    the evidence you have, the things you are not allowed to claim, and two
-    examples of your existing writing. The output is still a draft, but it is a
-    draft of <em>your</em> piece rather than a generic one.
-  </p>
-  <p>
-    Three tasks where the quality is reliably high:
+    AI marketing tools, such as ChatGPT, Claude and Gemini, can help a small business with four tasks:
   </p>
   <ul>
-    <li>
-      <strong>Rewriting.</strong> Give it your own paragraph and ask for it
-      shorter, plainer, or aimed at a different reader. Much easier than
-      generating from nothing, because the substance is already there.
-    </li>
-    <li>
-      <strong>Variations.</strong> Fifteen subject lines, ten ad headlines, five
-      openings for the same post. You are choosing, not accepting.
-    </li>
-    <li>
-      <strong>Format changes.</strong> Turning a long piece into an email, a
-      script, or a set of social posts. The thinking has been done; this is
-      re-packaging.
-    </li>
+    <li><strong>Market research</strong>, such as finding problems in customer reviews</li>
+    <li><strong>Campaign planning</strong>, such as testing the idea for a new offer</li>
+    <li><strong>Content creation</strong>, such as social media captions, email subject lines and ad copy</li>
+    <li><strong>Marketing data analysis</strong>, such as comparing website traffic and orders</li>
   </ul>
   <p>
-    Publishing unedited AI output is a bad idea for reasons that have nothing to
-    do with search engines. It reads as though nobody cared, which is the
-    opposite of what marketing is for.
+    A person still makes the final decisions. AI doesn’t know your budget, your target audience or your past campaigns unless you tell it.
+  </p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th scope="col">Marketing task</th><th scope="col">What you give AI</th><th scope="col">What AI gives back</th><th scope="col">What you decide</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Market research</th><td data-label="What you give AI">Customer reviews</td><td data-label="What AI gives back">Problems and words that repeat</td><td data-label="What you decide">Which problem matters most</td></tr>
+        <tr><th scope="row">Campaign planning</th><td data-label="What you give AI">Your goal, audience and budget</td><td data-label="What AI gives back">Questions and missing details</td><td data-label="What you decide">Which plan to use</td></tr>
+        <tr><th scope="row">Content creation</th><td data-label="What you give AI">Facts and your own writing</td><td data-label="What AI gives back">Drafts of posts, emails and ads</td><td data-label="What you decide">What gets published</td></tr>
+        <tr><th scope="row">Data analysis</th><td data-label="What you give AI">Clicks, orders and costs</td><td data-label="What AI gives back">What changed and what to check</td><td data-label="What you decide">What to change next</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    You also need time to check AI work. In <a href="https://www.optimizely.com/company/press/2026-global-data-study">a 2026 Optimizely survey of 2,003 marketing leaders</a>, 76% spent at least three hours a week correcting AI output. So start with one small task.
   </p>
 
-  <h2 id="planning">How to Use AI for Campaign Planning</h2>
+  <h2 id="first">Which marketing task should you use AI for first?</h2>
   <p>
-    Planning is where the model is most useful as a challenger rather than a
-    producer. Write your plan first, then ask the model to argue against it.
+    The best marketing task to use AI for first is one that repeats every week and is easy to check, such as sorting customer reviews. Good first AI marketing tasks for a small business are:
+  </p>
+  <ul>
+    <li><strong>Customer review analysis.</strong> AI sorts your Google reviews by topic.</li>
+    <li><strong>Weekly marketing reports.</strong> AI summarises your website traffic and orders.</li>
+    <li><strong>Social media posts and email subject lines.</strong> AI writes the first draft.</li>
+  </ul>
+  <p>
+    Treat AI like a new intern. An intern can save you hours, but you check the work before customers see it. Real marketers say the same. One of the most popular answers in <a href="https://www.reddit.com/r/DigitalMarketing/comments/1uhpucc/how_do_you_use_ai_in_marketing_for_real/">a Reddit discussion about AI in marketing</a> was “I treat it like an intern’s work”.
   </p>
   <p>
-    Prompts that produce something worth reading: what has to be true for this
-    plan to work? Which assumption is the weakest? What would a skeptical
-    customer say when they see this? What is the cheapest way to test the risky
-    assumption before we commit the budget?
+    Choose your marketing strategy yourself. For example, a small bakery can start with its Google reviews. The reviews already exist, and the owner can check them easily.
   </p>
   <p>
-    You can also use it to expand the option space early. Ask for ten angles on
-    a launch, including three you would probably reject, and the rejects are
-    often the useful part &mdash; they show you the edges of the territory.
-  </p>
-  <p>
-    What it cannot do is know your constraints. Budget, brand rules, what your
-    sales team can actually follow up on, what your legal team will not sign
-    off, what you tried last year and why it failed. Unless you put those in the
-    prompt, you get a plan for a company that does not exist.
+    Try it today. Paste 10 reviews without customer names into an AI assistant and write “List the three most common problems in these reviews”. Then see if you found the same problems.
   </p>
 
-  <h2 id="data">How to Use AI to Analyze Marketing Data</h2>
+  <h2 id="research">How do you use AI for market research?</h2>
   <p>
-    Two very different things get called &ldquo;AI analysis,&rdquo; and the
-    difference matters.
+    To use AI for market research, give an AI assistant real customer reviews and ask which problems and wishes repeat. Follow these three steps:
+  </p>
+  <ol>
+    <li>Copy 10 or more customer reviews or customer survey answers. Remove the names.</li>
+    <li>Paste the reviews into ChatGPT, Claude or Gemini with the prompt below.</li>
+    <li>Check that every quote in the answer is in your reviews.</li>
+  </ol>
+  <p>
+    You can also use public reviews of your competitors. They show what your target audience likes and dislikes.
   </p>
   <p>
-    The first is asking a model to read numbers directly in a chat window. It
-    will produce an answer, and the arithmetic may be wrong. Language models
-    generate text token by token; they are not calculators, and multi-step
-    arithmetic over a large table is exactly the situation where they slip.
+    Don’t ask AI to guess what customers want. AI can invent an answer that sounds right.
   </p>
+  <div class="prompt">
+    <p>Prompt 1, learn from customer reviews</p>
+    <pre>Here are customer reviews of my business, [your business]. Use only these reviews.
+
+1. List the 3 things customers praise most.
+2. List the 3 problems they mention most.
+3. For each one, show 2 exact quotes and count how many reviews mention it.
+4. List the words customers use that I can use in my marketing.
+
+If the reviews don’t show something, write “not in the reviews”.
+
+Reviews: [paste them without names]</pre>
+  </div>
   <p>
-    The second is a tool that writes and runs code against your data, then
-    reports what the code returned. This is far more reliable, because the
-    computation is done by the computation engine rather than predicted. Most
-    analysis features in current products work this way. If you are unsure which
-    kind you are using, ask the tool to show its working &mdash; if it can show
-    you the query or the code, the number came from somewhere real.
-  </p>
-  <p>
-    Either way, the model's best contribution is interpretation rather than
-    calculation. Give it the numbers you already trust and ask what changed,
-    what might explain it, and what you would need to look at to tell the
-    explanations apart. That is a reasoning task, and it is a good one.
+    For example, reviews of a small bakery may show that parents order late. They worry that the cake won’t be ready on time. Every bakery says that its cakes are delicious. A bakery that promises a cake on time solves a real customer problem. Use the most common problem from your own reviews in your next marketing campaign.
   </p>
 
-  <h2 id="judgment">What stays with you</h2>
+  <h2 id="plan">How do you plan a small business marketing campaign with AI?</h2>
   <p>
-    Nothing in this guide removes a marketer. It moves the work: less time
-    producing first drafts and summaries, more time deciding what is worth
-    saying, whether a claim is true, and whether the result sounds like your
-    company.
+    To plan a small business marketing campaign with AI, write a short marketing plan and ask an AI assistant, such as ChatGPT, to find the weak points. Then correct the plan and test it with a small part of your marketing budget. Follow these four steps:
+  </p>
+  <ol>
+    <li><strong>Write your marketing plan.</strong> Include your goal, target audience, message, marketing channels and budget.</li>
+    <li><strong>Ask AI to test the plan.</strong> Paste the plan into an AI assistant with the prompt below.</li>
+    <li><strong>Improve the plan.</strong> Answer the questions and correct the weak points.</li>
+    <li><strong>Run a small test.</strong> Test one ad or one email before you spend the full budget.</li>
+  </ol>
+  <p>
+    AI helps you find what is missing in your marketing plan. You still choose the target audience, the message and the budget.
+  </p>
+  <div class="prompt">
+    <p>Prompt 2, test your campaign plan</p>
+    <pre>Act as a careful marketing manager. Here is my campaign plan.
+
+Goal: [for example, 20 more cake orders in March]
+Target audience: [who they are and what worries them]
+Message: [the one thing I want to say]
+Marketing channels: [for example, Instagram and email]
+Budget and time: [amount and number of weeks]
+Earlier campaigns: [what worked and what failed]
+
+First, ask me up to 5 questions, one at a time.
+Then tell me:
+1. The weakest part of the plan
+2. Why a customer may say no
+3. A small, cheap test I can run first</pre>
+  </div>
+  <p>
+    For example, AI may ask the owner of a small bakery how late a customer can order. The answer could be Thursday for a Saturday party. Now the bakery has a clear message for its ads, “Order by Thursday for Saturday”.
   </p>
   <p>
-    Those decisions are the job. The person who understands where the model is
-    reliable and where it is confidently wrong is more valuable than before, not
-    less.
+    You can disagree with AI. Explain why an idea won’t work for your business and ask for another one. When the message is clear, use it in your marketing content.
+  </p>
+
+  <h2 id="content">How do you use AI to write marketing content?</h2>
+  <p>
+    To write marketing content with AI, give an AI assistant real business facts, one customer problem and two examples of your brand voice. Brand voice is how your business sounds in writing.
   </p>
   <p>
-    If you want the underlying mechanics &mdash; why models hallucinate figures,
-    why retrieval helps, why some models reason better than others &mdash; the
-    explainers below cover them. If you want to apply the same approach outside
-    marketing, start with <a href="/use-ai/work/">using AI at work</a>.
+    A small business can use these three steps for social media posts, email marketing and ads:
   </p>
+  <ol>
+    <li>Choose one customer problem and collect your facts, such as prices and dates.</li>
+    <li>Paste the facts and two examples of your writing into an AI assistant with the prompt below.</li>
+    <li>Edit the draft yourself before you publish it.</li>
+  </ol>
+  <p>
+    A short prompt, such as “Write a social media post about our birthday cakes”, can give you a general post like this:
+  </p>
+  <blockquote>
+    <p>
+      Make every birthday unforgettable with our delicious, handcrafted cakes! Baked
+      with love and the finest ingredients. Order yours today!
+    </p>
+  </blockquote>
+  <p>
+    Any bakery could publish this post. The post has no facts, no customer problem and no deadline. A better AI marketing prompt includes real facts, a customer problem and a deadline:
+  </p>
+  <div class="prompt">
+    <p>Prompt 3, draft a post, email or ad</p>
+    <pre>Write a [post, email or ad] for [customer].
+
+- Main message: [one message]
+- Start with this customer problem: [problem from the reviews]
+- Facts you can use: [price, dates, place, delivery]
+- End with one action: [call, order or book]
+- Length: under 60 words
+
+Copy the style of my two examples. Don’t add facts that I didn’t give you. Write 3 versions.
+
+Example 1: [paste your text]
+Example 2: [paste your text]</pre>
+  </div>
+  <p>
+    With this prompt, the new post for a small bakery could look like this:
+  </p>
+  <blockquote>
+    <p>
+      Party on Saturday and no cake yet? Order by Thursday at 5 pm and pick it up on
+      Saturday morning. Choose chocolate, lemon or strawberry. Send us the name and
+      age, and we’ll write them on top.
+    </p>
+  </blockquote>
+  <p>
+    Always edit AI content, because general AI content can reduce trust. In <a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-22-gartner-marketing-survuey-finds-35-percent-of-consumers-rely-on-influencers-less-due-to-ai">a 2026 Gartner survey of 1,006 US consumers</a>, 57% said AI content in marketing made them trust brand messages less. After you publish, collect the clicks and orders to see what worked.
+  </p>
+
+  <h2 id="results">How can a small business use AI for marketing data analysis?</h2>
+  <p>
+    A small business can use AI for marketing data analysis by pasting a table of campaign results into ChatGPT, Claude or Gemini. The AI shows which numbers changed and gives possible reasons. Follow these four steps for a weekly or monthly marketing report:
+  </p>
+  <ol>
+    <li><strong>Collect your marketing metrics.</strong> Put your website traffic, clicks, orders and advertising costs in a spreadsheet. Google Analytics can show your website traffic, and Google Search Console can show your clicks from Google Search.</li>
+    <li><strong>Calculate the totals and the cost per order.</strong> Use the spreadsheet for this, because AI can make mistakes with numbers.</li>
+    <li><strong>Ask AI for possible reasons.</strong> Remove customer names first. Then paste the table into an AI assistant with the prompt below.</li>
+    <li><strong>Check each reason yourself.</strong> Do this before you change your marketing.</li>
+  </ol>
+  <div class="prompt">
+    <p>Prompt 4, understand your results</p>
+    <pre>Here are my marketing results for two periods. Don’t change any number.
+
+1. What changed the most?
+2. Give 3 possible reasons. Mark each one as a guess.
+3. For each reason, tell me how I can check it.
+
+What else happened: [price change, holiday, website problem]
+Results: [paste the table]</pre>
+  </div>
+  <p>
+    For example, a bakery’s social media post gets twice as many clicks but no extra orders. AI may say that the message is weak. The real reason could be an order form that doesn’t work on phones. The owner finds this problem only by opening the form on a phone.
+  </p>
+  <p>
+    So use the AI answer as a list of things to check, not as the final answer.
+  </p>
+
+  <h2 id="check">How do you check AI marketing work manually?</h2>
+  <p>
+    To check AI marketing work manually, do the same task yourself and compare the two results. This quality check helps a small business find AI mistakes and wrong facts before customers see them.
+  </p>
+  <p>
+    I’m Parsa Abbasi, a senior SEO specialist, and I always do this manual check. When I build an AI workflow from my own experience, I do every step myself first. Then I compare my result with the AI result and look for the bug. A bug is the step where the AI workflow goes wrong. When I fix the bug, the workflow gives much better results.
+  </p>
+  <ol>
+    <li><strong>Do the task yourself.</strong> Take a small part, such as 20 keywords or 10 reviews. Write down every step and your result.</li>
+    <li><strong>Give AI the same task.</strong> Use the same material and the same steps.</li>
+    <li><strong>Compare the two results.</strong> Go line by line and mark every difference.</li>
+    <li><strong>Find the bug.</strong> Look for the step where the results become different. Sometimes the mistake is yours.</li>
+    <li><strong>Correct the prompt.</strong> Run the task again, then test the prompt on new material.</li>
+  </ol>
+  <p>
+    For example, a small bakery uses AI for keyword research. Keywords are the words that people type into Google. The bakery wants to sort three keywords into groups.
+  </p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th scope="col">Keyword</th><th scope="col">Sorted by a person</th><th scope="col">Sorted by AI</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">birthday cake near me</th><td data-label="Sorted by a person">Wants to buy</td><td data-label="Sorted by AI">Birthday cakes</td></tr>
+        <tr><th scope="row">order birthday cake online</th><td data-label="Sorted by a person">Wants to buy</td><td data-label="Sorted by AI">Birthday cakes</td></tr>
+        <tr><th scope="row">easy birthday cake recipe</th><td data-label="Sorted by a person">Wants to bake</td><td data-label="Sorted by AI">Birthday cakes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    AI put all three keywords in one group because they share the words “birthday cake”. But a person who searches for a recipe wants to bake a cake, not buy one.
+  </p>
+  <p>
+    The bug is in the prompt. The prompt didn’t ask AI to sort keywords by search intent. Search intent is what a person wants to do after a search. Add this instruction to the prompt and run the task again.
+  </p>
+  <p>
+    Google also recommends a manual check. Its <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">guidance on AI content</a> says it’s critical to check the facts yourself before you publish. For more help, read our guide on <a href="/articles/how-to-check-ai-output/">how to check AI output for mistakes</a>. When the AI result is correct three times in a row, you can think about automation.
+  </p>
+
+  <h2 id="automate">When should a small business automate marketing with AI?</h2>
+  <p>
+    A small business should automate a marketing task with AI after the AI gives three correct results in a row. If you automate the task too early, AI can repeat the same mistake many times.
+  </p>
+  <p>
+    AI marketing automation is useful for repetitive tasks, such as weekly reports, email replies and social media drafts. Automation tools such as Zapier and Make can connect AI to your email, forms and spreadsheets. You can also use an AI agent, which is a tool that completes several steps by itself inside your apps. For example, an AI agent can collect your marketing numbers every Monday and prepare a short report.
+  </p>
+  <p>
+    Use three rules for every AI marketing workflow:
+  </p>
+  <ol>
+    <li><strong>Approve customer content.</strong> A person approves everything that customers see.</li>
+    <li><strong>Approve costs.</strong> A person approves everything that costs money.</li>
+    <li><strong>Check every month.</strong> A person checks a few results, because prices and products change.</li>
+  </ol>
+  <p>
+    To learn more, read <a href="/articles/how-ai-agents-work/">how AI agents work</a>. You can also compare <a href="/best/no-code-ai-agent-builders/">no-code AI agent builders</a>.
+  </p>
+
+  <h2 id="risks">What are the risks of using AI in marketing?</h2>
+  <p>
+    The main risks of AI marketing for small businesses are AI hallucinations, false advertising, fake reviews, data privacy problems and low-quality content. You can reduce each risk with one simple rule.
+  </p>
+  <ul>
+    <li><strong>AI hallucinations.</strong> AI can invent facts that sound true. Check every price, date, number and quote before you publish.</li>
+    <li><strong>False advertising.</strong> In the US, <a href="https://www.ftc.gov/business-guidance/advertising-marketing">ads must be truthful and based on evidence</a>. This includes ads that you write with AI.</li>
+    <li><strong>Fake reviews.</strong> Never ask AI to write a customer review. The FTC, a US consumer protection agency, <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">bans fake reviews</a>, including reviews made with AI.</li>
+    <li><strong>Data privacy.</strong> Remove customer names, emails and phone numbers before you paste anything into an AI tool.</li>
+    <li><strong>Low-quality content.</strong> Publish fewer pages and make each one useful. A website that publishes many unhelpful AI pages can break Google’s spam policies.</li>
+  </ul>
+  <p>
+    This is general information, not legal advice. Check the rules in your own country too.
+  </p>
+
+  <h2 id="questions">Common questions about using AI for marketing</h2>
+  <h3>How can beginners start using AI for marketing?</h3><p>Beginners can start using AI for marketing with one weekly task, such as writing social media posts or sorting reviews. Do the task yourself, give the same task to an AI assistant and compare the two results. Add the next task after three correct results in a row.</p><h3>Which AI tool is best for small business marketing?</h3><p>The best AI tool for a small business to start with is a general AI assistant, such as ChatGPT, Claude or Gemini. One AI assistant can help with market research, campaign plans and first drafts. Add a special tool for design, email or reports when you know which task needs it.</p><h3>Can I use AI for marketing for free?</h3><p>Yes, you can use AI for marketing for free. The free plans of ChatGPT, Claude and Gemini are enough to start with market research, planning and first drafts. Free plans have usage limits, so a busy marketing team may need a paid plan.</p><h3>Can AI replace a marketing team?</h3><p>No, AI can’t replace a marketing team. AI can do some marketing tasks, but a person still has to know the customer, choose the message, check the facts and approve the budget.</p><h3>Is AI content bad for SEO?</h3><p>No, AI content isn’t bad for SEO only because AI helped to write it. Google’s spam policies are against websites that publish many unhelpful pages. Check the facts and add your own experience before you publish.</p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Find out how much you already know about AI. <a href="/ai-skills-test/">Take the free AI skills test</a> and see which guide to read next.
+    </p>
+  </div>
 </Guide>
