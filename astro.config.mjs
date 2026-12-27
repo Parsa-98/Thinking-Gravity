@@ -2,10 +2,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { lastmodFor } from './src/lib/sitemap-dates.mjs';
+import { nofollow } from './src/lib/nofollow.mjs';
 
 export default defineConfig({
   site: 'https://thinkinggravity.com',
   integrations: [
+    // every link that leaves the site gets rel="nofollow"
+    nofollow(),
     sitemap({
       // keep noindex pages out of the sitemap
       filter: (page) => !/\/(thanks|search|404)\/?$/.test(page),

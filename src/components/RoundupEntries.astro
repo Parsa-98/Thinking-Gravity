@@ -3,6 +3,7 @@
 // is good at, bad at and who should skip it. Driven by an `entries:` list in a
 // Best Picks page's frontmatter. Used by the Roundup layout. `bestLine` replaces
 // the whole "Best for ..." line when an entry needs other words.
+// `link` turns the name into a nofollow link to the product's own website.
 // `start` numbers a later group on from an earlier one (start 3 shows 04 first).
 const { entries = [], start = 0 } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { entries = [], start = 0 } = Astro.props;
       <div class="e-head">
         <span class="e-num">{String(start + i + 1).padStart(2, "0")}</span>
         <div>
-          <h3>{e.name}</h3>
+          <h3>{e.link ? <a href={e.link} target="_blank" rel="noopener nofollow">{e.name}</a> : e.name}</h3>
           {e.bestLine ? <p class="e-best">{e.bestLine}</p> : e.bestFor && <p class="e-best">Best for {e.bestFor}</p>}
         </div>
         {e.price && <span class="e-price">{e.price}</span>}
@@ -85,6 +86,13 @@ const { entries = [], start = 0 } = Astro.props;
   .e-head h3 {
     font-size: var(--fs-h3);
     line-height: 1.24;
+  }
+
+  .e-head h3 a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   .e-best {
