@@ -1,6 +1,6 @@
 // Receives messages from Telegram. Open /api/telegram in a browser to connect
 // the bot to this site; it is safe to do that as often as you like.
-import { SITE, connect, drafts, fromTelegram, missingSettings, publish, readCommand, readDrafts, say, sendDrafts, settings, telegram } from "../lib/bot.mjs";
+import { SITE, connect, drafts, fromTelegram, missingSettings, draftsMessage, publish, readCommand, readDetails, readDrafts, say, sendDetails, settings, telegram } from "../lib/bot.mjs";
 
 const page = (text, status = 200) =>
   new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -61,17 +61,27 @@ async function answer(message) {
   if (String(message.chat.id) !== chat) return; // only the team's group
 
   if (word === "/start" || word === "/help")
-    return reply("I post new articles and site changes here for review, with a link to every page that changes.\n\n/drafts shows what is waiting.\nTo publish, reply to my list with: publish\nTo publish only some, add their numbers, for example: publish 2");
+    return reply("/drafts lists what is waiting. Reply to the list with: publish, publish 2, or details 2");
   if (word === "/drafts") {
     const list = await drafts();
-    return list.length ? sendDrafts(message.chat.id, list, message.message_id) : reply("Nothing is waiting for review.");
+    return reply(list.length ? draftsMessage(list) : "Nothing is waiting.");
+  }
+
+  const from = message.reply_to_message;
+  const reviewed = from?.from?.is_bot && String(from.from.id) === settings().token.split(":")[0] ? readDrafts(from.text) : [];
+
+  const n = readDetails(message.text);
+  if (n) {
+    // the number means the same draft as in the list replied to, else as in /drafts now
+    const open = await drafts();
+    const d = reviewed.length ? open.find((x) => x.number === reviewed[n - 1]?.number) : open[n - 1];
+    if (!d) return reply(`There is no draft ${n}. Send /drafts to see the list.`);
+    return sendDetails(message.chat.id, d, n, message.message_id);
   }
 
   const command = readCommand(message.text);
   if (!command) return;
   if (String(message.from.id) !== approver) return reply("Only Parsa can publish. Nothing was changed.");
-  const from = message.reply_to_message;
-  const reviewed = from?.from?.is_bot && String(from.from.id) === settings().token.split(":")[0] ? readDrafts(from.text) : [];
   if (!reviewed.length) return reply("Please reply to my message that lists the articles. Send /drafts to get a new one.");
   return reply(await publish(reviewed, command.only));
 }

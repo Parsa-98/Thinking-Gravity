@@ -1,9 +1,11 @@
 // Shared code for the Telegram approval bot.
 //
 // How it works: a draft is a pull request from a branch that starts with
-// "article/" (an article) or "update/" (any other change to the site). The bot posts every waiting draft in the team's group with a
-// preview link. Only the approver can publish, by replying "publish" to the
-// bot's message. Publishing merges the pull request, and Netlify does the rest.
+// "article/" (an article) or "update/" (any other change to the site). The bot
+// only speaks when asked: /drafts gives one short line per draft, and
+// "details 2" gives the links and changes of one draft. Only the approver can
+// publish, by replying "publish" to the list. Publishing merges the pull
+// request, and Netlify does the rest.
 //
 // Nothing is stored. Each draft line in a message carries the pull request
 // number and the version that was sent, so what goes live is what was reviewed.
@@ -13,7 +15,6 @@ export const REPO = "Parsa-98/intelligence-scope";
 export const SITE = "https://thinkinggravity.com";
 const NETLIFY_NAME = "intelligence-scope";
 const BRANCHES = ["article/", "update/"];
-const SENT = "Sent to Telegram:";
 
 const env = (name) => (process.env[name] || "").trim();
 export const settings = () => ({
@@ -188,16 +189,13 @@ export async function detailMessage(d, n) {
   return clip(lines.join("\n"), 4000);
 }
 
-/** Sends the details of each draft, its new pictures as photos, then the list to reply to. */
-export async function sendDrafts(chat, list, replyTo) {
-  for (const [i, d] of list.entries()) {
-    await say(chat, await detailMessage(d, i + 1));
-    for (const p of changes(d.files).pictures.filter((p) => p.status !== "removed" && !/\.svg$/i.test(p.path)).slice(0, 5))
-      await telegram("sendPhoto", { chat_id: chat, photo: d.site + p.path, caption: `Draft ${i + 1}: ${p.path}` }).catch(
-        (error) => console.error(error.message)
-      );
-  }
-  return say(chat, draftsMessage(list), replyTo);
+/** Sends the details of one draft, then its new pictures as photos. */
+export async function sendDetails(chat, d, n, replyTo) {
+  await say(chat, await detailMessage(d, n), replyTo);
+  for (const p of changes(d.files).pictures.filter((p) => p.status !== "removed" && !/\.svg$/i.test(p.path)).slice(0, 3))
+    await telegram("sendPhoto", { chat_id: chat, photo: d.site + p.path, caption: `Draft ${n}: ${p.path}` }).catch(
+      (error) => console.error(error.message)
+    );
 }
 
 async function previewReady(draft) {
@@ -208,44 +206,32 @@ async function previewReady(draft) {
   return Boolean(res?.ok);
 }
 
-const alreadySent = async (draft) =>
-  (await github(`/issues/${draft.number}/comments?per_page=100`)).some((c) =>
-    // the repository is public, so only the owner's own note counts
-    c.author_association === "OWNER" && c.body.startsWith(`${SENT} ${draft.sha}`)
-  );
-
 /* ------------------------------------------------------------ messages */
 
+// One line per draft. The bracket at the end carries the pull request number
+// and the version that was listed, so what goes live is what was reviewed.
 export function draftsMessage(list) {
-  const lines = list.map((d, i) => `${i + 1}. ${d.title}\n${d.preview}\nDraft #${d.number}, version ${d.sha.slice(0, 7)}`);
-  const how =
-    list.length === 1
-      ? "To publish it, reply to this message with: publish"
-      : "To publish all of them, reply to this message with: publish\nTo publish only some, reply with their numbers, for example: publish 2 or publish 1 3";
-  return `${list.length === 1 ? "1 draft is" : `${list.length} drafts are`} ready for review\n\n${lines.join("\n\n")}\n\n${how}`;
+  const lines = list.map((d, i) => `${i + 1}. ${d.title} (#${d.number} ${d.sha.slice(0, 7)})`);
+  return `${lines.join("\n")}\n\nReply: publish, publish 2, or details 2`;
 }
 
-/** Reads the drafts back out of one of the bot's own messages. */
+/** Reads the drafts back out of one of the bot's lists, new or old style. */
 export const readDrafts = (text) =>
-  [...(text || "").matchAll(/^Draft #(\d+), version ([0-9a-f]{7})$/gm)].map((m) => ({ number: +m[1], version: m[2] }));
+  [...(text || "").matchAll(/^(?:\d+\. .*\(#(\d+) ([0-9a-f]{7})\)|Draft #(\d+), version ([0-9a-f]{7}))$/gm)].map((m) => ({
+    number: +(m[1] || m[3]),
+    version: m[2] || m[4],
+  }));
+
+/** "details 2", "/details 2", "Details 2". Anything else is null. */
+export function readDetails(text) {
+  const m = /^\/?details?(?:@\w+)?\s*#?(\d+)[\s.!?]*$/i.exec((text || "").trim());
+  return m ? +m[1] : null;
+}
 
 /** "publish", "Publish 2", "/publish 1 2", "publish 1 and 2". Anything else is null. */
 export function readCommand(text) {
   const m = /^\/?publish(?:@\w+)?((?:[\s,&]+(?:\d+|and))*)[\s.!]*$/i.exec((text || "").trim());
   return m ? { only: (m[1].match(/\d+/g) || []).map(Number) } : null;
-}
-
-/** Posts the waiting drafts when at least one is new or has changed. */
-export async function announce() {
-  const { chat } = settings();
-  const ready = [];
-  for (const d of await drafts()) if (await previewReady(d)) ready.push({ ...d, sent: await alreadySent(d) });
-  const fresh = ready.filter((d) => !d.sent);
-  if (!fresh.length) return 0;
-  await sendDrafts(chat, ready);
-  for (const d of fresh)
-    await github(`/issues/${d.number}/comments`, { method: "POST", body: { body: `${SENT} ${d.sha}` } });
-  return fresh.length;
 }
 
 /* ---------------------------------------------------------- publishing */
@@ -311,7 +297,7 @@ export async function publish(reviewed, only) {
     const left = list.filter((d) => !done.includes(d));
     return `Published:\n${links(done)}\n\nNot published because of an error:\n${left.map((d) => d.title).join("\n")}\n${error.message}`;
   }
-  return `Approved. The site is updating, give it a few minutes.\n\n${links(done)}`;
+  return `Published ${done.length === 1 ? done[0].title : `${done.length} drafts`}. The site is live in a few minutes.`;
 }
 
 const links = (list) => list.map((d) => `${d.title}\n${SITE}${d.path}`).join("\n\n");
