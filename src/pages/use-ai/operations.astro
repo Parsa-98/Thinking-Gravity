@@ -37,7 +37,7 @@ const sections = [
     Models are strong at decomposition. Describe an outcome, the constraints and
     the people available, and ask for the work broken into phases with
     dependencies and the things that could block each one. The first pass is
-    usually generic, which is fine. It is a checklist to argue with, not
+    usually generic, which is fine &mdash; it is a checklist to argue with, not
     a plan to adopt.
   </p>
   <p>
@@ -49,7 +49,7 @@ const sections = [
   </p>
   <p>
     A pre-mortem is the single most useful prompt in this category: <em>it is
-    three months later and this project failed. Write the explanation.</em>
+    three months later and this project failed &mdash; write the explanation.</em>
     You get a list of risks in narrative form, and narrative risks are far
     easier for a team to react to than a risk register.
   </p>
@@ -61,7 +61,9 @@ const sections = [
 
   <h2 id="automation">How to Automate Repetitive Workflows</h2>
   <p>
-    Not everything repetitive should be automated with AI. Deterministic steps (move this file, copy this field, send when this happens) belong in ordinary automation, which is cheaper, faster and predictable.
+    Not everything repetitive should be automated with AI. Deterministic steps
+    &mdash; move this file, copy this field, send when this happens &mdash;
+    belong in ordinary automation, which is cheaper, faster and predictable.
   </p>
   <p>
     AI earns its place at the steps that need judgment over unstructured text:
@@ -76,7 +78,8 @@ const sections = [
     deterministic and inspectable.
   </p>
   <p>
-    Two design rules save most of the pain. Ask the model for structured output (specific fields, fixed options) rather than prose you then
+    Two design rules save most of the pain. Ask the model for structured output
+    &mdash; specific fields, fixed options &mdash; rather than prose you then
     have to parse. And validate before you act: if a field is missing or a value
     is outside the allowed set, route to a person instead of proceeding.
   </p>
@@ -115,7 +118,8 @@ const sections = [
 
   <h2 id="processes">How to Use AI to Improve Processes</h2>
   <p>
-    Process analysis needs data you probably already have (timestamps, ticket logs, project histories) and a way to reason about it. Use
+    Process analysis needs data you probably already have &mdash; timestamps,
+    ticket logs, project histories &mdash; and a way to reason about it. Use
     computed analysis for the numbers, then the model for interpretation: where
     does work wait longest, which handovers repeat, which steps get skipped when
     people are busy.
@@ -140,7 +144,7 @@ const sections = [
   <p>
     Log the input and output of every AI step, so a bad result can be traced
     rather than argued about. Put approval gates where the cost of being wrong
-    is high, and nowhere else. Gates everywhere just means nobody reads
+    is high, and nowhere else &mdash; gates everywhere just means nobody reads
     them. Make sure the workflow can be run manually, because a process only one
     system can execute is a fragile process. And review the logs periodically:
     the errors cluster, and the clusters tell you which step needs a better
