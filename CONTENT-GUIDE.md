@@ -26,6 +26,8 @@ anything new. For fonts and sizes, see TYPOGRAPHY.md.
 - **Sources.** Link to the original source for every fact and number: the
   study, the vendor's own page or the official report. Don't link to a page
   that only repeats it.
+- **Outbound links are nofollow.** The build adds `rel="nofollow"` to every
+  link that leaves the site (see src/lib/nofollow.mjs). You don't need to type it.
 - **Dates.** The updated date on the page and in the structured data must
   match. Both come from the same field, so change `updated:` and nothing else.
   Change it only when the content really changed, not for a typo or a new link.
@@ -44,6 +46,9 @@ Every Best Picks page:
 - says how the picks were chosen (`method:`)
 - says when they were checked (`checked:`)
 - says who each pick suits and gives one downside for each
+- links the name of each pick to its own website (`link:` in its entry)
+- for a list of companies, uses reviews from independent sites such as Clutch,
+  with the date they were read
 - discloses any payment or client relationship
 
 Before we publish the first list of named companies, check it against the

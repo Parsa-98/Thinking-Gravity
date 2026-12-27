@@ -1,65 +1,160 @@
 ---
-// Where can AI lend a hand? Pick a team and see the same jobs without AI and
-// with AI. Copied from lend-a-hand.html (the part between its START and END
-// comments) with its text, design and movement unchanged. Fonts and colours
-// come from the site; the brain picture is public/img/home/brain-maze-ai.webp.
-// All the text is in the HTML; the script only shows one team at a time.
+// Where can AI lend a hand? Pick a job and see the same tasks without AI and
+// with AI. Copied from lend-a-hand-section.html with its text unchanged.
+// Fonts and colours come from the site; the brain picture is
+// public/img/home/brain-maze-ai.webp. The script only shows one tab at a time.
 ---
 
 <section class="lh" id="lend-a-hand" aria-labelledby="lh-title">
 <style is:inline>
-.lh{--lh-bg:var(--tg-bg,#fff9ea);--lh-ink:var(--tg-ink,#083f34);--lh-mute:var(--tg-mute,#39564e);--lh-head:var(--font-head);--lh-body:var(--font-body);
+.lh{--lh-bg:var(--tg-bg,#fff9ea);--lh-ink:var(--tg-ink,#083f34);--lh-mute:var(--tg-mute,#39564e);--lh-kick:var(--tg-kick,#96341b);--lh-head:var(--font-head);--lh-body:var(--font-body);
  background:var(--lh-bg);color:var(--lh-ink);font:400 1.0625rem/1.5 var(--lh-body);padding:clamp(56px,7vw,96px) 0}
-.lh *{box-sizing:border-box}.lh-in{max-width:1200px;margin:0 auto;padding:0 clamp(20px,3.2vw,40px)}.lh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.lh h2,.lh h3{font-family:var(--lh-head);font-weight:400;font-style:normal;font-synthesis:none;margin:0;text-wrap:balance}
-.lh h2{text-align:center;font-size:clamp(2.125rem,1.43rem + 2.95vw,3.25rem);line-height:1.08;letter-spacing:-.01em;color:inherit}.lh-lead{margin:12px 0 0;text-align:center;font-size:1.1875rem;color:var(--lh-mute)}
-.lh-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}.lh-tabs[hidden]{display:none}
-.lh-tabs button{font:600 1.0625rem/1.25 var(--lh-body);color:var(--lh-ink);background:none;border:1.5px solid var(--lh-ink);border-radius:999px;padding:13px 24px;cursor:pointer;transition:background .2s,color .2s}.lh-tabs button:hover{background:#ffecc8}.lh-tabs button[aria-selected=true]{background:#07513f;border-color:#07513f;color:#fff}.lh button:focus-visible,.lh a:focus-visible{outline:3px solid #c8372d;outline-offset:3px}
-.lh-stage{position:relative;margin-top:32px}.lh-p{display:grid;grid-template-columns:1fr 1fr}.lh-p+.lh-p{margin-top:32px}.lh-js .lh-p{margin-top:0}.lh-js .lh-p:not(.on){display:none}
-.lh-a,.lh-z{padding:36px 40px}.lh-a{background:var(--tg-card,#fff6df);border:1px solid #94a99a88;border-right:0;padding-right:150px}.lh-z{background:#073f35;color:#fff7e2;padding-left:150px}
-.lh h3{font-size:1.625rem;line-height:1.2;color:var(--lh-ink)}.lh .lh-z h3{color:#ffcf87}.lh ul{list-style:none;margin:14px 0 0;padding:0}.lh li{display:flex;align-items:center;margin:0;padding:12px 0;min-height:80px;border-top:1px solid #94a99a88}.lh .lh-z li{border-color:#ffffff33}
-.lh-brain{position:absolute;z-index:1;left:50%;top:var(--lh-mid,50%);width:250px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--lh-bg);display:grid;place-items:center;pointer-events:none}.lh:not(.lh-js) .lh-brain{display:none}.lh-brain img{display:block;width:78%;height:auto}
-.lh-link{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:12px;margin-top:24px;font-weight:600;color:var(--lh-ink);text-decoration:none}.lh-link:hover{color:var(--tg-kick,#96341b)}.lh-link svg{width:20px;height:12px;transition:transform .2s}.lh-link:hover svg{transform:translateX(4px)}
-.lh-end{margin:14px 0 0;text-align:center;font:400 1.3125rem/1.35 var(--lh-head);text-wrap:balance}
-.lh-go .lh-a li{animation:lh-a .4s ease-out}.lh-go .lh-z li{animation:lh-z .45s .12s ease-out backwards}@keyframes lh-a{from{opacity:0;transform:translateX(-10px)}}@keyframes lh-z{from{opacity:0;transform:translateX(-10px)}}
-@media(max-width:900px){.lh h2,.lh-lead{text-align:left}.lh-tabs{justify-content:flex-start}.lh-p{grid-template-columns:minmax(0,1fr)}.lh-a{border-right:1px solid #94a99a88;border-bottom:0;padding:24px 22px 92px}.lh-z{padding:92px 22px 24px}.lh:not(.lh-js) .lh-a,.lh:not(.lh-js) .lh-z{padding:24px 22px}.lh li{min-height:0}.lh-brain{width:150px}.lh-link{justify-self:start}.lh-end{text-align:left}}
+.lh *{box-sizing:border-box}.lh [hidden]{display:none!important}.lh-in{max-width:1264px;margin:0 auto;padding:0 clamp(20px,3.2vw,40px)}.lh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lh h2,.lh h3{font-family:var(--lh-head);font-weight:400;font-style:normal;font-synthesis:none;margin:0;color:inherit;text-align:center;text-wrap:balance}
+.lh h2{font-size:clamp(2.125rem,1.43rem + 2.95vw,3.25rem);line-height:1.08;letter-spacing:-.01em}.lh .lh-lead{margin:16px auto 0;max-width:46em;text-align:center;font-size:1.1875rem;color:var(--lh-mute);text-wrap:balance}
+.lh-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.lh-tabs button{font:600 1.0625rem/1.25 var(--lh-body);color:var(--lh-ink);background:none;border:1.5px solid var(--lh-ink);border-radius:999px;padding:13px 22px;cursor:pointer;transition:background .2s,color .2s}.lh-tabs button:hover{background:#ffecc8}.lh-tabs button[aria-selected=true]{background:#07513f;border-color:#07513f;color:#fff}.lh button:focus-visible,.lh a:focus-visible{outline:3px solid #c8372d;outline-offset:3px}
+.lh-stage{margin-top:32px}.lh-p+.lh-p{margin-top:64px}.lh-js .lh-p{margin-top:0}.lh-js .lh-p:not(.on){display:none}
+.lh h3{font-size:1.625rem;line-height:1.2;text-align:left}.lh .lh-z h3{color:#ffcf87}
+.lh ul{list-style:none;margin:0;padding:0}.lh li,.lh p{margin:0;text-wrap:pretty}
+.lh .lh-lead b{display:inline;font-weight:600;color:var(--lh-ink)}
+.lh-duo{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.lh-a,.lh-z{padding:36px 40px;min-width:0}.lh-a{background:var(--tg-card,#fff6df);border:1px solid #94a99a88;border-right:0;padding-right:150px}.lh-z{background:#073f35;color:#fff7e2;padding-left:150px}
+/* floating notes */
+.lh-duo ul{display:grid;gap:20px;padding-top:20px!important}.lh-duo li{width:min(100%,310px);padding:14px 18px;background:#fffdf6;color:var(--lh-ink);border:1px solid #94a99a88;border-radius:4px;box-shadow:0 10px 22px -12px #083f3466;transform:rotate(var(--r));animation:lh-bob var(--t) ease-in-out var(--d) infinite}.lh-duo li:nth-child(even){justify-self:end}.lh-duo .lh-z li{background:#0e5647;color:#fff7e2;border-color:#ffffff2e;box-shadow:0 14px 26px -12px #00130ecc}
+.lh-a li:nth-child(1){--r:-.7deg;--t:7.5s;--d:0s}.lh-a li:nth-child(2){--r:.6deg;--t:9s;--d:-2.3s}.lh-a li:nth-child(3){--r:-.4deg;--t:8.2s;--d:-4.6s}.lh-a li:nth-child(4){--r:.8deg;--t:10s;--d:-6.9s}
+.lh-z li:nth-child(1){--r:.7deg;--t:8.1s;--d:-1.7s}.lh-z li:nth-child(2){--r:-.6deg;--t:9.6s;--d:-4s}.lh-z li:nth-child(3){--r:.4deg;--t:8.8s;--d:-6.3s}.lh-z li:nth-child(4){--r:-.8deg;--t:10.6s;--d:-8.6s}
+@keyframes lh-bob{0%,100%{transform:translate(0,0) rotate(var(--r))}25%{transform:translate(5px,-7px) rotate(calc(var(--r) + .5deg))}50%{transform:translate(-2px,-12px) rotate(var(--r))}75%{transform:translate(-6px,-4px) rotate(calc(var(--r) - .5deg))}}
+@keyframes lh-breathe{50%{translate:0 -8px}}.lh-brain{animation:lh-breathe 7s ease-in-out infinite}
+.lh-duo li:hover,.lh-stop .lh-duo li,.lh-stop .lh-brain{animation-play-state:paused}
+.lh-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:24px}.lh .lh-foot .lh-link{margin:0}.lh-pause{display:inline-flex;align-items:center;gap:10px;padding:8px 0;font:400 1rem/1.3 var(--lh-body);color:var(--lh-mute);background:none;border:0;cursor:pointer}.lh-pause:hover{color:var(--lh-kick)}.lh-pause svg{width:14px;height:14px;fill:currentColor}
+.lh-brain{position:absolute;z-index:1;left:50%;top:50%;width:250px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--lh-bg);display:grid;place-items:center;pointer-events:none}.lh-brain img{display:block;width:78%;height:auto}
+.lh-link{display:flex;width:fit-content;align-items:center;gap:12px;margin:24px auto 0;font-weight:600;color:var(--lh-ink);text-decoration:none}.lh-link:hover{color:var(--lh-kick)}.lh-link svg{width:20px;height:12px;flex:none;transition:transform .2s}.lh-link:hover svg{transform:translateX(4px)}
+.lh-go .lh-duo ul{animation:lh-in .45s ease-out}@keyframes lh-in{from{opacity:0}}
+.lh h2{text-align:left}.lh .lh-lead{margin:16px 0 0;max-width:46em;text-align:left;text-wrap:pretty}.lh-tabs{justify-content:flex-start}.lh-link{margin-left:0}
+@media(max-width:900px){.lh h2,.lh h3,.lh .lh-lead{text-align:left;margin-left:0;text-wrap:pretty}.lh-tabs{justify-content:flex-start}.lh-duo{grid-template-columns:minmax(0,1fr)}.lh-a{border-right:1px solid #94a99a88;border-bottom:0;padding:24px 22px 104px}.lh-z{padding:98px 22px 34px}.lh-brain{position:relative;left:auto;top:auto;transform:none;justify-self:center;width:150px;margin:-75px 0}.lh-link{margin-left:0}}
 @media(max-width:560px){.lh-tabs{display:grid;grid-template-columns:1fr 1fr}.lh-tabs button{padding:13px 6px}}
-@media(prefers-reduced-motion:reduce){.lh *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.lh *{animation:none!important;transition:none!important}.lh .lh-pause{display:none}}
 </style>
 <div class="lh-in">
 <h2 id="lh-title">Where can AI lend a hand?</h2>
-<p class="lh-lead">Choose your team and see what changes.</p>
-<div class="lh-tabs" role="tablist" aria-label="Teams" hidden><button type="button" role="tab" id="lh-t-mkt" aria-controls="lh-mkt">Marketing</button><button type="button" role="tab" id="lh-t-dev" aria-controls="lh-dev">Programming</button><button type="button" role="tab" id="lh-t-sal" aria-controls="lh-sal">Sales</button><button type="button" role="tab" id="lh-t-sup" aria-controls="lh-sup">Customer support</button></div>
+<p class="lh-lead">AI agents make your everyday tasks and your company’s work easier and cheaper than ever. All you need is to learn how they work, become AI native and build your own agents with free tools. The AI engineers on the Thinking Gravity team have already built <b>17 separate, fully automated workflows</b> for different teams, and we teach you what we learned for free. Below are a few simple examples, but remember, AI agents can do a lot more.</p>
+<div class="lh-tabs" role="tablist" aria-label="Jobs" hidden><button type="button" role="tab" id="lh-t-mkt" aria-controls="lh-mkt">Marketing</button><button type="button" role="tab" id="lh-t-sal" aria-controls="lh-sal">Sales</button><button type="button" role="tab" id="lh-t-sup" aria-controls="lh-sup">Customer support</button><button type="button" role="tab" id="lh-t-hr" aria-controls="lh-hr">HR</button><button type="button" role="tab" id="lh-t-fin" aria-controls="lh-fin">Finance</button><button type="button" role="tab" id="lh-t-any" aria-controls="lh-any">Any job</button></div>
 <div class="lh-stage">
-<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
 <div class="lh-p" id="lh-mkt" role="tabpanel" aria-labelledby="lh-t-mkt">
-<div class="lh-a"><h3><span class="lh-sr">Marketing: </span>Without AI</h3><ul><li>You copy numbers from many tools into slides.</li><li>You look at competitors only when you find the time.</li><li>You notice a drop weeks later.</li><li>Your visitors find the broken pages before you do.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Marketing: </span>With AI</h3><ul><li>AI collects the numbers, explains what changed and writes the report.</li><li>AI checks your competitors and reviews, and tells you what’s new.</li><li>AI finds pages that lose clicks and ads that waste money.</li><li>AI scans your site and prepares the fixes. You only review them.</li></ul></div>
-<a class="lh-link" href="/use-ai/marketing/">Learn to use AI for marketing <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">Marketing: </span>Without AI</h3><ul>
+<li>You click through Google Analytics, page after page.</li>
+<li>You copy numbers from many tools into one sheet.</li>
+<li>You look at competitors only when you find the time.</li>
+<li>You spend Monday morning making slides.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">Marketing: </span>With AI</h3><ul>
+<li>AI checks how visitors behave on every page and shows where they leave.</li>
+<li>AI collects the numbers and compares them with last week.</li>
+<li>AI checks competitor prices, offers and reviews every week.</li>
+<li>AI writes the report with what changed, why and what to do next.</li>
+</ul></div>
 </div>
-<div class="lh-p" id="lh-dev" role="tabpanel" aria-labelledby="lh-t-dev">
-<div class="lh-a"><h3><span class="lh-sr">Programming: </span>Without AI</h3><ul><li>You read many reports about the same bug.</li><li>Code waits until someone has time to review it.</li><li>The documentation is old, so you ask a colleague.</li><li>Updates wait until something breaks.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Programming: </span>With AI</h3><ul><li>AI merges duplicates and writes a test for each bug.</li><li>AI looks for bugs and security risks before a person reviews the code.</li><li>AI updates the documentation when the code changes.</li><li>AI updates old packages and runs the tests. You only review them.</li></ul></div>
-<a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/marketing/">Learn to use AI for marketing <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
 </div>
 <div class="lh-p" id="lh-sal" role="tabpanel" aria-labelledby="lh-t-sal">
-<div class="lh-a"><h3><span class="lh-sr">Sales: </span>Without AI</h3><ul><li>You type notes in the evening, from memory.</li><li>You search for the company just before the call.</li><li>You plan to write tomorrow, then you forget.</li><li>You remember a quiet deal when it’s already lost.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Sales: </span>With AI</h3><ul><li>AI writes the call notes and fills in the CRM.</li><li>AI writes one page about the company and the people you’ll meet.</li><li>AI drafts the email and the proposal. You check and send them.</li><li>AI lists the deals that went quiet and suggests what to do next.</li></ul></div>
-<a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">Sales: </span>Without AI</h3><ul>
+<li>You search for the company just before the call.</li>
+<li>You type notes in the evening, from memory.</li>
+<li>You remember a quiet deal when it’s already lost.</li>
+<li>You write each follow up email from the beginning.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">Sales: </span>With AI</h3><ul>
+<li>AI prepares one page about every new lead.</li>
+<li>AI turns each call into notes and updates your customer list.</li>
+<li>AI checks every open deal daily and warns you early.</li>
+<li>AI drafts the emails from your notes. You approve and send them.</li>
+</ul></div>
+</div>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
 </div>
 <div class="lh-p" id="lh-sup" role="tabpanel" aria-labelledby="lh-t-sup">
-<div class="lh-a"><h3><span class="lh-sr">Customer support: </span>Without AI</h3><ul><li>Urgent tickets wait behind simple ones.</li><li>You type the same answer again and again.</li><li>You feel that something is wrong, but can’t prove it.</li><li>Customers can’t find an answer, so they write to you.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Customer support: </span>With AI</h3><ul><li>AI finds urgent tickets first and sends each one to the right person.</li><li>AI checks the order and your rules, and answers simple questions.</li><li>AI shows which problems are growing, with real examples.</li><li>AI writes drafts for missing help articles. You only review them.</li></ul></div>
-<a class="lh-link" href="/use-ai/support/">Learn to use AI for support <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">Customer support: </span>Without AI</h3><ul>
+<li>You read tickets one by one, in the order they arrive.</li>
+<li>You type the same answer again and again.</li>
+<li>You feel that something is wrong but can’t prove it.</li>
+<li>You write help articles only when things are quiet.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">Customer support: </span>With AI</h3><ul>
+<li>AI reads them all and puts the urgent ones first.</li>
+<li>AI drafts the answer from your help pages and order data.</li>
+<li>AI counts every topic and shows you which problems are growing.</li>
+<li>AI drafts a new one when many people ask the same thing.</li>
+</ul></div>
+</div>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/support/">Learn to use AI for customer support <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
+</div>
+<div class="lh-p" id="lh-hr" role="tabpanel" aria-labelledby="lh-t-hr">
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">HR: </span>Without AI</h3><ul>
+<li>You answer the same holiday question every week.</li>
+<li>You chase IT, payroll and managers for every new hire.</li>
+<li>You read hundreds of survey comments one by one.</li>
+<li>You collect numbers from three different systems.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">HR: </span>With AI</h3><ul>
+<li>AI answers it from your policies and shows the source.</li>
+<li>AI tracks each task and reminds the right person.</li>
+<li>AI groups the comments by topic, without names.</li>
+<li>AI brings them together and shows what changed.</li>
+</ul></div>
+</div>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/hr/">Learn to use AI for HR <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
+</div>
+<div class="lh-p" id="lh-fin" role="tabpanel" aria-labelledby="lh-t-fin">
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">Finance: </span>Without AI</h3><ul>
+<li>You compare each invoice with the order by eye.</li>
+<li>You find a double payment months later.</li>
+<li>You update the budget at the end of the month.</li>
+<li>You explain the same numbers to every manager.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">Finance: </span>With AI</h3><ul>
+<li>AI checks every invoice and lists the ones that don’t match.</li>
+<li>AI looks for possible double payments every day.</li>
+<li>AI compares your spending with the budget every week.</li>
+<li>AI writes a short, plain summary for each team.</li>
+</ul></div>
+</div>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/finance/">Learn to use AI for finance <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
+</div>
+<div class="lh-p" id="lh-any" role="tabpanel" aria-labelledby="lh-t-any">
+<div class="lh-duo">
+<div class="lh-a"><h3><span class="lh-sr">Any job: </span>Without AI</h3><ul>
+<li>You read every email to find the few that matter.</li>
+<li>You leave a meeting and forget who promised what.</li>
+<li>You notice a deadline problem the day before.</li>
+<li>You try to remember what you did on Monday.</li>
+</ul></div>
+<div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
+<div class="lh-z"><h3><span class="lh-sr">Any job: </span>With AI</h3><ul>
+<li>AI sorts your inbox and drafts the replies.</li>
+<li>AI turns each meeting into tasks with names and dates.</li>
+<li>AI checks your calendar and tasks and warns you early.</li>
+<li>AI writes your weekly update from your finished tasks.</li>
+</ul></div>
+</div>
+<div class="lh-foot"><a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"></path></svg></a><button type="button" class="lh-pause" hidden><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h3v12H3zM8 1h3v12H8z"></path></svg><span>Pause the movement</span></button></div>
 </div>
 </div>
-<p class="lh-end">These are just a few of the ways AI can make your job easier.</p>
 </div>
 <script is:inline>
-(()=>{const r=document.getElementById("lend-a-hand"),t=[...r.querySelectorAll("[role=tab]")],p=[...r.querySelectorAll(".lh-p")],s=r.querySelector(".lh-stage");r.querySelector(".lh-tabs").hidden=false;r.classList.add("lh-js");
-/* keep the brain on the line between the two sides */
-const mid=()=>{const q=r.querySelector(".lh-p.on"),a=q.querySelector(".lh-a"),z=q.querySelector(".lh-z");s.style.setProperty("--lh-mid",(z.offsetTop>a.offsetTop?z.offsetTop:a.offsetTop+a.offsetHeight/2)+"px")};
-const go=(k,f)=>{t.forEach((x,i)=>{x.setAttribute("aria-selected",i===k);x.tabIndex=i===k?0:-1;p[i].classList.toggle("on",i===k)});if(f)t[k].focus();mid()};
-t.forEach((x,i)=>{x.onclick=()=>{r.classList.add("lh-go");go(i)};x.onkeydown=e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:t.length-1}[e.key];if(n!==undefined){e.preventDefault();r.classList.add("lh-go");go((n+t.length)%t.length,1)}}});go(0);new ResizeObserver(mid).observe(s)})();
-</script>
-</section>
+(()=>{const r=document.getElementById("lend-a-hand"),t=[...r.querySelectorAll("[role=tab]")],p=[...r.querySelectorAll(".lh-p")];r.querySelector(".lh-tabs").hidden=false;r.classList.add("lh-js");
+const go=(k,f)=>{t.forEach((x,i)=>{x.setAttribute("aria-selected",i===k);x.tabIndex=i===k?0:-1;p[i].classList.toggle("on",i===k)});if(f)t[k].focus()};
+t.forEach((x,i)=>{x.onclick=()=>{r.classList.add("lh-go");go(i)};x.onkeydown=e=>{const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:t.length-1}[e.key];if(n!==undefined){e.preventDefault();r.classList.add("lh-go");go((n+t.length)%t.length,1)}}});
+const pb=[...r.querySelectorAll(".lh-pause")];pb.forEach(b=>{b.hidden=false;b.onclick=()=>{const s=r.classList.toggle("lh-stop");pb.forEach(x=>{x.querySelector("span").textContent=s?"Start the movement":"Pause the movement";x.querySelector("path").setAttribute("d",s?"M3 1l10 6-10 6z":"M3 1h3v12H3zM8 1h3v12H8z")})}});
+go(0)})();
+</script></section>

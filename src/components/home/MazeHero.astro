@@ -896,6 +896,11 @@ const paths = [
     .mz-hint-touch { display: inline; }
   }
 
+  /* phones: no guided walk, so no hint about it (see `phone` in the script) */
+  @media (hover: none) and (max-width: 767px), (hover: none) and (max-height: 500px) {
+    .mz-hint { display: none; }
+  }
+
   /* nothing animates while the hero is scrolled out of view */
   /* while the figure is out walking the page with the reader */
   .mz-person {
@@ -1281,12 +1286,16 @@ const paths = [
       { passive: false }
     );
 
+    // On phones the figure stays where it stands: a swipe just scrolls the page.
+    // Keep this in step with the .mz-hint rule in the styles.
+    const phone = matchMedia("(hover: none) and (max-width: 767px), (hover: none) and (max-height: 500px)");
+
     let touchY = 0, touchT = 0;
     window.addEventListener("touchstart", (e) => { touchY = e.touches[0].clientY; touchT = performance.now(); }, { passive: true });
     window.addEventListener(
       "touchmove",
       (e) => {
-        if (!guiding && !armed) return;
+        if (!guiding && (!armed || phone.matches)) return;
         const up = touchY - e.touches[0].clientY; // finger moving up = scrolling down
         if (guiding) {
           if (up > 30 && touchT > guideStarted + 300) { skip(); return; }
