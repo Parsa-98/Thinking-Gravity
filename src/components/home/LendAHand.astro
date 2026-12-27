@@ -1,7 +1,7 @@
 ---
-// Where can AI lend a hand? Pick a team and see the same jobs without AI and
-// with AI. Copied from lend-a-hand.html (the part between its START and END
-// comments), with an intro added under the heading. Fonts and colours
+// Where can AI lend a hand? Pick a team and see the same jobs without an
+// AI agent and with one. Copied from lend-a-hand.html (the part between its START and END
+// comments); the texts are now about AI agents. Fonts and colours
 // come from the site; the brain picture is public/img/home/brain-maze-ai.webp.
 // All the text is in the HTML; the script only shows one team at a time.
 ---
@@ -17,10 +17,11 @@
 .lh-tabs button{font:600 1.0625rem/1.25 var(--lh-body);color:var(--lh-ink);background:none;border:1.5px solid var(--lh-ink);border-radius:999px;padding:13px 24px;cursor:pointer;transition:background .2s,color .2s}.lh-tabs button:hover{background:#ffecc8}.lh-tabs button[aria-selected=true]{background:#07513f;border-color:#07513f;color:#fff}.lh button:focus-visible,.lh a:focus-visible{outline:3px solid #c8372d;outline-offset:3px}
 .lh-stage{position:relative;margin-top:32px}.lh-p{display:grid;grid-template-columns:1fr 1fr}.lh-p+.lh-p{margin-top:32px}.lh-js .lh-p{margin-top:0}.lh-js .lh-p:not(.on){display:none}
 .lh-a,.lh-z{padding:36px 40px}.lh-a{background:var(--tg-card,#fff6df);border:1px solid #94a99a88;border-right:0;padding-right:150px}.lh-z{background:#073f35;color:#fff7e2;padding-left:150px}
-.lh h3{font-size:1.625rem;line-height:1.2;color:var(--lh-ink)}.lh .lh-z h3{color:#ffcf87}.lh ul{list-style:none;margin:14px 0 0;padding:0}.lh li{display:flex;align-items:center;margin:0;padding:12px 0;min-height:80px;border-top:1px solid #94a99a88}.lh .lh-z li{border-color:#ffffff33}
+.lh h3{font-size:1.625rem;line-height:1.2;color:var(--lh-ink)}.lh .lh-z h3{color:#ffcf87}.lh ul{list-style:none;margin:14px 0 0;padding:0}.lh li{display:flex;align-items:center;margin:0;padding:12px 0;min-height:102px;border-top:1px solid #94a99a88}.lh .lh-z li{border-color:#ffffff33}
 .lh-brain{position:absolute;z-index:1;left:50%;top:var(--lh-mid,50%);width:250px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--lh-bg);display:grid;place-items:center;pointer-events:none}.lh:not(.lh-js) .lh-brain{display:none}.lh-brain img{display:block;width:78%;height:auto}
 .lh-link{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:12px;margin-top:24px;font-weight:600;color:var(--lh-ink);text-decoration:none}.lh-link:hover{color:var(--tg-kick,#96341b)}.lh-link svg{width:20px;height:12px;transition:transform .2s}.lh-link:hover svg{transform:translateX(4px)}
 .lh-end{margin:14px 0 0;text-align:center;font:400 1.3125rem/1.35 var(--lh-head);text-wrap:balance}
+.lh-end a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 .lh-go .lh-a li{animation:lh-a .4s ease-out}.lh-go .lh-z li{animation:lh-z .45s .12s ease-out backwards}@keyframes lh-a{from{opacity:0;transform:translateX(-10px)}}@keyframes lh-z{from{opacity:0;transform:translateX(-10px)}}
 @media(max-width:900px){.lh h2,.lh-lead{text-align:left}.lh-intro{margin-inline:0}.lh-tabs{justify-content:flex-start}.lh-p{grid-template-columns:minmax(0,1fr)}.lh-a{border-right:1px solid #94a99a88;border-bottom:0;padding:24px 22px 92px}.lh-z{padding:92px 22px 24px}.lh:not(.lh-js) .lh-a,.lh:not(.lh-js) .lh-z{padding:24px 22px}.lh li{min-height:0}.lh-brain{width:150px}.lh-link{justify-self:start}.lh-end{text-align:left}}
 @media(max-width:560px){.lh-tabs{display:grid;grid-template-columns:1fr 1fr}.lh-tabs button{padding:13px 6px}}
@@ -28,33 +29,33 @@
 </style>
 <div class="lh-in">
 <h2 id="lh-title">Where can AI lend a hand?</h2>
-<p class="lh-lead lh-intro">Every team has small jobs that come back each week, such as reports, notes and emails. AI can do a big part of that work, and you check the result. Thinking Gravity shows you how, with free guides in plain words.</p>
-<p class="lh-lead">Choose your team and see what changes.</p>
+<p class="lh-lead lh-intro">One AI agent can now run a whole job that used to need several people. Most of us never try, because it looks out of reach. It’s easier than you think, and you can build your first agent without code. Save 5 hours a week, and you get back about 250 hours a year, wherever you work.</p>
+<p class="lh-lead lh-intro">Thinking Gravity shows you how, step by step. Here are only some of the examples. Choose your team.</p>
 <div class="lh-tabs" role="tablist" aria-label="Teams" hidden><button type="button" role="tab" id="lh-t-mkt" aria-controls="lh-mkt">Marketing</button><button type="button" role="tab" id="lh-t-dev" aria-controls="lh-dev">Programming</button><button type="button" role="tab" id="lh-t-sal" aria-controls="lh-sal">Sales</button><button type="button" role="tab" id="lh-t-sup" aria-controls="lh-sup">Customer support</button></div>
 <div class="lh-stage">
 <div class="lh-brain"><img src="/img/home/brain-maze-ai.webp" width="899" height="938" alt="A brain shaped like a hedge maze, with the letters AI in the middle" decoding="async"></div>
 <div class="lh-p" id="lh-mkt" role="tabpanel" aria-labelledby="lh-t-mkt">
-<div class="lh-a"><h3><span class="lh-sr">Marketing: </span>Without AI</h3><ul><li>You copy numbers from many tools into slides.</li><li>You look at competitors only when you find the time.</li><li>You notice a drop weeks later.</li><li>Your visitors find the broken pages before you do.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Marketing: </span>With AI</h3><ul><li>AI collects the numbers, explains what changed and writes the report.</li><li>AI checks your competitors and reviews, and tells you what’s new.</li><li>AI finds pages that lose clicks and ads that waste money.</li><li>AI scans your site and prepares the fixes. You only review them.</li></ul></div>
+<div class="lh-a"><h3><span class="lh-sr">Marketing: </span>Without an agent</h3><ul><li>You lose every Monday to one report from Analytics, Search Console and your ad accounts.</li><li>You plan content from a keyword list and a feeling.</li><li>A technical SEO audit takes days, so you do it twice a year.</li><li>You don’t know what ChatGPT or Gemini says about your brand.</li></ul></div>
+<div class="lh-z"><h3><span class="lh-sr">Marketing: </span>With an agent</h3><ul><li>An agent collects the data, explains every drop and sends the report before you start work.</li><li>It groups thousands of keywords by intent, finds the gaps your competitors left and writes a brief for each page.</li><li>It crawls your site every week, finds indexing and schema errors, and prepares each fix for your approval.</li><li>It asks them your buyers’ questions every week and tracks which brands and sources they name.</li></ul></div>
 <a class="lh-link" href="/use-ai/marketing/">Learn to use AI for marketing <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
 </div>
 <div class="lh-p" id="lh-dev" role="tabpanel" aria-labelledby="lh-t-dev">
-<div class="lh-a"><h3><span class="lh-sr">Programming: </span>Without AI</h3><ul><li>You read many reports about the same bug.</li><li>Code waits until someone has time to review it.</li><li>The documentation is old, so you ask a colleague.</li><li>Updates wait until something breaks.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Programming: </span>With AI</h3><ul><li>AI merges duplicates and writes a test for each bug.</li><li>AI looks for bugs and security risks before a person reviews the code.</li><li>AI updates the documentation when the code changes.</li><li>AI updates old packages and runs the tests. You only review them.</li></ul></div>
+<div class="lh-a"><h3><span class="lh-sr">Programming: </span>Without an agent</h3><ul><li>One bug travels from support to a developer, a tester and back.</li><li>The move to a new framework waits for months, because nobody has the time.</li><li>Security problems show up after the release.</li><li>At 3 am, someone reads logs for hours to find what broke.</li></ul></div>
+<div class="lh-z"><h3><span class="lh-sr">Programming: </span>With an agent</h3><ul><li>An agent reads the ticket, reproduces the bug, writes the fix and a test, and opens a pull request.</li><li>Several agents move the code piece by piece and run the tests after every step.</li><li>It checks every pull request for security holes, slow queries and edge cases before a person reviews it.</li><li>It compares the logs with the latest changes, names the likely cause and suggests a rollback.</li></ul></div>
 <a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
 </div>
 <div class="lh-p" id="lh-sal" role="tabpanel" aria-labelledby="lh-t-sal">
-<div class="lh-a"><h3><span class="lh-sr">Sales: </span>Without AI</h3><ul><li>You type notes in the evening, from memory.</li><li>You search for the company just before the call.</li><li>You plan to write tomorrow, then you forget.</li><li>You remember a quiet deal when it’s already lost.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Sales: </span>With AI</h3><ul><li>AI writes the call notes and fills in the CRM.</li><li>AI writes one page about the company and the people you’ll meet.</li><li>AI drafts the email and the proposal. You check and send them.</li><li>AI lists the deals that went quiet and suggests what to do next.</li></ul></div>
+<div class="lh-a"><h3><span class="lh-sr">Sales: </span>Without an agent</h3><ul><li>Your team needs days to find and check 100 good leads.</li><li>Everyone gets the same email with a new first name.</li><li>One proposal needs three colleagues and a week.</li><li>Your forecast is a guess at the end of the month.</li></ul></div>
+<div class="lh-z"><h3><span class="lh-sr">Sales: </span>With an agent</h3><ul><li>An agent builds the list from your ideal customer profile, researches each company and scores it.</li><li>It studies each buyer, writes a personal series of emails and stops when someone answers.</li><li>It reads the call transcript, your price list and past deals, then drafts the full proposal.</li><li>It checks every deal in the CRM each day, flags the ones at risk and updates the forecast.</li></ul></div>
 <a class="lh-link" href="/use-ai/work/">Learn to use AI at work <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
 </div>
 <div class="lh-p" id="lh-sup" role="tabpanel" aria-labelledby="lh-t-sup">
-<div class="lh-a"><h3><span class="lh-sr">Customer support: </span>Without AI</h3><ul><li>Urgent tickets wait behind simple ones.</li><li>You type the same answer again and again.</li><li>You feel that something is wrong, but can’t prove it.</li><li>Customers can’t find an answer, so they write to you.</li></ul></div>
-<div class="lh-z"><h3><span class="lh-sr">Customer support: </span>With AI</h3><ul><li>AI finds urgent tickets first and sends each one to the right person.</li><li>AI checks the order and your rules, and answers simple questions.</li><li>AI shows which problems are growing, with real examples.</li><li>AI writes drafts for missing help articles. You only review them.</li></ul></div>
+<div class="lh-a"><h3><span class="lh-sr">Customer support: </span>Without an agent</h3><ul><li>One refund means three systems and two approvals.</li><li>Customers in other countries wait until morning.</li><li>Nobody has time to read all the tickets, so the pattern stays hidden.</li><li>Your help centre is always behind the product.</li></ul></div>
+<div class="lh-z"><h3><span class="lh-sr">Customer support: </span>With an agent</h3><ul><li>An agent checks the order, the payment and your policy, then prepares the refund. A person approves it.</li><li>It answers from your help centre at any hour, in their language, and hands hard cases to a person with a summary.</li><li>It reads every ticket, groups the causes and sends your product team a weekly report with real quotes.</li><li>It compares solved tickets with your articles, rewrites the old ones and drafts the missing ones.</li></ul></div>
 <a class="lh-link" href="/use-ai/support/">Learn to use AI for support <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5"/></svg></a>
 </div>
 </div>
-<p class="lh-end">These are just a few of the ways AI can make your job easier.</p>
+<p class="lh-end">If you can explain the steps of a job, an agent can probably take over part of it. See the <a href="/best/no-code-ai-agent-builders/">best tools to build one without code</a>.</p>
 </div>
 <script is:inline>
 (()=>{const r=document.getElementById("lend-a-hand"),t=[...r.querySelectorAll("[role=tab]")],p=[...r.querySelectorAll(".lh-p")],s=r.querySelector(".lh-stage");r.querySelector(".lh-tabs").hidden=false;r.classList.add("lh-js");
