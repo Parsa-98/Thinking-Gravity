@@ -1,6 +1,6 @@
 // Receives messages from Telegram. Open /api/telegram in a browser to connect
 // the bot to this site; it is safe to do that as often as you like.
-import { SITE, connect, drafts, draftsMessage, fromTelegram, missingSettings, publish, readCommand, readDrafts, say, settings, telegram } from "../lib/bot.mjs";
+import { SITE, connect, drafts, fromTelegram, missingSettings, publish, readCommand, readDrafts, say, sendDrafts, settings, telegram } from "../lib/bot.mjs";
 
 const page = (text, status = 200) =>
   new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -61,10 +61,10 @@ async function answer(message) {
   if (String(message.chat.id) !== chat) return; // only the team's group
 
   if (word === "/start" || word === "/help")
-    return reply("I post new articles here for review.\n\n/drafts shows what is waiting.\nTo publish, reply to my message with: publish");
+    return reply("I post new articles and site changes here for review, with a link to every page that changes.\n\n/drafts shows what is waiting.\nTo publish, reply to my list with: publish\nTo publish only some, add their numbers, for example: publish 2");
   if (word === "/drafts") {
     const list = await drafts();
-    return reply(list.length ? draftsMessage(list) : "Nothing is waiting for review.");
+    return list.length ? sendDrafts(message.chat.id, list, message.message_id) : reply("Nothing is waiting for review.");
   }
 
   const command = readCommand(message.text);

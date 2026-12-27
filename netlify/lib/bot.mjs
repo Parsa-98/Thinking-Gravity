@@ -1,7 +1,7 @@
 // Shared code for the Telegram approval bot.
 //
-// How it works: a draft article is a pull request from a branch that starts
-// with "article/". The bot posts every waiting draft in the team's group with a
+// How it works: a draft is a pull request from a branch that starts with
+// "article/" (an article) or "update/" (any other change to the site). The bot posts every waiting draft in the team's group with a
 // preview link. Only the approver can publish, by replying "publish" to the
 // bot's message. Publishing merges the pull request, and Netlify does the rest.
 //
@@ -12,7 +12,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export const REPO = "Parsa-98/intelligence-scope";
 export const SITE = "https://thinkinggravity.com";
 const NETLIFY_NAME = "intelligence-scope";
-const BRANCH = "article/";
+const BRANCHES = ["article/", "update/"];
 const SENT = "Sent to Telegram:";
 
 const env = (name) => (process.env[name] || "").trim();
@@ -103,14 +103,101 @@ export function pagePath(files) {
 export async function drafts() {
   const open = await github("/pulls?state=open&base=main&sort=created&direction=asc&per_page=50");
   const articles = open.filter(
-    (pr) => !pr.draft && pr.head.ref.startsWith(BRANCH) && pr.head.repo?.full_name === REPO
+    (pr) => !pr.draft && BRANCHES.some((b) => pr.head.ref.startsWith(b)) && pr.head.repo?.full_name === REPO
   );
   return Promise.all(
     articles.map(async (pr) => {
-      const path = pagePath(await github(`/pulls/${pr.number}/files?per_page=100`));
-      return { number: pr.number, sha: pr.head.sha, title: pr.title, path, preview: previewSite(pr.number) + path };
+      const files = await github(`/pulls/${pr.number}/files?per_page=100`);
+      const path = pagePath(files);
+      return {
+        number: pr.number,
+        sha: pr.head.sha,
+        title: pr.title,
+        body: pr.body || "",
+        files: files.map((f) => ({ name: f.filename, status: f.status })),
+        path,
+        site: previewSite(pr.number),
+        preview: previewSite(pr.number) + path,
+      };
     })
   );
+}
+
+/* ------------------------------------------------------------- details */
+
+const PICTURE = /^public\/(.+\.(?:webp|png|jpe?g|gif|svg))$/i;
+
+/**
+ * What a draft changes, sorted for a person to check: the pages to open, the
+ * new pictures, and the rest. A file under src/components/home/ changes the
+ * home page; the layouts, components, data and styles change many pages, so
+ * they are listed by name.
+ */
+export function changes(files) {
+  const pages = new Map();
+  const pictures = [];
+  const other = [];
+  for (const f of files) {
+    const page = /^src\/pages\/(.+)\.(md|astro)$/.exec(f.name);
+    const picture = PICTURE.exec(f.name);
+    if (page) {
+      const rest = page[1].replace(/(^|\/)index$/, "");
+      pages.set(rest ? `/${rest}/` : "/", f.status === "added" ? "new page" : f.status === "removed" ? "removed" : "changed");
+    } else if (f.name.startsWith("src/components/home/")) {
+      if (!pages.has("/")) pages.set("/", "changed");
+    } else if (picture) {
+      pictures.push({ path: "/" + picture[1], status: f.status });
+    } else {
+      other.push(f);
+    }
+  }
+  return { pages: [...pages].map(([path, status]) => ({ path, status })), pictures, other };
+}
+
+const pageTitle = async (url) => {
+  const res = await fetch(url).catch(() => null);
+  if (!res?.ok) return null;
+  const m = /<title>([^<]*)<\/title>/i.exec(await res.text());
+  return m ? m[1].replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').trim() : null;
+};
+
+const NOTE = /<!--[\s\S]*?-->/g;
+const clip = (text, max) => (text.length > max ? text.slice(0, max - 1).trimEnd() + "…" : text);
+
+/** One message per draft, in plain words, with a link for every page that changes. */
+export async function detailMessage(d, n) {
+  const { pages, pictures, other } = changes(d.files);
+  const lines = [`Draft ${n}: ${d.title}`];
+  const about = d.body.replace(NOTE, "").replace(/\r/g, "").trim();
+  if (about) lines.push("", clip(about, 1800));
+  if (pages.length) {
+    lines.push("", "Pages to check:");
+    for (const p of pages.slice(0, 12)) {
+      const url = d.site + p.path;
+      const name = p.status === "removed" ? p.path : (await pageTitle(url)) || p.path;
+      lines.push(`• ${name} (${p.status})`, `  ${url}`);
+    }
+    if (pages.length > 12) lines.push(`• and ${pages.length - 12} more`);
+  }
+  if (pictures.length) {
+    lines.push("", `Pictures: ${pictures.length}`);
+    for (const p of pictures) lines.push(`• ${p.status === "added" ? "new" : p.status} ${d.site + p.path}`);
+  }
+  if (other.length) lines.push("", "Also changed behind the scenes:", ...other.slice(0, 15).map((f) => `• ${f.name}`));
+  if (other.length > 15) lines.push(`• and ${other.length - 15} more files`);
+  return clip(lines.join("\n"), 4000);
+}
+
+/** Sends the details of each draft, its new pictures as photos, then the list to reply to. */
+export async function sendDrafts(chat, list, replyTo) {
+  for (const [i, d] of list.entries()) {
+    await say(chat, await detailMessage(d, i + 1));
+    for (const p of changes(d.files).pictures.filter((p) => p.status !== "removed" && !/\.svg$/i.test(p.path)).slice(0, 5))
+      await telegram("sendPhoto", { chat_id: chat, photo: d.site + p.path, caption: `Draft ${i + 1}: ${p.path}` }).catch(
+        (error) => console.error(error.message)
+      );
+  }
+  return say(chat, draftsMessage(list), replyTo);
 }
 
 async function previewReady(draft) {
@@ -134,8 +221,8 @@ export function draftsMessage(list) {
   const how =
     list.length === 1
       ? "To publish it, reply to this message with: publish"
-      : "To publish all of them, reply to this message with: publish\nTo publish only one, reply with its number, for example: publish 1";
-  return `${list.length === 1 ? "1 article is" : `${list.length} articles are`} ready for review\n\n${lines.join("\n\n")}\n\n${how}`;
+      : "To publish all of them, reply to this message with: publish\nTo publish only some, reply with their numbers, for example: publish 2 or publish 1 3";
+  return `${list.length === 1 ? "1 draft is" : `${list.length} drafts are`} ready for review\n\n${lines.join("\n\n")}\n\n${how}`;
 }
 
 /** Reads the drafts back out of one of the bot's own messages. */
@@ -155,7 +242,7 @@ export async function announce() {
   for (const d of await drafts()) if (await previewReady(d)) ready.push({ ...d, sent: await alreadySent(d) });
   const fresh = ready.filter((d) => !d.sent);
   if (!fresh.length) return 0;
-  await say(chat, draftsMessage(ready));
+  await sendDrafts(chat, ready);
   for (const d of fresh)
     await github(`/issues/${d.number}/comments`, { method: "POST", body: { body: `${SENT} ${d.sha}` } });
   return fresh.length;
