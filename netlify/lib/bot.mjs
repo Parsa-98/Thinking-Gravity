@@ -47,13 +47,17 @@ export async function telegram(method, body) {
   return data.result;
 }
 
-export const say = (chat, text, replyTo) =>
+export const say = (chat, text, replyTo, buttons) =>
   telegram("sendMessage", {
     chat_id: chat,
     text,
     link_preview_options: { is_disabled: true },
     ...(replyTo && { reply_parameters: { message_id: replyTo, allow_sending_without_reply: true } }),
+    ...(buttons && { reply_markup: { inline_keyboard: buttons } }),
   });
+
+/** Buttons under a message: each row is a list of [text, what the tap sends back]. */
+export const buttons = (rows) => rows.map((row) => row.map(([text, data]) => ({ text, callback_data: data })));
 
 // Telegram sends this back with every message, which proves it is Telegram
 // calling. It is made from the bot token, so there is no extra secret to keep.
@@ -71,7 +75,7 @@ export const connect = (origin) =>
   telegram("setWebhook", {
     url: `${origin}/api/telegram`,
     secret_token: webhookSecret(),
-    allowed_updates: ["message"],
+    allowed_updates: ["message", "callback_query"],
   });
 
 /* -------------------------------------------------------------- GitHub */
@@ -221,6 +225,9 @@ export const readDrafts = (text) =>
     number: +(m[1] || m[3]),
     version: m[2] || m[4],
   }));
+
+/** "Jimmy", "hi jimmy", "Jimmy?": someone is calling the bot by its name. */
+export const callsJimmy = (text) => /\bjimmy\b/i.test(text || "");
 
 /** "details 2", "/details 2", "Details 2". Anything else is null. */
 export function readDetails(text) {

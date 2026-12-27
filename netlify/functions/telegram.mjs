@@ -1,6 +1,6 @@
 // Receives messages from Telegram. Open /api/telegram in a browser to connect
 // the bot to this site; it is safe to do that as often as you like.
-import { SITE, connect, drafts, fromTelegram, missingSettings, draftsMessage, publish, readCommand, readDetails, readDrafts, say, sendDetails, settings, telegram } from "../lib/bot.mjs";
+import { SITE, buttons, callsJimmy, connect, drafts, fromTelegram, missingSettings, draftsMessage, publish, readCommand, readDetails, readDrafts, say, sendDetails, settings, telegram } from "../lib/bot.mjs";
 
 const page = (text, status = 200) =>
   new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -17,11 +17,13 @@ export default async (request) => {
     try {
       // read before connecting again, which clears the last error
       const hook = await telegram("getWebhookInfo", {});
-      const { username } = await telegram("getMe", {});
+      const { username, can_read_all_group_messages: readsAll } = await telegram("getMe", {});
       about = [
         `Bot: @${username}`,
         `Was connected to: ${hook.url || "nothing"}`,
         `Messages waiting: ${hook.pending_update_count}`,
+        `Taps on buttons: ${(hook.allowed_updates || []).includes("callback_query") ? "on" : "on after this visit"}`,
+        `Sees every group message, needed for "Jimmy": ${readsAll ? "yes" : "no, turn off privacy mode in BotFather"}`,
         `Last error from Telegram: ${hook.last_error_message || "none"}${hook.last_error_date ? ` at ${new Date(hook.last_error_date * 1000).toISOString()}` : ""}`,
       ].join("\n");
       await connect(origin);
@@ -38,8 +40,15 @@ export default async (request) => {
   }
   if (request.method !== "POST" || !fromTelegram(request)) return page("Not allowed.", 401);
 
-  const { message } = await request.json().catch(() => ({}));
-  console.log(`Message received: ${message ? `${message.chat?.type}, text ${Boolean(message.text)}` : "none"}`);
+  const { message, callback_query: tap } = await request.json().catch(() => ({}));
+  console.log(`Received: ${tap ? `button ${tap.data}` : message ? `${message.chat?.type}, text ${Boolean(message.text)}` : "nothing"}`);
+  if (tap?.message)
+    try {
+      await pressed(tap);
+    } catch (error) {
+      console.error(error.message);
+      await say(tap.message.chat.id, `Something went wrong: ${error.message}`).catch(() => {});
+    }
   if (message?.text && message.from && !message.from.is_bot)
     try {
       await answer(message);
@@ -53,15 +62,16 @@ export default async (request) => {
 
 async function answer(message) {
   const { chat, approver } = settings();
-  const reply = (text) => say(message.chat.id, text, message.message_id);
+  const reply = (text, keys) => say(message.chat.id, text, message.message_id, keys);
   const word = message.text.trim().toLowerCase().split(/[\s@]/)[0];
 
   if (word === "/id") return reply(`TELEGRAM_CHAT_ID: ${message.chat.id}\nTELEGRAM_APPROVER_ID: ${message.from.id}`);
   if (!chat || !approver) return word === "/start" ? reply("I'm here. Send /id to finish the setup.") : undefined;
   if (String(message.chat.id) !== chat) return; // only the team's group
 
+  if (callsJimmy(message.text)) return reply("Hi! What do you want to see?", MENU);
   if (word === "/start" || word === "/help")
-    return reply("/drafts lists what is waiting. Reply to the list with: publish, publish 2, or details 2");
+    return reply("Write Jimmy and tap a button. To publish, reply to the list with: publish, or publish 2", MENU);
   if (word === "/drafts") {
     const list = await drafts();
     return reply(list.length ? draftsMessage(list) : "Nothing is waiting.");
@@ -84,6 +94,34 @@ async function answer(message) {
   if (String(message.from.id) !== approver) return reply("Only Parsa can publish. Nothing was changed.");
   if (!reviewed.length) return reply("Please reply to my message that lists the articles. Send /drafts to get a new one.");
   return reply(await publish(reviewed, command.only));
+}
+
+const MENU = buttons([[["Drafts", "drafts"], ["Details of a draft", "details"]]]);
+
+/** Someone tapped one of the bot's buttons. */
+async function pressed(tap) {
+  const { chat } = settings();
+  const here = tap.message.chat.id;
+  await telegram("answerCallbackQuery", { callback_query_id: tap.id }).catch(() => {});
+  if (String(here) !== chat) return; // only the team's group
+
+  if (tap.data === "drafts") {
+    const list = await drafts();
+    return say(here, list.length ? draftsMessage(list) : "Nothing is waiting.");
+  }
+  if (tap.data === "details") {
+    const list = await drafts();
+    if (!list.length) return say(here, "Nothing is waiting.");
+    const short = (t) => (t.length > 45 ? t.slice(0, 44).trimEnd() + "…" : t);
+    return say(here, "Which draft?", undefined, buttons(list.map((d, i) => [[`${i + 1}. ${short(d.title)}`, `d:${d.number}`]])));
+  }
+  const m = /^d:(\d+)$/.exec(tap.data || "");
+  if (m) {
+    const list = await drafts();
+    const i = list.findIndex((d) => d.number === +m[1]);
+    if (i < 0) return say(here, "That draft is not waiting any more. Write Jimmy to see what is.");
+    return sendDetails(here, list[i], i + 1);
+  }
 }
 
 export const config = { path: "/api/telegram" };
