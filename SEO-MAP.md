@@ -56,10 +56,10 @@ its primary source, and links down into the evergreen explainer that survives it
 
 | Article | Primary keyword | Intent | Evergreen page it feeds |
 |---|---|---|---|
-| Does the EU AI Act Affect You If You Use AI at Work? | EU AI Act delay | Event + consequence | `/articles/how-ai-models-are-evaluated` |
-| What Claude Opus 5 Changes For Developers | Claude Opus 5 | Launch analysis + pricing | `/articles/how-reasoning-models-work` |
-| Prompt Injection Still Breaks AI Agents | prompt injection | Research finding + mitigation | `/articles/how-ai-agents-work` |
-| The Numbers Behind The 2026 AI Index | AI Index 2026 | Data report read critically | `/articles/what-is-artificial-intelligence` |
+| Does the EU AI Act Affect You If You Use AI at Work? | EU AI Act delay | Event + consequence | `/learn/how-ai-models-are-evaluated` |
+| What Claude Opus 5 Changes For Developers | Claude Opus 5 | Launch analysis + pricing | `/learn/how-reasoning-models-work` |
+| Prompt Injection Still Breaks AI Agents | prompt injection | Research finding + mitigation | `/learn/how-ai-agents-work` |
+| The Numbers Behind The 2026 AI Index | AI Index 2026 | Data report read critically | `/learn/what-is-artificial-intelligence` |
 
 ### Cluster: Best AI, hub `/best`
 
@@ -152,7 +152,7 @@ down into the explainers rather than repeating them, so no page restates another
 
 ### Why this does not cannibalise the explainers
 
-- `/articles/what-is-a-large-language-model` targets **what is** an LLM. `/use-ai/work` targets **how to use** one for email. Different query, different SERP.
+- `/learn/what-is-an-llm` targets **what is** an LLM. `/use-ai/work` targets **how to use** one for email. Different query, different SERP.
 - Section anchors inside each guide (`/use-ai/marketing#research`) are used for the deep links shown in the homepage experience, so those sub-topics live inside one strong page rather than across four thin ones.
 - Each guide ends by linking to the explainers it depends on. Link equity flows toward the technical cluster, not sideways between competing pages.
 

@@ -3,7 +3,7 @@
 
 /**
  * Essential skills: articles that help in every job. They head the Use AI page.
- * To add one, put its slug (the file name in src/pages/articles/) in this list.
+ * To add one, put its slug (the file name in src/pages/learn/ or src/pages/use-ai/) in this list.
  */
 export const essentialSkills = ["how-to-check-ai-output"];
 
@@ -15,6 +15,13 @@ export const departments = [
     hubTitle: "Use AI for Marketing",
     hubBlurb:
       "Research, drafting, campaign planning and performance analysis, and where a marketer still has to make the call.",
+  },
+  {
+    id: "sales",
+    hub: "/use-ai/sales/",
+    hubTitle: "Use AI for Sales",
+    hubBlurb:
+      "Call prep, call notes, follow up emails and stalled deals, with five prompts to copy and what to check before you send.",
   },
   {
     id: "hr",
@@ -62,8 +69,8 @@ export const practical = [
   },
   {
     id: "create",
-    title: "Create More",
-    desc: "Turn ideas into writing, images, presentations, plans and creative projects.",
+    title: "Create Images",
+    desc: "Make better pictures with AI: prompts to copy, fixes step by step and checks for hands, text and logos.",
     href: "/use-ai/create/",
   },
   {

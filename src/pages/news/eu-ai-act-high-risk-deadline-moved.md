@@ -99,7 +99,7 @@ schema: [{"@type": "Article", "headline": "Does the EU AI Act Affect You If You 
 
 <h2 id="what-is-it">What is the EU AI Act?</h2>
 
-<p>The EU AI Act is Europe's law for <a href="/articles/what-is-artificial-intelligence/">artificial intelligence</a>. It looks at what you use AI for, not at which AI tool you use. The same ChatGPT can be fine for an email and risky for choosing who gets a job.</p>
+<p>The EU AI Act is Europe's law for <a href="/learn/what-is-artificial-intelligence/">artificial intelligence</a>. It looks at what you use AI for, not at which AI tool you use. The same ChatGPT can be fine for an email and risky for choosing who gets a job.</p>
 
 <p>The law sorts AI into risk levels. A few uses are banned. Some are “high risk” and get strict rules. Most everyday tasks sit at the bottom, with <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" rel="noopener" target="_blank">few or no extra rules</a>.</p>
 
@@ -149,7 +149,7 @@ schema: [{"@type": "Article", "headline": "Does the EU AI Act Affect You If You 
 
 <h2 id="what-to-do">What should you do now if you use AI at work?</h2>
 
-<ol><li><strong>Find your company's AI rules.</strong> Look on the intranet or ask HR.</li><li><strong>Keep private data out.</strong> Don't paste names, client files or passwords into a personal account.</li><li><strong>Check the answer before you use it.</strong> It's still your work. Learn <a href="/articles/how-to-check-ai-output/">how to check AI output</a>.</li><li><strong>Ask one simple question.</strong> No rules yet? Send this message.</li></ol>
+<ol><li><strong>Find your company's AI rules.</strong> Look on the intranet or ask HR.</li><li><strong>Keep private data out.</strong> Don't paste names, client files or passwords into a personal account.</li><li><strong>Check the answer before you use it.</strong> It's still your work. Learn <a href="/use-ai/how-to-check-ai-output/">how to check AI output</a>.</li><li><strong>Ask one simple question.</strong> No rules yet? Send this message.</li></ol>
 
 <div class="prompt"><p>Message to copy</p><pre>Hi [name], I&#x27;d like to use AI for [task], for example to [example].
 I won&#x27;t add personal or client data.

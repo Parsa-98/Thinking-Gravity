@@ -4,7 +4,8 @@
 // file into the right folder; every hub, listing and preview reads from here,
 // so there is no index to update by hand.
 //
-//   src/pages/articles/   explainers   -> Learn (and Use AI: how-to-check-ai-output)
+//   src/pages/learn/      explainers   -> Learn
+//   src/pages/use-ai/how-to-check-ai-output.md   the one explainer in Use AI
 //   src/pages/news/       news         -> AI News
 //   src/pages/best/       roundups     -> Best Picks
 //   src/pages/compare/    head-to-head -> Best Picks
@@ -19,7 +20,7 @@ const collect = (modules) =>
 /* ---------------------------------------------------------- explainers */
 
 export const posts = collect(
-  import.meta.glob("../pages/articles/*.md", { eager: true })
+  import.meta.glob(["../pages/learn/*.md", "../pages/use-ai/how-to-check-ai-output.md"], { eager: true })
 );
 
 export const byCluster = (cluster) => posts.filter((p) => p.cluster === cluster);

@@ -56,8 +56,8 @@ for (const file of files(pagesDir).filter((f) => /\.(md|astro)$/.test(f))) {
 
 const within = (prefix) => Object.entries(dates).filter(([u]) => u.startsWith(prefix) && u !== prefix).map(([, d]) => d);
 for (const hub of ["/learn/", "/use-ai/", "/best/", "/news/"]) {
-  const own = hub === "/learn/" ? within("/articles/") : within(hub);
-  if (hub === "/use-ai/") own.push(dates["/articles/how-to-check-ai-output/"]);
+  // every article sits in its own section's folder, so each hub counts only its own pages
+  const own = within(hub);
   dates[hub] = latest(dates[hub], ...own);
 }
 dates["/"] = latest(...Object.values(dates));

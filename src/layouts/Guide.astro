@@ -31,13 +31,14 @@ const here = Astro.url.pathname.replace(/\/$/, "");
 // short names for the breadcrumb, by guide address
 const GUIDE_NAMES = {
   marketing: "Marketing",
+  sales: "Sales",
   hr: "HR",
   finance: "Finance",
   support: "Customer Support",
   operations: "Operations",
   work: "Work",
   learn: "Learn",
-  create: "Create",
+  create: "Create images",
   everyday: "Everyday life",
 };
 const crumbs = crumbsFor("use-ai", GUIDE_NAMES[here.split("/").pop()] ?? heading);

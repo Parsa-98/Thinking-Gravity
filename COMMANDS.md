@@ -61,7 +61,7 @@ Create one `.md` file in the right folder. The file name becomes the URL.
 
 | Writing | Folder | Lands on |
 |---|---|---|
-| Explainer | `src/pages/articles/` | AI Basics or Deep Dives |
+| Explainer | `src/pages/learn/` | AI Basics or Deep Dives |
 | News piece | `src/pages/news/` | AI News |
 | Roundup or listicle | `src/pages/best/` | Best AI |
 | Head to head | `src/pages/compare/` | Best AI |

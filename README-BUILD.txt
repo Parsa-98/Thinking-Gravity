@@ -45,7 +45,7 @@ SITE STRUCTURE
 /latest                Every article, newest first
 /ai-basics             Beginner hub: start here, fundamentals, concepts, FAQ
 /deep-dives            Technical hub: featured, library, topics, method
-/articles/<slug>       14 articles
+/learn/<slug>          14 articles
 /about /contact /advertise /editorial-policy /write-for-us
 /privacy-policy /terms-of-use /cookie-policy /affiliate-disclosure
 /search                Client-side search (noindex)
@@ -53,7 +53,7 @@ SITE STRUCTURE
 
 PUBLISHING AN ARTICLE
 ---------------------
-Drop a .md file into src/pages/articles/ with this frontmatter:
+Drop a .md file into src/pages/learn/ with this frontmatter:
 
     ---
     layout: ../../layouts/Article.astro

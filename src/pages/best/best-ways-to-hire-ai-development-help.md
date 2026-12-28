@@ -134,9 +134,9 @@ AI projects move scope more than ordinary software does, because you frequently 
 
 Four questions separate the firms who have shipped this work from the ones who have sold it.
 
-**"What is your evaluation set, and who builds it?"** A real answer describes a fixed collection of representative cases with known good outputs, built early, and kept away from whoever is tuning the system. A vague answer about testing and QA means the project's progress will be demonstrated through demos, which is the same as not being measured. Our explainer on [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers why this matters more than any benchmark.
+**"What is your evaluation set, and who builds it?"** A real answer describes a fixed collection of representative cases with known good outputs, built early, and kept away from whoever is tuning the system. A vague answer about testing and QA means the project's progress will be demonstrated through demos, which is the same as not being measured. Our explainer on [how AI models are evaluated](/learn/how-ai-models-are-evaluated/) covers why this matters more than any benchmark.
 
-**"What will you do when the model is not the problem?"** Most failures in production come from retrieval, data quality and process, not from the model. A partner who cannot discuss [retrieval augmented generation](/articles/retrieval-augmented-generation/) in specifics is a partner who will reach for a bigger model when the answer is better data.
+**"What will you do when the model is not the problem?"** Most failures in production come from retrieval, data quality and process, not from the model. A partner who cannot discuss [retrieval augmented generation](/learn/retrieval-augmented-generation/) in specifics is a partner who will reach for a bigger model when the answer is better data.
 
 **"Which model would you use, and what would change your mind?"** The answer should include a cost argument, and it should reference more than one vendor. Our roundup of [large language models worth running in production](/best/best-large-language-models/) sets out how far apart the options are on price for the same job. A partner who has not thought about that is about to spend your budget on defaults.
 
