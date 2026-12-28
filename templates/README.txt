@@ -14,8 +14,8 @@ In VS Code:
      That name becomes the web address.
   4. Edit it.
 
-  deep-dive.md   ->  src/pages/articles/     appears under Deep Dives
-  ai-basics.md   ->  src/pages/articles/     appears under AI Basics
+  deep-dive.md   ->  src/pages/learn/        appears under Deep Dives
+  ai-basics.md   ->  src/pages/learn/        appears under AI Basics
   news.md        ->  src/pages/news/         appears under AI News
   roundup.md     ->  src/pages/best/         appears under Best AI
 

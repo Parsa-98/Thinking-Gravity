@@ -20,6 +20,42 @@ http://www.thinkinggravity.com/*           https://thinkinggravity.com/:splat   
 /deep-dives/            /learn/              301!
 /articles               /learn/              301!
 /articles/              /learn/              301!
+
+# Learn articles moved from /articles/ to their own section (December 2026).
+# The ChatGPT article was also renamed, and the checking article moved to Use AI.
+/articles/ai-search-engines-explained           /learn/how-ai-search-engines-work/              301!
+/articles/ai-search-engines-explained/          /learn/how-ai-search-engines-work/              301!
+/articles/how-ai-agents-work                    /learn/how-ai-agents-work/                      301!
+/articles/how-ai-agents-work/                   /learn/how-ai-agents-work/                      301!
+/articles/how-ai-models-are-evaluated           /learn/how-ai-models-are-evaluated/             301!
+/articles/how-ai-models-are-evaluated/          /learn/how-ai-models-are-evaluated/             301!
+/articles/how-fine-tuning-works                 /learn/how-fine-tuning-works/                   301!
+/articles/how-fine-tuning-works/                /learn/how-fine-tuning-works/                   301!
+/articles/how-language-models-work              /learn/how-does-chatgpt-work/                   301!
+/articles/how-language-models-work/             /learn/how-does-chatgpt-work/                   301!
+/articles/how-multimodal-ai-works               /learn/how-multimodal-ai-works/                 301!
+/articles/how-multimodal-ai-works/              /learn/how-multimodal-ai-works/                 301!
+/articles/how-reasoning-models-work             /learn/how-reasoning-models-work/               301!
+/articles/how-reasoning-models-work/            /learn/how-reasoning-models-work/               301!
+/articles/how-to-check-ai-output                /use-ai/how-to-check-ai-output/                 301!
+/articles/how-to-check-ai-output/               /use-ai/how-to-check-ai-output/                 301!
+/articles/retrieval-augmented-generation        /learn/retrieval-augmented-generation/          301!
+/articles/retrieval-augmented-generation/       /learn/retrieval-augmented-generation/          301!
+/articles/what-are-neural-networks              /learn/what-are-neural-networks/                301!
+/articles/what-are-neural-networks/             /learn/what-are-neural-networks/                301!
+/articles/what-is-a-large-language-model        /learn/what-is-an-llm/                          301!
+/articles/what-is-a-large-language-model/       /learn/what-is-an-llm/                          301!
+/articles/what-is-agi                           /learn/what-is-agi/                             301!
+/articles/what-is-agi/                          /learn/what-is-agi/                             301!
+/articles/what-is-artificial-intelligence       /learn/what-is-artificial-intelligence/         301!
+/articles/what-is-artificial-intelligence/      /learn/what-is-artificial-intelligence/         301!
+/articles/what-is-generative-ai                 /learn/what-is-generative-ai/                   301!
+/articles/what-is-generative-ai/                /learn/what-is-generative-ai/                   301!
+/articles/what-is-machine-learning              /learn/what-is-machine-learning/                301!
+/articles/what-is-machine-learning/             /learn/what-is-machine-learning/                301!
+/articles/what-open-source-ai-means             /learn/what-open-source-ai-means/               301!
+/articles/what-open-source-ai-means/            /learn/what-open-source-ai-means/               301!
+
 /latest                 /news/               301!
 /latest/                /news/               301!
 /compare                /best/               301!

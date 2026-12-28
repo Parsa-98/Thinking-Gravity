@@ -27,7 +27,7 @@ One idea per paragraph. Paragraphs are allowed to be one line long when the line
 
 ## The first section, phrased as a statement rather than a topic
 
-Deep Dives readers already have the basics, so you can use the vocabulary without stopping to define it. Link back to the AI Basics page instead, like [what a large language model is](/articles/what-is-a-large-language-model), and keep moving.
+Deep Dives readers already have the basics, so you can use the vocabulary without stopping to define it. Link back to the AI Basics page instead, like [what a large language model is](/learn/what-is-an-llm), and keep moving.
 
 Aim for four to six of these H2 sections. The contents list at the side builds itself from them.
 
@@ -76,4 +76,4 @@ Never a content farm or a competitor's blog post.
 ---
 
 Close with one or two internal links that are a genuine next step, such as
-[how AI models are evaluated](/articles/how-ai-models-are-evaluated).
+[how AI models are evaluated](/learn/how-ai-models-are-evaluated).

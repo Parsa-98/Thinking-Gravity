@@ -29,18 +29,18 @@ const PORT = 4400;
    needs. Adding a section later means adding one entry here. */
 const SECTIONS = {
   "AI Basics": {
-    dir: "articles",
+    dir: "learn",
     layout: "../../layouts/Article.astro",
     extra: { cluster: "AI Basics", topic: "AI Basics" },
-    urlBase: "/articles/",
+    urlBase: "/learn/",
     hub: "/ai-basics",
     imageDir: "/img/art/",
   },
   "Deep Dives": {
-    dir: "articles",
+    dir: "learn",
     layout: "../../layouts/Article.astro",
     extra: { cluster: "Deep Dives", topic: "Deep Dives" },
-    urlBase: "/articles/",
+    urlBase: "/learn/",
     hub: "/deep-dives",
     imageDir: "/img/art/",
   },
@@ -333,9 +333,9 @@ function listArticles() {
       const raw = fs.readFileSync(path.join(dir, f), "utf8");
       const { fm, body } = splitFile(raw);
       const cluster = scalar(fm, "cluster");
-      // articles/ holds two sections, so cluster decides which one this is
-      if (cfg.dir === "articles" && cluster && cluster !== section) continue;
-      if (cfg.dir === "articles" && !cluster && section !== "Deep Dives") continue;
+      // learn/ holds two sections, so cluster decides which one this is
+      if (cfg.dir === "learn" && cluster && cluster !== section) continue;
+      if (cfg.dir === "learn" && !cluster && section !== "Deep Dives") continue;
       out.push({
         rel,
         section,

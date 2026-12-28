@@ -1,0 +1,309 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import Takeaways from "../../components/Takeaways.astro";
+
+const sections = [
+  { id: "what", label: "What can AI do for sales?" },
+  { id: "before", label: "How do you prepare for a sales call with AI?" },
+  { id: "notes", label: "How do you turn sales call notes into next steps?" },
+  { id: "follow-up", label: "How do you write a sales follow up email that doesn’t sound like AI?" },
+  { id: "new", label: "How do you use AI for sales prospecting?" },
+  { id: "quiet", label: "How do you use AI to follow up on a stalled deal?" },
+  { id: "agent", label: "When should you use an AI agent for sales?" },
+  { id: "check", label: "What should you check before you send an AI sales email?" },
+  { id: "replace", label: "Will AI replace salespeople?" },
+  { id: "questions", label: "Questions people ask about AI for sales" },
+  { id: "start", label: "How do you start using AI for sales?" },
+];
+
+const takeaways = [
+  "AI helps most with the work around a sales call. Think of research, notes, tasks and follow up emails.",
+  "Give it your own notes, but remove private customer details first. Without notes, it guesses.",
+  "Check every name, number, date and promise before a customer sees it.",
+  "A person should always decide prices, discounts and promises.",
+  "Start with one task. Your next follow up email is a good choice.",
+];
+
+const faq = [
+  { q: "Is ChatGPT good for sales?", a: "Yes, ChatGPT is good for preparing sales calls, sorting notes and writing first drafts. It’s a weak source for contact details, because it can invent people and email addresses. Give it your own notes and check what it writes." },
+  { q: "Can I use AI for sales for free?", a: "Yes. The free plans of ChatGPT, Claude and Gemini are enough to prepare calls, sort notes and draft sales emails. They limit how much you can use. You may need a paid tool later, for example to use AI inside your inbox." },
+  { q: "Do I need a CRM to use AI for sales?", a: "No, you can use AI for sales without a CRM. A CRM is an app that keeps your customers and deals in one place. It helps when you have many deals, but a simple spreadsheet and your own notes are enough to begin." },
+  { q: "How can I learn AI for sales?", a: "Pick one sales task that you do every week, and do it with AI for two weeks. Save the prompt that works best. When the results are good, add a second task." },
+];
+---
+
+<Guide
+  title="How to Use AI for Sales With 5 Prompts You Can Copy"
+  description="Use AI for sales without sounding like a robot. Copy five prompts for call prep, notes and follow up emails, and learn what to check before you send."
+  keywords="how to use AI for sales, AI for sales prospecting, AI sales prompts, AI follow up email, ChatGPT for sales, AI sales agent"
+  heading="How to Use AI for Sales"
+  lede="AI helps with sales by doing the work around your calls, such as research, notes and follow up emails. You still talk to the customer, agree on the price and make the promises."
+  image="/img/illustrations/use-ai/ai-for-sales-telephone-envelope.webp"
+  sections={sections}
+  reading={["how-ai-agents-work", "what-is-generative-ai", "how-ai-search-engines-work"]}
+  updated="2026-12-27"
+  faq={faq}
+>
+  <Takeaways items={takeaways} />
+
+  <p>
+    This guide is for freelancers, small business owners and anyone who sells
+    without a big team. You don’t need
+    special software. A free AI assistant such as ChatGPT, Claude or Gemini is
+    enough to start.
+  </p>
+  <p>
+    We’ll use one deal as the example in every step. You sell an online booking tool.
+    Your lead is Maria, who runs three dental clinics. Both are made up, but the
+    steps work for almost anything you sell.
+  </p>
+
+  <h2 id="what">What can AI do for sales?</h2>
+  <p>
+    AI can research a company, prepare you for a call, turn your notes into
+    tasks, draft emails and find deals that have gone quiet. It can’t earn a
+    customer’s trust or decide what you should promise.
+  </p>
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th scope="col">When</th><th scope="col">What AI does</th><th scope="col">What you still do</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Before a call</th><td data-label="What AI does">Sums up the company and suggests questions</td><td data-label="What you still do">Check that the facts are still true</td></tr>
+        <tr><th scope="row">After a call</th><td data-label="What AI does">Turns your notes into tasks</td><td data-label="What you still do">Correct names and dates</td></tr>
+        <tr><th scope="row">Follow up</th><td data-label="What AI does">Writes the first draft</td><td data-label="What you still do">Add your voice and send it</td></tr>
+        <tr><th scope="row">Finding customers</th><td data-label="What AI does">Describes who to look for</td><td data-label="What you still do">Find and contact real people</td></tr>
+        <tr><th scope="row">Every week</th><td data-label="What AI does">Suggests how to restart stalled deals</td><td data-label="What you still do">Decide who is worth a call</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Sellers have a lot of work besides selling. In a survey by Salesforce, which
+    sells sales software, <a href="https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/">the
+    average seller spent only 40% of the week selling</a>. Salesforce asked 4,050
+    sales professionals in 22 countries.
+  </p>
+
+  <h2 id="before">How do you prepare for a sales call with AI?</h2>
+  <p>
+    To prepare for a sales call with AI, paste the text of the company’s website into your AI assistant and ask for a one page brief with questions. This is safer than asking what AI
+    already knows, because it can use old facts or mix up two companies.
+  </p>
+  <div class="prompt">
+    <p>Prompt 1, prepare for a call</p>
+    <pre>I have a sales call with [name], who runs [company]. I sell [your product].
+
+Use only the website text below. Give me:
+1. Three facts that matter for this call. Show the sentence each one comes from.
+2. Two problems they may have. Mark these as guesses.
+3. Five short questions I should ask.
+
+Website text: [paste it here]</pre>
+  </div>
+  <p>
+    Take Maria, our dental clinic owner. Her website may say that patients can only book by phone, and that
+    reception closes for lunch. Now you have a real question for her. What happens
+    to the calls between 12 and 1?
+  </p>
+  <p>
+    You can also practise. Ask AI to play Maria, who worries about setup time, and
+    to raise one doubt at a time. It won’t behave like the real Maria, but you’ll
+    hear which of your answers are weak.
+  </p>
+
+  <h2 id="notes">How do you turn sales call notes into next steps?</h2>
+  <p>
+    Paste your sales call notes into AI and ask for five short lists:
+    needs, worries, promises, next steps and open questions. Take out private
+    details first, such as phone numbers and contract terms. Do it the same day,
+    while you can still spot a mistake.
+  </p>
+  <div class="prompt">
+    <p>Prompt 2, sort your call notes</p>
+    <pre>Sort these sales call notes into five short lists:
+- What the customer needs, in their own words
+- What worries them
+- What I promised, with dates
+- What the customer will do next
+- Questions that are still open
+
+If something is missing, write “not said”. Don’t guess.
+
+Notes: [paste your notes]</pre>
+  </div>
+  <p>
+    Keep your full notes too. A summary can drop the small remark that matters
+    later.
+  </p>
+  <p>
+    Some apps record the call and write the notes for you. Tell everyone on the
+    call before you record, and ask if they agree. The rules are different in each
+    country.
+  </p>
+
+  <h2 id="follow-up">How do you write a sales follow up email that doesn’t sound like AI?</h2>
+  <p>
+    Give AI your call notes, one email you wrote yourself and one clear next step. Without them, you get an email that could go to
+    anyone.
+  </p>
+  <p>
+    Customers notice. In <a href="https://hunter.io/the-state-of-cold-email">Hunter’s report on
+    cold email</a>, 69% of US decision makers said it bothers them when AI wrote
+    the email, unless it feels human.
+  </p>
+  <p>A short request like “Write a follow up email to Maria” can give you something like this:</p>
+  <blockquote>
+    <p>
+      Hi Maria, I hope this email finds you well. It was a pleasure to discuss our
+      innovative booking solution. We’re confident it will transform your clinics
+      and save you hours every week. Please let me know if you have any questions!
+    </p>
+  </blockquote>
+  <p>
+    Nothing in it comes from the call. It promises “hours every week”, which you
+    never said. And Maria doesn’t know what to do next. This prompt is written to avoid all three problems:
+  </p>
+  <div class="prompt">
+    <p>Prompt 3, write the follow up email</p>
+    <pre>Write a follow up email from my call notes, in under 80 words.
+
+- Start with the problem the customer told me about.
+- Answer their worry. If a fact is missing, write [ADD].
+- End with one question about the next step.
+- Copy the style of my example email.
+- Don’t promise anything that isn’t in my notes.
+
+Notes: [paste your notes]
+My example email: [paste an email you wrote]</pre>
+  </div>
+  <p>The new draft could look like this:</p>
+  <blockquote>
+    <p>
+      Hi Maria, you said your clinics miss calls between 12 and 1, when reception
+      is at lunch. With online booking, patients can choose a time without
+      calling. You also asked about setup. For three clinics, it takes [ADD]. Can
+      we go through the price together on Thursday?
+    </p>
+  </blockquote>
+  <p>
+    Fill in the gap, change a sentence or two so it sounds like you, and send it
+    yourself.
+  </p>
+
+  <h2 id="new">How do you use AI for sales prospecting?</h2>
+  <p>
+    Prospecting means looking for new customers. Use AI to describe the kind of
+    company you should look for, then find the real people yourself. Don’t ask it
+    for a contact list, because it can invent names and email addresses that look
+    real.
+  </p>
+  <div class="prompt">
+    <p>Prompt 4, find your next customer</p>
+    <pre>Here are my five best customers and why each one bought: [your list, without private details]
+
+1. What do they have in common?
+2. What kind of company should I look for next?
+3. Which job title should I contact?
+4. Which three signs show that a company needs help now?
+
+Say which parts are guesses.</pre>
+  </div>
+  <p>
+    For example, if you sell a booking tool, a good sign is a clinic that only
+    takes bookings by phone. Another is a clinic that just opened a second
+    location. You can check both on the company’s website.
+  </p>
+  <p>
+    Found someone to contact? Read the rules before you send a cold email. In the US, <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">the
+    law covers emails to businesses too</a>. You must say who you are, include
+    your postal address and give people a way to stop your emails. In the UK, you
+    usually need consent before you email a sole trader, <a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/">but not a limited
+    company</a>. This is general information, not
+    legal advice.
+  </p>
+
+  <h2 id="quiet">How do you use AI to follow up on a stalled deal?</h2>
+  <p>
+    A stalled deal is one where the customer has gone quiet. Give AI a list of deals
+    with no contact for 14 days or more, and ask for one helpful reason to write to
+    each customer. AI can make mistakes with numbers, so count the days in your
+    spreadsheet.
+  </p>
+  <div class="prompt">
+    <p>Prompt 5, restart stalled deals</p>
+    <pre>These deals had no contact for 14 days or more. For each one you have the stage, the last thing the customer said and the days without contact.
+
+For each deal, suggest one reason to write that helps the customer. Don’t use “just checking in”. Don’t change any number.
+
+Deals: [paste the list, without names or contact details]</pre>
+  </div>
+  <p>
+    If Maria goes quiet after asking about setup, don’t ask if she has “any
+    news”. Send her a short plan of the setup, week by week.
+  </p>
+
+  <h2 id="agent">When should you use an AI agent for sales?</h2>
+  <p>
+    Use an AI agent when you do the same sales task every week and already know
+    what a good result looks like. An AI assistant waits for your question, but an AI sales agent can start by
+    itself after each call and work inside your apps.
+  </p>
+  <p>
+    A good first job is the follow up draft. When a call ends, the agent reads
+    your notes, writes the email and saves it in your drafts. You read it and
+    press send.
+  </p>
+  <p>
+    Don’t let an agent send emails, offer discounts or change deal values without
+    your approval. One wrong price can go to a hundred customers before you see
+    it. To go further, read <a href="/learn/how-ai-agents-work/">how
+    AI agents work</a> or compare <a href="/best/no-code-ai-agent-builders/">tools
+    that build an AI agent without code</a>.
+  </p>
+
+  <h2 id="check">What should you check before you send an AI sales email?</h2>
+  <p>
+    Check the facts, the promises, the voice and the privacy. One wrong price or
+    name can cost you the customer’s trust.
+  </p>
+  <ul>
+    <li><strong>Facts.</strong> Compare names, dates and numbers with your notes.</li>
+    <li><strong>Promises.</strong> Look at every price, discount and date. If you can’t keep a promise, delete it.</li>
+    <li><strong>Voice.</strong> Read it aloud. Would you say it to Maria on the phone?</li>
+    <li><strong>Privacy.</strong> Remove phone numbers, contract details and anything private before you paste. Use the AI tool that your company allows.</li>
+  </ul>
+  <p>
+    For a longer method, read <a href="/use-ai/how-to-check-ai-output/">how to
+    check AI output before you use it</a>.
+  </p>
+
+  <h2 id="replace">Will AI replace salespeople?</h2>
+  <p>
+    AI will probably take over parts of the job, but many customers still want a
+    person for important decisions. In <a href="https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights">a
+    Gartner survey published in May 2026</a>, 69% of business buyers preferred to
+    check what AI told them with a salesperson. Gartner asked 645 buyers.
+  </p>
+  <p>
+    The same survey has a warning. 67% would rather buy without a salesperson at
+    all. So customers may skip you when a purchase is simple, and need you when
+    they’re not sure. Be the person who helps them with the hard decision.
+  </p>
+
+  <h2 id="questions">Questions people ask about AI for sales</h2>
+  <h3>Is ChatGPT good for sales?</h3><p>Yes, ChatGPT is good for preparing sales calls, sorting notes and writing first drafts. It’s a weak source for contact details, because it can invent people and email addresses. Give it your own notes and check what it writes.</p><h3>Can I use AI for sales for free?</h3><p>Yes. The free plans of ChatGPT, Claude and Gemini are enough to prepare calls, sort notes and draft sales emails. They limit how much you can use. You may need a paid tool later, for example to use AI inside your inbox.</p><h3>Do I need a CRM to use AI for sales?</h3><p>No, you can use AI for sales without a CRM. A CRM is an app that keeps your customers and deals in one place. It helps when you have many deals, but a simple spreadsheet and your own notes are enough to begin.</p><h3>How can I learn AI for sales?</h3><p>Pick one sales task that you do every week, and do it with AI for two weeks. Save the prompt that works best. When the results are good, add a second task.</p>
+
+  <h2 id="start">How do you start using AI for sales?</h2>
+  <p>
+    Start by using AI to draft your next follow up email. Give it your call notes and an email you
+    wrote, as in prompt 3. Fix what sounds wrong and save the prompt that works.
+    Next week, let AI prepare you for a call.
+  </p>
+  <div class="next">
+    <p>
+      <strong>Your next step.</strong> Not sure how much you already know? <a href="/ai-skills-test/">Take
+      the free AI skills test</a> and see which guide to read next.
+    </p>
+  </div>
+</Guide>

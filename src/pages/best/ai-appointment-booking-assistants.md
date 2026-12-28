@@ -201,7 +201,7 @@ faq:
 
 <ol><li><strong>Ask for a time that's taken.</strong> It should say no and offer another time.</li><li><strong>Ask for a day when you're closed.</strong></li><li><strong>Change your mind in the middle.</strong> You should see one booking, not two.</li><li><strong>Say “next Friday”.</strong> It should ask which date you mean.</li><li><strong>Ask for a person.</strong> It should transfer you, or take a message.</li></ol>
 
-<p>After each try, open the calendar and compare the service, the date and the time. It's the same habit as <a href="/articles/how-to-check-ai-output/">checking any AI output</a>.</p>
+<p>After each try, open the calendar and compare the service, the date and the time. It's the same habit as <a href="/use-ai/how-to-check-ai-output/">checking any AI output</a>.</p>
 
 <h2 id="first-booking">How do you ask an AI to book an appointment?</h2>
 

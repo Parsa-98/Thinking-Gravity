@@ -89,7 +89,7 @@ faq:
   - q: "Is ChatGPT still the best AI in 2027?"
     a: "For everyday questions, writing and PDFs, yes. For office work and Excel, Claude is ahead. For Google Sheets and facts, Gemini is ahead. The winning ChatGPT model, GPT-6.3 Astra, needs a paid plan."
   - q: "Is ChatGPT an LLM?"
-    a: "Not exactly. ChatGPT is the app. The LLM is the model inside it, such as GPT-6.3 Astra. Read <a href=\"/articles/what-is-a-large-language-model/\">what a large language model is</a> for the simple version."
+    a: "Not exactly. ChatGPT is the app. The LLM is the model inside it, such as GPT-6.3 Astra. Read <a href=\"/learn/what-is-an-llm/\">what a large language model is</a> for the simple version."
   - q: "What is the most powerful LLM right now?"
     a: "Claude Opus 5.6 is first on the <a href=\"https://artificialanalysis.ai/leaderboards/models\" rel=\"noopener\" target=\"_blank\">Artificial Analysis Intelligence Index</a> with 65 points. Claude Fable 5.2 has 62 and GPT-6.3 Astra has 61. That index mixes work, coding, science and knowledge tests."
   - q: "Why do rankings show different winners?"
@@ -124,11 +124,11 @@ schema: [{"@type": "Article", "headline": "Best LLMs in 2027, Ranked by Performa
 
 <p>We list only the current models you can open in ChatGPT, Claude and Gemini, at their best tested setting. We left out older versions.</p>
 
-<p>In this test the AI plans the steps and uses tools by itself. That's what people call an AI agent. Read <a href="/articles/how-ai-agents-work/">how AI agents work</a>.</p>
+<p>In this test the AI plans the steps and uses tools by itself. That's what people call an AI agent. Read <a href="/learn/how-ai-agents-work/">how AI agents work</a>.</p>
 
 <h3>What about DeepSeek, Kimi and Grok?</h3>
 
-<p>They sit between places 7 and 8 for office work. Kimi K3.2 Flash scores 1,223, DeepSeek V4.1 Flash 1,160 and Grok 4.7 scores 1,106. So all three beat the free ChatGPT model. DeepSeek and Kimi also share models that anyone can download, which is <a href="/articles/what-open-source-ai-means/">what open source AI means</a> in practice.</p>
+<p>They sit between places 7 and 8 for office work. Kimi K3.2 Flash scores 1,223, DeepSeek V4.1 Flash 1,160 and Grok 4.7 scores 1,106. So all three beat the free ChatGPT model. DeepSeek and Kimi also share models that anyone can download, which is <a href="/learn/what-open-source-ai-means/">what open source AI means</a> in practice.</p>
 
 <h2 id="how-we-ranked">How we ranked the best LLMs</h2>
 
@@ -138,7 +138,7 @@ schema: [{"@type": "Article", "headline": "Best LLMs in 2027, Ranked by Performa
 
 <ul><li><strong>Arena score.</strong> People see two answers without names and pick the better one. Strong models score about 1,400 to 1,600. A gap of 3 points is a tie. A gap of 70 is a clear lead.</li><li><strong>Arena Work Index.</strong> Arena follows real work sessions and checks if the AI finished the job.</li><li><strong>SpreadsheetBench.</strong> Each AI gets 247 spreadsheet tasks. The score is the share it passes.</li><li><strong>Hallucination rate.</strong> A hallucination is an answer the AI made up. Artificial Analysis asks 3,000 factual questions and counts how often the AI invents an answer when it doesn't know.</li></ul>
 
-<p>Want more detail? Read <a href="/articles/how-ai-models-are-evaluated/">how AI models are tested and scored</a>.</p>
+<p>Want more detail? Read <a href="/learn/how-ai-models-are-evaluated/">how AI models are tested and scored</a>.</p>
 
 <h3>What should you keep in mind?</h3>
 
@@ -184,11 +184,11 @@ schema: [{"@type": "Article", "headline": "Best LLMs in 2027, Ranked by Performa
 
 <p class="note">These are hard questions, asked without web search. Your app can search the web, so your results may differ.</p>
 
-<p><strong>Weak point.</strong> No AI is safe to trust alone for health, legal or money questions. Learn <a href="/articles/how-to-check-ai-output/">how to check AI output</a> before you use an answer at work.</p>
+<p><strong>Weak point.</strong> No AI is safe to trust alone for health, legal or money questions. Learn <a href="/use-ai/how-to-check-ai-output/">how to check AI output</a> before you use an answer at work.</p>
 
 <h2 id="research-images-coding">Best AI for research, images and coding</h2>
 
-<ul><li><strong>Online research has no clear winner.</strong> The top three in the <a href="https://arena.ai/leaderboard/chat/search" rel="noopener" target="_blank">Arena search test</a> are only 10 points apart, and the newest models are not in it yet. Use the AI you have, ask for sources, and open them. Here is <a href="/articles/ai-search-engines-explained/">how AI search engines find answers</a>.</li><li><strong>OpenAI leads for images.</strong> GPT-Image-2.5, from the company behind ChatGPT, has 1,428 points for <a href="https://arena.ai/leaderboard/image/text-to-image" rel="noopener" target="_blank">making images</a> and 1,518 for editing them. Google's Nano Banana 3 has 1,341 and 1,471. See <a href="/articles/how-multimodal-ai-works/">how AI understands images and sound</a>.</li><li><strong>Claude Fable 5.2 leads for coding.</strong> It has 1,484 points in the <a href="https://arena.ai/leaderboard/agent/code" rel="noopener" target="_blank">Arena Coding Index</a>. If you don't code and want a simple web app from one prompt, GPT-6.3 Astra <a href="https://arena.ai/leaderboard/code/webdev" rel="noopener" target="_blank">leads that test</a>. For bigger projects, compare the <a href="/best/best-ways-to-hire-ai-development-help/">best ways to hire AI development help</a>.</li></ul>
+<ul><li><strong>Online research has no clear winner.</strong> The top three in the <a href="https://arena.ai/leaderboard/chat/search" rel="noopener" target="_blank">Arena search test</a> are only 10 points apart, and the newest models are not in it yet. Use the AI you have, ask for sources, and open them. Here is <a href="/learn/how-ai-search-engines-work/">how AI search engines find answers</a>.</li><li><strong>OpenAI leads for images.</strong> GPT-Image-2.5, from the company behind ChatGPT, has 1,428 points for <a href="https://arena.ai/leaderboard/image/text-to-image" rel="noopener" target="_blank">making images</a> and 1,518 for editing them. Google's Nano Banana 3 has 1,341 and 1,471. See <a href="/learn/how-multimodal-ai-works/">how AI understands images and sound</a>.</li><li><strong>Claude Fable 5.2 leads for coding.</strong> It has 1,484 points in the <a href="https://arena.ai/leaderboard/agent/code" rel="noopener" target="_blank">Arena Coding Index</a>. If you don't code and want a simple web app from one prompt, GPT-6.3 Astra <a href="https://arena.ai/leaderboard/code/webdev" rel="noopener" target="_blank">leads that test</a>. For bigger projects, compare the <a href="/best/best-ways-to-hire-ai-development-help/">best ways to hire AI development help</a>.</li></ul>
 
 <h2 id="best-free-ai">Which free AI is best in 2027?</h2>
 

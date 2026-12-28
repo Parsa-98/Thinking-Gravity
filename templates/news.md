@@ -61,4 +61,4 @@ only source you can find is a trade blog reporting a paper, link the paper.
 ---
 
 Close with one or two internal links to the evergreen pages that outlive this
-story, such as [how AI agents work](/articles/how-ai-agents-work).
+story, such as [how AI agents work](/learn/how-ai-agents-work).

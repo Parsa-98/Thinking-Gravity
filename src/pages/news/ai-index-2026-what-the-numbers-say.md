@@ -102,4 +102,4 @@ Not for settling arguments about whether AI is overhyped. It contains numbers su
 
 It is good for calibration. When somebody tells you the field is slowing down, the compute curve is a fact they have to account for. When somebody quotes a benchmark, the ninety three against two is a reason to ask who ran it. When somebody predicts a regulatory response, the 31% is a reason to doubt it will look the same everywhere.
 
-If you want to understand why those benchmarks behave the way they do, [how AI models are evaluated](/articles/how-ai-models-are-evaluated/) covers the mechanics. For the underlying question of what is actually being measured when a model improves, start with [what machine learning is](/articles/what-is-machine-learning/).
+If you want to understand why those benchmarks behave the way they do, [how AI models are evaluated](/learn/how-ai-models-are-evaluated/) covers the mechanics. For the underlying question of what is actually being measured when a model improves, start with [what machine learning is](/learn/what-is-machine-learning/).

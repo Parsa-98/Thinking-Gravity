@@ -150,7 +150,7 @@ schema: [{"@type": "Article", "headline": "Best Tools to Build an AI Agent Witho
 
 <h2 id="what-is-an-ai-agent">What is an AI agent?</h2>
 
-<p>An AI agent is an AI that does a task for you in your apps, not only in a chat. You give it a goal, and it chooses the steps. Read <a href="/articles/how-ai-agents-work/">how AI agents work</a> if you want the full story.</p>
+<p>An AI agent is an AI that does a task for you in your apps, not only in a chat. You give it a goal, and it chooses the steps. Read <a href="/learn/how-ai-agents-work/">how AI agents work</a> if you want the full story.</p>
 
 <div data-block="steps"></div>
 
@@ -212,7 +212,7 @@ schema: [{"@type": "Article", "headline": "Best Tools to Build an AI Agent Witho
 
 <p>To build an AI agent without code, choose one small task, write down the steps, connect one or two apps, turn on approval and test it. Your first task should be one that can't hurt anyone if it goes wrong.</p>
 
-<ol><li><strong>Choose one boring task.</strong> You can find ideas in <a href="/use-ai/work/">AI for work</a>.</li><li><strong>Write the steps down.</strong> If you can't explain the task to a new colleague, the agent can't do it.</li><li><strong>Connect only the apps it needs.</strong> One or two is enough.</li><li><strong>Turn on approval.</strong> The agent prepares the work, and you say yes or no.</li><li><strong>Test it with 10 old examples.</strong> Then <a href="/articles/how-to-check-ai-output/">check the output</a> like you would check a new colleague.</li></ol>
+<ol><li><strong>Choose one boring task.</strong> You can find ideas in <a href="/use-ai/work/">AI for work</a>.</li><li><strong>Write the steps down.</strong> If you can't explain the task to a new colleague, the agent can't do it.</li><li><strong>Connect only the apps it needs.</strong> One or two is enough.</li><li><strong>Turn on approval.</strong> The agent prepares the work, and you say yes or no.</li><li><strong>Test it with 10 old examples.</strong> Then <a href="/use-ai/how-to-check-ai-output/">check the output</a> like you would check a new colleague.</li></ol>
 
 <div class="prompt"><p>Agent instructions to copy</p><pre>Your job is to sort new customer emails.
 When a new email arrives, read it and choose one topic: price, order or problem.

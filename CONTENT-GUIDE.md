@@ -7,7 +7,7 @@ anything new. For fonts and sizes, see TYPOGRAPHY.md.
 
 | The page helps the reader… | Section | Address |
 |---|---|---|
-| understand something | **Learn** | /articles/ |
+| understand something | **Learn** | /learn/ |
 | do something | **Use AI** | /use-ai/ |
 | choose a tool, model or company | **Best Picks** | /best/ |
 | know what changed | **AI News** | /news/ |
@@ -58,8 +58,8 @@ About page. Only include companies we can verify.
 
 ### Learn: an explainer
 
-1. Add a Markdown file to `src/pages/articles/`. The file name becomes the
-   address: `what-is-x.md` is `/articles/what-is-x/`.
+1. Add a Markdown file to `src/pages/learn/`. The file name becomes the
+   address: `what-is-x.md` is `/learn/what-is-x/`.
 2. Copy the top block (frontmatter) from an existing article and fill in
    every field: `layout`, `title`, `short` (the name in the breadcrumb),
    `description`, `cluster`, `topic` (Beginner, Deeper or Essential skills),

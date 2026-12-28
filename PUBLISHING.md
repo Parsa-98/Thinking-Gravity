@@ -7,7 +7,7 @@ There are four kinds of content.
 
 | What you are writing | Folder | Appears on |
 |---|---|---|
-| An explainer | `src/pages/articles/` | AI Basics or Deep Dives, and the homepage |
+| An explainer | `src/pages/learn/` | AI Basics or Deep Dives, and the homepage |
 | A news piece | `src/pages/news/` | AI News |
 | A roundup or listicle | `src/pages/best/` | Best AI |
 | A head-to-head comparison | `src/pages/compare/` | Best AI |
@@ -22,7 +22,7 @@ the settings. Everything below it is the article, written in plain markdown.
 
 ## 1. An explainer
 
-For AI Basics and Deep Dives. Create the file in `src/pages/articles/`.
+For AI Basics and Deep Dives. Create the file in `src/pages/learn/`.
 
 ```
 ---
@@ -219,7 +219,7 @@ Normal paragraph.
 
 ## A section heading
 
-**Bold text**, *italic text*, and [a link](/articles/what-is-a-large-language-model).
+**Bold text**, *italic text*, and [a link](/learn/what-is-an-llm).
 
 - a bullet
 - another bullet

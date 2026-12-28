@@ -63,7 +63,7 @@ faq:
 
 <p>Google says AI Overviews are a core part of Search, so they can't be turned off. Its <a href="https://support.google.com/websearch/answer/14901683?hl=en" rel="noopener" target="_blank">help page</a> compares them to other boxes in the results, such as the one with facts about a famous person.</p>
 
-<p>An AI Overview is the AI answer at the top of the page. <a href="/articles/what-is-generative-ai/">Generative AI</a>, the kind that writes text, makes it from several websites.</p>
+<p>An AI Overview is the AI answer at the top of the page. <a href="/learn/what-is-generative-ai/">Generative AI</a>, the kind that writes text, makes it from several websites.</p>
 
 <h2 id="how-to-hide">How can you hide Google AI Overviews today?</h2>
 
@@ -103,7 +103,7 @@ faq:
 
 <p>They are right most of the time, but not always. An analysis for The New York Times checked 4,326 searches, and <a href="https://searchengineland.com/google-ai-overviews-accuracy-wrong-answers-analysis-473837" rel="noopener" target="_blank">91% of the answers were correct</a> in February 2026. Google says the test was flawed and doesn't match normal searches.</p>
 
-<p>So for health, money or law, open the links and <a href="/articles/how-to-check-ai-output/">check the answer yourself</a>. Here is <a href="/articles/ai-search-engines-explained/">why AI search engines make mistakes</a>.</p>
+<p>So for health, money or law, open the links and <a href="/use-ai/how-to-check-ai-output/">check the answer yourself</a>. Here is <a href="/learn/how-ai-search-engines-work/">why AI search engines make mistakes</a>.</p>
 
 <p>If you want no AI at all, try another search engine. DuckDuckGo turns its AI answers off for you at <a href="https://noai.duckduckgo.com/" rel="noopener" target="_blank">noai.duckduckgo.com</a>.</p>
 
