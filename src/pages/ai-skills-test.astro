@@ -64,9 +64,10 @@ const jsonld = {
         <h3>What does AI native mean?</h3>
         <p>Being AI native means AI is a normal part of how you work. You use repeatable workflows, check the results and decide which tasks should stay with a person. It doesn't mean you can code.</p>
         <h3>How is the test scored?</h3>
-        <p>You can get 100 points: 20 for your habits, 50 for what you know and 30 for the hard questions. To reach AI native, you need 80 points, strong habits and at least six hard questions right.</p>
+        <p>The test has four rounds of 10 questions. A right answer is worth 1 point in the Beginner round, 2 in AI literate, 3 in AI fluent and 4 in AI native. That makes 100 points in all. "I'm not sure" is worth 0.</p>
+        <p style="margin-top:12px">Your level comes from the rounds you pass, not from your total. You pass a round with 7 or more right out of 10. Everyone starts as Beginner. Pass the first two rounds to be AI literate, the first three to be AI fluent and all four to be AI native.</p>
         <h3>Can I take the test again?</h3>
-        <p>Yes. The 20 knowledge questions come from a bank of 200, and you won't see the same one again in your first five tries. The habit and hard questions stay the same.</p>
+        <p>Yes. We have 200 questions, 50 for each round. Every test picks 40 of them, 10 for each round. On the same device, you won't see a question twice in your first five tries.</p>
         <h3>Is this an official AI certificate?</h3>
         <p>No. It's a free guide that helps you choose what to learn next. Don't use it to hire or grade other people.</p>
       </section>
@@ -233,9 +234,9 @@ const jsonld = {
   .tg-test .score small { font: 400 max(var(--fs-small), 0.3em) var(--font-body); color: var(--mute); letter-spacing: 0; }
   .tg-test .note { background: var(--sand); border-radius: 16px; padding: 16px 20px; margin-top: 22px; font-size: var(--fs-label); }
   .tg-test .trail { margin: 28px 0 0; max-width: 34em; }
-  .tg-test .bar { position: relative; height: 12px; border-radius: 9px; background: linear-gradient(90deg, var(--sand) 0 35%, #dfe2b2 35% 60%, #a9c07e 60% 80%, #5f8f3a 80%); }
+  .tg-test .bar { position: relative; height: 12px; border-radius: 9px; background: linear-gradient(90deg, var(--sand) 0 25%, #dfe2b2 25% 50%, #a9c07e 50% 75%, #5f8f3a 75%); }
   .tg-test .bar i { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: var(--red); border: 3px solid var(--bg); transform: translate(-50%, -50%); box-shadow: 0 2px 6px #0004; }
-  .tg-test .names { display: grid; grid-template-columns: 35fr 25fr 20fr 20fr; gap: 6px; font-size: var(--fs-small); line-height: 1.3; margin-top: 12px; color: var(--mute); }
+  .tg-test .names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; font-size: var(--fs-small); line-height: 1.3; margin-top: 12px; color: var(--mute); }
   .tg-test .names .on { color: var(--ink); font-weight: 600; }
 
   .tg-test section.sec { border-top: 1px solid #94a99a88; padding: 64px 0; }

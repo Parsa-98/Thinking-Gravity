@@ -2,13 +2,14 @@
 // Scoring and question picking are in src/lib/skills-test.js.
 //
 // What is kept on this device, and nothing is ever sent anywhere:
-//   sessionStorage "tg-test-now"   the test in progress, so a reload doesn't lose it.
-//                                  Gone when the tab is closed.
-//   localStorage   "tg-test-seen"  the ids of knowledge questions already shown, so
-//                                  the next try draws new ones. No answers.
+//   sessionStorage "tg-test-now-2"   the test in progress, so a reload doesn't lose it.
+//                                    Gone when the tab is closed.
+//   localStorage   "tg-test-seen-2"  the ids of questions already shown, so the
+//                                    next try draws new ones. No answers.
+// The keys end in -2 because the old question bank used some of the same ids.
 
 import BANK from "../data/skills-test-bank.json";
-import { ROUNDS, RING_LINES, TOPICS, LV, newTest, pts, grade } from "../lib/skills-test.js";
+import { ROUNDS, RING_LINES, TOPICS, LV, PASS, newTest, pts, grade } from "../lib/skills-test.js";
 
 const $ = (s) => document.querySelector(s);
 const panel = $("#panel");
@@ -106,7 +107,7 @@ function light(rs) {
   const g = $("#lit");
   g.innerHTML = "";
   if (!rs) return;
-  const mx = [20, 20, 30, 30];
+  const mx = [10, 20, 30, 40];
   rs.forEach((v, k) => {
     const p = v / mx[k];
     if (!p) return;
@@ -116,8 +117,8 @@ function light(rs) {
 }
 
 /* ---------- screens ---------- */
-let S = store("tg-test-now", undefined, sessionStorage);
-const save = () => store("tg-test-now", S, sessionStorage);
+let S = store("tg-test-now-2", undefined, sessionStorage);
+const save = () => store("tg-test-now-2", S, sessionStorage);
 const show = (h, focus) => {
   panel.innerHTML = `<div class="in">${h}</div>`;
   const f = focus && panel.querySelector(focus);
@@ -143,9 +144,9 @@ function home() {
   go(-1);
   show(homeHtml());
   $("#start").onclick = () => {
-    const seen = new Set(store("tg-test-seen") || []);
+    const seen = new Set(store("tg-test-seen-2") || []);
     S = newTest(BANK, seen);
-    store("tg-test-seen", [...seen]);
+    store("tg-test-seen-2", [...seen]);
     save();
     screen();
   };
@@ -203,12 +204,13 @@ function result() {
   $("#stage").classList.remove("play");
   go(40);
   setTimeout(() => light(g.rs), still ? 0 : 900);
+  // the first round still to pass for the next level
   const why =
-    g.l < g.raw
-      ? `You scored enough points for ${LV[g.raw][0]}, but ${g.raw === 3 && g.rs[0] >= 14 ? "you need at least six hard questions right" : "that level also needs stronger everyday habits"}. That's why your level is ${L[0]}.`
-      : "";
+    g.next < 0
+      ? ""
+      : `To reach ${LV[g.l + 1][0]}, get ${PASS} of 10 right in the ${ROUNDS[g.next][0]} round. You got ${g.right[g.next]}.`;
   show(
-    `<p class="kick">You reached the centre</p><h1 id="hd" style="margin:16px 0 20px">You’re ${g.l ? "" : "a "}${g.l ? L[0] : "beginner"}</h1><p class="score"><span id="n">${still ? g.total : 0}</span><small> out of 100</small></p><div class="trail"><div class="bar"><i style="left:${g.total}%"></i></div><div class="names" aria-hidden="true">${LV.map((x, i) => `<span class="${i === g.l ? "on" : ""}">${x[0]}</span>`).join("")}</div></div>${why ? `<p class="note">${why}</p>` : ""}<p class="lead">${L[1]}</p><div class="row"><a class="btn" href="${L[3]}">${L[2]} <span aria-hidden="true">→</span></a><button class="link" id="copy">Copy my result</button><button class="link" id="again">Try again</button></div>`,
+    `<p class="kick">You reached the centre</p><h1 id="hd" style="margin:16px 0 20px">You’re ${g.l ? "" : "a "}${g.l ? L[0] : "beginner"}</h1><p class="score"><span id="n">${still ? g.total : 0}</span><small> out of 100</small></p><div class="trail"><div class="bar"><i style="left:${12.5 + g.l * 25}%"></i></div><div class="names" aria-hidden="true">${LV.map((x, i) => `<span class="${i === g.l ? "on" : ""}">${x[0]}</span>`).join("")}</div></div>${why ? `<p class="note">${why}</p>` : ""}<p class="lead">${L[1]}</p><div class="row"><a class="btn" href="${L[3]}">${L[2]} <span aria-hidden="true">→</span></a><button class="link" id="copy">Copy my result</button><button class="link" id="again">Try again</button></div>`,
     "#hd"
   );
   if (!still) {
@@ -224,13 +226,13 @@ function result() {
   // how well each topic went, and what to read next
   const T = {};
   S.q.forEach((x, i) => {
-    const q = byId[x.id], m = x.r ? ROUNDS[x.r][2] : 2;
+    const q = byId[x.id], m = ROUNDS[x.r][2];
     (T[q.t] ??= { g: 0, m: 0 });
     T[q.t].g += pts(x, S.a[i]);
     T[q.t].m += m;
   });
   const ts = Object.entries(T).map(([k, v]) => [k, v.g / v.m]).sort((a, b) => b[1] - a[1]);
-  const miss = S.q.map((x, i) => [x, S.a[i]]).filter(([x, a]) => x.r && a !== 0);
+  const miss = S.q.map((x, i) => [x, S.a[i]]).filter(([, a]) => a !== 0);
   const links = [];
   for (const [k] of [...ts].reverse()) if (links.length < 3 && TOPICS[k][1] !== L[3]) links.push([k, TOPICS[k][1]]);
   $("#after").innerHTML = `<section class="sec"><h2>Where you’re strong, and what to learn next</h2><div class="cols"><div>${ts
@@ -241,17 +243,13 @@ function result() {
  <section class="sec"><h2>${miss.length ? `${miss.length} to look at again` : "You missed nothing"}</h2><div style="margin-top:26px">${miss
    .map(([x, a]) => {
      const q = byId[x.id];
-     return `<details><summary>${esc(q.q)}</summary>${
-       x.r === 3
-         ? `<p>We keep the answers to the hard questions secret, so your next try is fair.</p>`
-         : `<p>${a === null || a < 0 ? "You weren't sure." : `You said: ${esc(q.o[a])}.`}</p><p><b>Right answer:</b> ${esc(q.o[0])}</p><p>${esc(q.e)}</p>`
-     }<p class="l"><a href="${q.u}">Read more about this</a></p></details>`;
+     return `<details><summary>${esc(q.q)}</summary><p>${a === null || a < 0 ? "You weren't sure." : `You said: ${esc(q.o[a])}.`}</p><p><b>Right answer:</b> ${esc(q.o[0])}</p><p>${esc(q.e)}</p><p class="l"><a href="${q.u}">Read more about this</a></p></details>`;
    })
    .join("")}</div></section>`;
   $("#after").hidden = false;
   $("#again").onclick = () => {
     S = null;
-    store("tg-test-now", null, sessionStorage);
+    store("tg-test-now-2", null, sessionStorage);
     home();
     scrollTo({ top: 0 });
   };
