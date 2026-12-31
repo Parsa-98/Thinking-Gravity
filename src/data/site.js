@@ -62,11 +62,12 @@ export const footerSections = [
   },
 ];
 
-// Social profiles. Empty until the accounts exist; the footer simply omits the
-// row rather than showing links that go nowhere. Add entries like
-// { label: "LinkedIn", href: "https://...", icon: "linkedin" } when you have them.
-// Available icons: twitter, linkedin, youtube, mail.
-export const social = [];
+// Social profiles, shown as round icons in the footer of every page.
+// Available icons: twitter, linkedin, youtube, telegram, mail.
+export const social = [
+  { label: "Thinking Gravity on YouTube", href: "https://www.youtube.com/@Thinkinggravity", icon: "youtube" },
+  { label: "Thinking Gravity on Telegram", href: "https://t.me/thinkinggravity", icon: "telegram" },
+];
 
 export const siteDescription =
   "Clear, accessible coverage of artificial intelligence and practical guidance for using it effectively.";
