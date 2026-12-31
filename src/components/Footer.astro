@@ -9,14 +9,13 @@ const icons = {
     "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.2h4V21H3V9.2Zm6.8 0h3.83v1.62h.05a4.2 4.2 0 0 1 3.78-2.07C21.4 8.75 22 11.2 22 14.4V21h-4v-5.86c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4V9.2Z",
   youtube:
     "M22 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.7C18.3 5.2 12 5.2 12 5.2s-6.3 0-7.9.4a2.5 2.5 0 0 0-1.7 1.7C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.9.9 1.5 1.7 1.7 1.6.4 7.9.4 7.9.4s6.3 0 7.9-.4a2.5 2.5 0 0 0 1.7-1.7C22 15.2 22 12 22 12ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z",
+  telegram:
+    "M21.9 4.6 18.9 18.9c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7L18.3 6.5c.4-.3-.1-.5-.6-.2L7.1 13l-4.6-1.4c-1-.3-1-1 .2-1.5l17.8-6.9c.8-.3 1.6.2 1.4 1.4Z",
   mail: "M3.5 5.5h17c.8 0 1.5.7 1.5 1.5v10c0 .8-.7 1.5-1.5 1.5h-17c-.8 0-1.5-.7-1.5-1.5V7c0-.8.7-1.5 1.5-1.5Zm.9 2L12 12.8 19.6 7.5H4.4Zm15.6 1.7-7.4 5.1a1 1 0 0 1-1.2 0L4 9.2V16.5h16V9.2Z",
 };
 ---
 
 <footer class="site-footer">
-  <img class="net net-left" src="/img/footer-net.svg" alt="" aria-hidden="true" />
-  <img class="net net-right" src="/img/footer-net.svg" alt="" aria-hidden="true" />
-
   <div class="shell top">
     <div class="brand">
       <Logo variant="dark" width={238} />
@@ -31,7 +30,7 @@ const icons = {
           <ul class="social">
             {social.map((s) => (
               <li>
-                <a href={s.href} aria-label={s.label}>
+                <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (opens in a new tab)`}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path d={icons[s.icon]} fill="currentColor" />
                   </svg>
@@ -64,34 +63,13 @@ const icons = {
 
 <style>
   .site-footer {
-    position: relative;
-    overflow: hidden;
     margin-top: var(--section);
     /* the dark green and gold of the homepage and About page */
     background: #073f35;
     color: #d9e5d8;
   }
 
-  .net {
-    position: absolute;
-    bottom: -30px;
-    width: 460px;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  .net-left {
-    left: -110px;
-  }
-
-  .net-right {
-    right: -110px;
-    transform: scaleX(-1);
-  }
-
   .top {
-    position: relative;
-    z-index: 1;
     display: grid;
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -215,8 +193,6 @@ const icons = {
   }
 
   .base {
-    position: relative;
-    z-index: 1;
     padding-top: 1.6rem;
     padding-bottom: 2.4rem;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -224,12 +200,5 @@ const icons = {
     font-size: var(--fs-small);
     line-height: 1.5;
     color: #c9dacb;
-  }
-
-  @media (max-width: 767px) {
-    .net {
-      width: 320px;
-      opacity: 0.35;
-    }
   }
 </style>
