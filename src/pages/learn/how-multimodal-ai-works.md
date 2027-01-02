@@ -31,7 +31,7 @@ faq:
     a: "Don't use it for that. Claude refuses to name people in photos, and a guess about a stranger can hurt someone."
 ---
 
-Multimodal AI is AI that works with more than one type of information, such as text, photos, sound and video. It turns each type into numbers, so one system can use them together.
+Multimodal AI is AI that works with more than one type of information, such as text, photos, sound and video. It turns text, photos and sound into numbers, so one system can compare them and use them together.
 
 You send ChatGPT a photo of your fridge and ask what to cook. It sees eggs, spinach and cheese, and it suggests an omelette. But how did it see the eggs?
 
@@ -54,7 +54,7 @@ Here is our fridge example:
 1. **It cuts your photo and your question into pieces.** The photo becomes a grid of small squares. The question becomes words and parts of words.
 2. **It turns each piece into a list of numbers.** One list stands for a square with part of an egg. Another list stands for the word "cook".
 3. **It connects the pieces.** The AI compares the squares with each other and with your question. The word "cook" makes the food more important than the fridge light.
-4. **It writes the answer.** It builds the answer a few letters or one word at a time, as [the AI behind every chatbot](/learn/what-is-an-llm/) does.
+4. **It writes the answer.** It builds the answer a few letters or one word at a time, as [the AI behind ChatGPT](/learn/what-is-an-llm/) does.
 
 So the AI doesn't see a photo as you do. You see eggs. The AI gets long lists of numbers.
 
@@ -64,13 +64,13 @@ They are very small. Claude uses squares of [28 by 28 pixels](https://platform.c
 
 ### How does AI know that a shape is an egg?
 
-It learned from a huge number of photos that had words next to them. For example, one well-known AI from OpenAI learned from [400 million pictures with text](https://arxiv.org/abs/2103.00020) from the internet.
+It learned from a huge number of photos that had words next to them. For example, an AI from OpenAI called CLIP learned from [400 million pictures with text](https://arxiv.org/abs/2103.00020) from the internet.
 
 After many photos of eggs with the word "egg", the numbers for the picture and the word become similar. That is how the AI connects them. The part that learns this is called [a neural network](/learn/what-are-neural-networks/).
 
 ## How does AI understand voice and video?
 
-AI cuts sound into very short pieces and turns each piece into numbers, as it does with a photo. For video, it usually takes some pictures from the video and adds the sound.
+AI cuts sound into very short pieces and turns each piece into numbers, as it does with a photo. For video, it uses still pictures from the video together with the sound.
 
 ### How does AI understand your voice?
 
@@ -109,7 +109,9 @@ A common example of multimodal AI is ChatGPT when it answers a question about yo
 - **Cook dinner.** Send a photo of your fridge. Ask for three meals that take less than 30 minutes.
 - **Practise a language.** Speak to the AI in Spanish. Ask it to correct your mistakes after each answer.
 
-Companies use it too. For example, a repair worker can send a photo of a broken machine with a voice note. The AI can write the first version of the report, and the worker corrects it. Our [guide to AI for everyday life](/use-ai/everyday/) has more examples for your home, travel and money.
+Companies use it too. For example, a repair worker can send a photo of a broken machine with a voice note. The AI can write the first version of the report, and the worker corrects it.
+
+Our [guide to AI for everyday life](/use-ai/everyday/) has more examples for your home, your meals and your trips.
 
 ## What is the difference between generative AI and multimodal AI?
 
@@ -128,9 +130,9 @@ Our guide explains [what generative AI is](/learn/what-is-generative-ai/) with m
 
 AI misreads photos because it can answer from what it usually sees, not from what is in your photo. It can also lose small details when the app makes the photo smaller.
 
-A [study from 2025](https://arxiv.org/abs/2505.23941) shows this. The researchers edited a picture of a dog and added a fifth leg. Then they asked five AI models to count the legs. The models still said four, because dogs normally have four legs.
+A [study from 2025](https://arxiv.org/abs/2505.23941) shows this. The researchers edited a picture of a dog and added a fifth leg. Then they asked five AI models to count the legs. Most of the time, the models still said four, because dogs normally have four legs.
 
-The study used many edited pictures like this one. The five models counted correctly only about 17% of the time. On the pictures without edits, they got 100%.
+The study also used edited logos, flags and chess boards. The five models counted correctly only about 17% of the time. On the pictures without edits, they got 100%.
 
 Newer AI does better, but it still makes this mistake. The researchers say that Google's Gemini 3 Pro got [50.6%](https://vlmsarebiased.github.io/) on the same test.
 
@@ -167,9 +169,11 @@ On the Free, Plus and Pro plans, this training is [on by default](https://help.o
 2. Choose **Data controls**.
 3. Turn off **Improve the model for everyone**.
 
-After that, OpenAI says it [won't use your new chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) for training. The photo still goes to OpenAI, so this setting doesn't make it private.
+After that, OpenAI says it [won't use your new chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) for training. But if you press thumbs up or down on an answer, that chat may still be used.
 
-Gemini has its own rules. Google says that people [check some of the chats](https://support.google.com/gemini/answer/13594961?hl=en), and it asks you not to enter confidential information.
+This setting doesn't make a photo private, because the photo still goes to OpenAI.
+
+Google has different privacy rules for Gemini. It says that people [check some of the chats](https://support.google.com/gemini/answer/13594961?hl=en), and it asks you not to enter confidential information.
 
 Before you send any photo, look for these things and hide them:
 
@@ -181,6 +185,6 @@ Before you send any photo, look for these things and hide them:
 
 ## How can you try multimodal AI now?
 
-To try multimodal AI, open ChatGPT, Gemini or Claude and send a photo of your fridge. Ask the AI to list what it sees. Then count the things yourself and compare.
+To try multimodal AI for free, open ChatGPT, Gemini or Claude and send a photo of your fridge. Ask: "List everything you can see in this photo." Then compare the list with your fridge.
 
-The list shows you which things the AI found, which it missed and which it got wrong. You can find more simple AI guides at [Thinking Gravity](/).
+You will see which things the AI found, which it missed and which it got wrong. You can find more simple AI guides at [Thinking Gravity](/).
