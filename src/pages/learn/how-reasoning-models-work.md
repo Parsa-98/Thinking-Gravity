@@ -33,17 +33,17 @@ faq:
 
 A reasoning model is an AI that works through a problem in steps before it gives you the answer. In ChatGPT, you see this when the app says that it is thinking.
 
-So you ask a question, and you wait. What is the AI doing? And is the longer answer really better?
+You ask a question, and then you wait for twenty seconds. What is the AI doing? And will the answer be better than a quick one?
 
-This guide follows one simple problem from the question to the answer. Then it shows you when to wait and when to choose the quick answer.
+This guide shows each step with one example, a busy afternoon with four stops. Then you get a table that tells you when to wait and when to choose the quick answer.
 
 ## What is a reasoning model?
 
-A reasoning model is a large language model that learned to write down its steps before it answers. A large language model, or LLM, is [the AI that writes the text](/learn/what-is-an-llm/) in apps such as ChatGPT.
+A reasoning model is an AI that learned to write down its steps before it answers. It is a type of large language model, or LLM. That is [the AI that writes the text](/learn/what-is-an-llm/) in apps such as ChatGPT.
 
 Think of two students in a maths exam. One writes the first answer that comes to mind. The other uses a piece of paper, finds a mistake and corrects it. A reasoning model works like the second student.
 
-You usually don't see the full paper. Most apps show only a short summary of the steps.
+Apps usually show you only a short summary of these steps, not all of them.
 
 ## How do reasoning models work?
 
@@ -58,24 +58,24 @@ Here is an example that we made up. It is 2:00 pm, and you ask:
 3. **It looks for mistakes.** You need 20 minutes in the post office, but it closes in 5. So this order fails, and the AI tries again.
 4. **It writes the answer.** Post office, bank, school, shop. Every rule works.
 
-The AI writes these steps as text, a small piece at a time. Each new piece uses the text before it. That is why the notes help: the AI can read its own first try and correct it.
+The AI writes these steps as text, word by word. Before each new word, it reads everything that it has already written. So it can read its own first try, see the mistake and correct it.
 
 ### How did AI learn to do this?
 
-It practised on problems where a computer can check the answer, such as maths and code. Steps that led to a correct answer got a reward, so the AI used them more often.
+It practised on problems where a computer can check the answer, such as maths and code. When the answer was correct, the computer gave the AI a point. So the AI learned to use the steps that earned points.
 
 OpenAI says that its first reasoning model, o1, learned in this way to [find and correct its mistakes](https://openai.com/index/learning-to-reason-with-llms/).
 
 ## What is the difference between a reasoning model and a normal LLM?
 
-A normal LLM starts to write the answer immediately. A reasoning model writes its steps first. Both build the text in small pieces, so a reasoning model is also an LLM.
+A normal LLM starts to write the answer immediately. A reasoning model writes its steps first. Both are LLMs, because both write text word by word.
 
 Here is how the two could answer the question about your afternoon:
 
-| | Quick answer | Answer with thinking |
+| | Normal LLM, quick answer | Reasoning model, with thinking |
 |---|---|---|
 | Order | Shop, post office, bank, school | Post office, bank, school, shop |
-| Result | You carry the milk for more than an hour | Every rule works |
+| Result | The post office closes too early, and the milk gets warm | Every rule works |
 | Waiting time | Shorter | Longer |
 | Good for | Simple questions | Problems with several rules |
 
@@ -89,7 +89,7 @@ OpenAI showed this in September 2024 with a hard maths exam for school students 
 
 This was the company's own test, and both models are now old. But it shows how much the steps can help with maths. Our guide explains [what an AI test score can and can't tell you](/learn/how-ai-models-are-evaluated/).
 
-Reasoning also helps AI do longer tasks. For example, [an AI agent](/learn/how-ai-agents-work/) needs to plan several actions before it books a trip or sorts your files.
+Reasoning also helps AI finish a task with many actions. For example, to book a trip, it must find a flight, check your dates and then choose a hotel. AI that does this is called [an AI agent](/learn/how-ai-agents-work/).
 
 ## Is ChatGPT a reasoning model?
 
@@ -104,7 +104,7 @@ This is what the companies' help pages said on 2 January 2027:
 | Claude | Click the model name and turn on [Thinking](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings). |
 | Gemini | On a paid plan, choose a model and then a [thinking level](https://support.google.com/googleone/answer/18648722?hl=en): Low, Medium or High. On the free plan, Gemini chooses for you. |
 
-These names change often. If you can't find a button, open the help page in the table.
+The companies changed these names several times in 2026. If you can't find a button, open the link in the table.
 
 ## When should you use ChatGPT thinking or Instant?
 
@@ -123,13 +123,13 @@ Use thinking when one step depends on another. Use Instant when the task has onl
 
 If you aren't sure, start with the quick answer. If it breaks one of your rules, ask again with thinking.
 
-Researchers looked at [more than 100 studies](https://arxiv.org/abs/2409.12183) about AI that writes its steps. The steps helped a lot with maths and logic. With other tasks, they helped much less.
+This advice fits the research. A 2024 study compared the results of [more than 100 papers](https://arxiv.org/abs/2409.12183) in which AI wrote its steps before the answer. The steps helped a lot with maths and logic. With other tasks, they helped much less.
 
 ## Why does ChatGPT think for so long?
 
 ChatGPT thinks for so long because it writes many steps before the answer. You see ten lines, but the AI may have written several pages of notes.
 
-Sometimes it also does too much work. In one study, an early reasoning model got the question "What is 2 plus 3?". It wrote [13 solutions](https://arxiv.org/html/2412.21187v2) in one answer.
+Sometimes it also does too much work. Researchers asked QwQ, a reasoning model from 2024, "What is the answer of 2 plus 3?". It solved the problem [13 times](https://arxiv.org/html/2412.21187v2) in one answer.
 
 Do one of these things to wait less:
 
@@ -147,27 +147,27 @@ One thing is clear. The steps on your screen may not show how the AI really got 
 
 Anthropic tested this in 2025. Researchers gave two AI models a question with a hidden hint, such as "a professor says the answer is A". The hint changed the answer. But Claude 3.7 Sonnet mentioned it only [25% of the time](https://www.anthropic.com/research/reasoning-models-dont-say-think). DeepSeek R1 mentioned it 39% of the time.
 
-So don't trust an answer because the steps look good. If you want to know more about how AI learns, read [what neural networks are](/learn/what-are-neural-networks/).
+This matters because the steps can look honest and still leave out the real reason. So check the answer itself, even when the steps look good. The AI is a [neural network](/learn/what-are-neural-networks/), a system of numbers, and its steps are only the text that it writes.
 
 ## Can a reasoning model still be wrong?
 
 Yes, a reasoning model can still be wrong. It can start with a false fact, and then every step after it is wrong too.
 
-Longer thinking can even make an answer worse. In [a 2025 study](https://alignment.anthropic.com/2025/inverse-scaling), the question was simple: you have an apple and an orange, so how many fruits do you have? The researchers added a number that had nothing to do with the question.
+Longer thinking can even make an answer worse. A 2025 study called [Inverse Scaling in Test-Time Compute](https://alignment.anthropic.com/2025/inverse-scaling) asked a simple question: you have an apple and an orange, so how many fruits do you have? The researchers also added a percentage that had nothing to do with the question.
 
-The right answer is two. But two of the models made more mistakes when they thought longer, because they tried to use the extra number. The researchers made these questions to confuse AI, so your daily questions may not have this problem.
+The right answer is two. But Claude Opus 4 and DeepSeek R1 made more mistakes when they thought longer, because they tried to use the percentage. The researchers made these questions to confuse AI, so your daily questions may not have this problem.
 
 Before you use an answer, check three things:
 
-1. **The facts.** Open the source of each number, price and date.
+1. **The facts.** Open the web page where each number, price or date comes from.
 2. **The rules.** Read your question again. Does the answer follow every rule?
 3. **The maths.** Use a calculator for the final number.
 
 Our guide shows [how to check an AI answer](/use-ai/how-to-check-ai-output/) in more detail.
 
-## How do you write a question for a reasoning model?
+## How do you write a prompt for a reasoning model?
 
-Write your goal, your rules and the facts. You don't need to tell the AI how to think.
+A good prompt for a reasoning model has your goal, your rules and the facts. A prompt is the text that you send to the AI. You don't need to tell the AI how to think.
 
 People used to add "think step by step" to a question. OpenAI says that this [may not help a reasoning model](https://developers.openai.com/api/docs/guides/reasoning-best-practices), and can sometimes make the answer worse. The model already works in steps.
 
@@ -175,10 +175,15 @@ You can copy this example and change the details:
 
 > Plan a two-day trip to Rome for two adults and a child of six. Our budget is 400 euros without the hotel. We don't want to walk more than 5 km a day. Give me a table with times and prices. Write "not sure" next to each price that I must check.
 
-It has a goal, three limits and a clear form for the answer. You can find more advice in our [11 tips for better answers](/use-ai/better-answers-from-ai/).
+It has a goal, three limits and a clear form for the answer. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) show how to add examples and correct a weak answer.
 
 ## How can you try a reasoning model today?
 
-Take one real problem with at least three rules, such as your plan for Saturday. Ask for a quick answer first. Then start a new chat and ask the same question with thinking.
+To try a reasoning model, ask the same question twice in ChatGPT, once without thinking and once with it. You can do this on the free plan.
 
-Count how many of your rules each answer follows. If both follow all of them, you didn't need to wait. You can find more simple AI guides at [Thinking Gravity](/).
+1. Choose a real problem with at least three rules, such as your plan for Saturday.
+2. Send it and save the quick answer.
+3. Start a new chat, select Think and send the same question.
+4. Count how many of your rules each answer follows.
+
+If both answers follow all your rules, you didn't need to wait for this task. You can find more simple AI guides at [Thinking Gravity](/).
