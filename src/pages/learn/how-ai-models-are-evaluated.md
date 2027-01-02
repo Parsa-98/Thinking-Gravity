@@ -9,7 +9,7 @@ topic: "Beginner"
 date: "2026-07-13"
 updated: "2027-01-02"
 readingTime: "8 min read"
-image: "/img/illustrations/articles/what-is-an-ai-benchmark/ai-benchmark-school-exam.webp"
+image: "/img/illustrations/articles/how-ai-models-are-evaluated-paper-planes.webp"
 keyword: "what is an AI benchmark"
 keywords: "AI benchmark, AI benchmarks explained, can you trust AI benchmarks, are AI benchmarks reliable, AI benchmark examples, AI benchmark ranking, SWE-bench, GPQA, Humanity's Last Exam, LMArena"
 takeaways:

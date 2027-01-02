@@ -9,7 +9,7 @@ topic: "Beginner"
 date: "2026-08-15"
 updated: "2027-01-02"
 readingTime: "9 min read"
-image: "/img/illustrations/articles/what-is-fine-tuning/what-is-fine-tuning-flower-shop-lesson.webp"
+image: "/img/illustrations/articles/how-fine-tuning-works-violin-peg.webp"
 keyword: "what is fine tuning in AI"
 keywords: "what is fine tuning, how does LLM fine tuning work, LLM fine tuning examples, what is LoRA fine tuning, when to use RAG vs fine tuning, fine tuning meaning, does ChatGPT allow fine tuning"
 takeaways:

@@ -9,7 +9,7 @@ topic: "Beginner"
 date: "2026-07-18"
 updated: "2027-01-02"
 readingTime: "8 min read"
-image: "/img/illustrations/articles/what-is-open-source-ai/open-source-ai-cake-and-recipe.webp"
+image: "/img/illustrations/articles/open-source-ai-open-toolbox.webp"
 keyword: "what is open source AI"
 keywords: "open source AI meaning, open source vs closed source AI, open source vs open weight AI, open source AI examples, is ChatGPT open source, is open source AI free, is open source AI safe"
 takeaways:
