@@ -38,7 +38,6 @@ const jsonld = {
 .ab h2{font-size:var(--fs-h2);line-height:1.16;margin:0}
 .ab p{margin:18px 0 0;text-wrap:pretty}
 .ab-pic{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:2px;margin:clamp(40px,5vw,64px) 0}
-.ab-who{display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:clamp(40px,5vw,64px)}.ab-who img{display:block;width:100%;height:auto;border-radius:50%;background:#ffcf87}.ab-who p{margin-top:14px;max-width:44rem}
 .ab-start{list-style:none;margin:0;padding:0}.ab-start li+li{margin-top:12px}.ab-start a{color:inherit;font-weight:700;text-underline-offset:4px}
 .ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}.ab-act .ab-btn{margin:0}.ab-in{color:#ffcf87;font-weight:600;font-size:var(--fs-ui);text-underline-offset:4px}.ab-in:hover{color:#ffe0ad}
 .ab-team{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ab-line)}
@@ -56,7 +55,7 @@ const jsonld = {
 .ab-more{max-width:var(--container);margin:0 auto;padding:clamp(52px,6vw,80px) var(--gutter) clamp(60px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;font-size:var(--fs-ui);line-height:1.6;color:var(--ab-mute)}
 .ab-more h2{font-size:1.4375rem;margin:0;color:var(--ab-ink)}.ab-more p{margin-top:12px}.ab-more a{color:var(--ab-ink);font-weight:600;text-underline-offset:3px}
 @media(max-width:960px){.ab-jobs li+li{border-left:0}.ab-jobs{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}.ab-jobs li,.ab-jobs li:first-child,.ab-jobs li:last-child{padding:24px 24px 24px 0;border-left:0;border-top:1px solid var(--ab-line)}}
-@media(max-width:560px){.ab-who{grid-template-columns:minmax(0,1fr)}.ab-who img{width:128px}.ab-jobs{grid-template-columns:minmax(0,1fr)}.ab-jobs li,.ab-jobs li:first-child,.ab-jobs li:last-child{display:grid;grid-template-columns:52px minmax(0,1fr);padding:22px 0}.ab-jobs b{grid-row:1/3;font-size:2.75rem}.ab-jobs h3{margin-top:8px}}
+@media(max-width:560px){.ab-jobs{grid-template-columns:minmax(0,1fr)}.ab-jobs li,.ab-jobs li:first-child,.ab-jobs li:last-child{display:grid;grid-template-columns:52px minmax(0,1fr);padding:22px 0}.ab-jobs b{grid-row:1/3;font-size:2.75rem}.ab-jobs h3{margin-top:8px}}
 @media(max-width:860px){.ab-row{grid-template-columns:minmax(0,1fr)}.ab-row h1{margin-bottom:24px}.ab-row h2{margin-bottom:16px}.ab-pic{aspect-ratio:16/9}.ab-duo{grid-template-columns:minmax(0,1fr);gap:0}.ab-say{padding-bottom:8px}.ab-me{max-width:360px;margin:36px auto 0}.ab-more{grid-template-columns:minmax(0,1fr)}}
 </style>
 <article>
@@ -66,11 +65,9 @@ const jsonld = {
 <p>I know that fear. One day, I was one of those people.</p>
 <p>So I had an idea. What if all the important things about AI were in one place, in simple words, and could take you from beginner to AI native? That’s how Thinking Gravity started.</p>
 </div></div>
-<section class="ab-who" id="parsa-abbasi" aria-labelledby="ab-who-h">
-<img src="/img/about/parsa-abbasi-author.webp" width="360" height="360" alt="Parsa Abbasi, AI builder and founder of Thinking Gravity">
-<div><h2 id="ab-who-h">Hi, I’m Parsa Abbasi</h2>
-<p>I’m an AI builder, and I focus on SEO and marketing. I build automated workflows with AI. Then I explain what I learn here, in words that don’t need a technical background.</p></div>
-</section>
+<div class="ab-row" id="parsa-abbasi"><h2>Hi, I’m Parsa Abbasi</h2><div>
+<p>I’m an AI builder, and I focus on SEO and marketing. I build automated workflows with AI. Then I explain what I learn here, in words that don’t need a technical background.</p>
+</div></div>
 <img class="ab-pic" src="/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp" width="828" height="462" alt="A person with a red umbrella standing where three paths lead to golden mountains">
 <div class="ab-row"><h2>It started in a store</h2><div>
 <p>I began my career in 2017 as a salesman. Later I became an assistant manager, and then the manager.</p>
