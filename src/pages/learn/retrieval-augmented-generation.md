@@ -39,7 +39,7 @@ This guide explains RAG with one example, a washing machine that stops working. 
 
 ## What is RAG in AI?
 
-RAG in AI is short for retrieval-augmented generation. It lets AI read the right information before it answers. Without RAG, AI answers from its memory, which means from the texts that it learned from.
+RAG in AI is short for retrieval-augmented generation. It lets AI read the right information before it answers. Without RAG, AI can use only the texts that it learned from before. These texts are like its memory.
 
 Imagine that you take the same exam twice. The first time, you must remember everything. The second time, you can open the book and look for the answer. Luis Lastras from IBM Research uses [the same comparison](https://research.ibm.com/blog/retrieval-augmented-generation-RAG). RAG is the exam with the open book.
 
@@ -67,19 +67,19 @@ The AI didn't read all 60 pages for this answer. It read the small part that the
 
 Before you ask, the app cuts the manual into short parts, often a few paragraphs each. Then it compares your question with every part and picks the closest ones.
 
-Many apps compare the meaning, not only the words. So you can ask "Why is there still water inside?" and the app can find a page about "drainage problems".
+Many apps search by meaning, not only for the same words. This is called semantic search. So you can ask "Why is there still water inside?" and the app can find a page about "drainage problems".
 
 ## What is an example of retrieval-augmented generation?
 
-A shop's chatbot that reads the return rules before it answers a customer is an example of RAG. Here are three examples from daily life:
+An example of retrieval-augmented generation is an AI that reads a company's documents before it answers. Here are three examples:
 
 - **A shop.** A customer asks, "Can I return shoes after 20 days?" The chatbot finds the return rules and then [answers the customer](/use-ai/support/).
 - **An office.** A worker asks, "How many holidays do I have left?" The AI looks in the staff records and the holiday rules.
-- **A law firm.** A lawyer asks one question, and the AI looks for the answer in thousands of old court cases.
+- **A law firm.** A lawyer asks, "Has a court decided a case like this before?" The AI searches thousands of old cases.
 
 ### What changes when AI uses RAG?
 
-With RAG, you get an answer that you can check. This is how the washing machine answer could change:
+With RAG, you can get an answer that is easy to check. This is how the washing machine answer could change:
 
 | | Without RAG | With RAG |
 |---|---|---|
@@ -90,9 +90,9 @@ With RAG, you get an answer that you can check. This is how the washing machine 
 
 ## What is the difference between RAG and an LLM?
 
-In RAG vs LLM, each has its own job. The LLM writes the answer, and RAG brings it the information. LLM is short for [large language model](/learn/what-is-an-llm/). It is the AI inside apps such as ChatGPT.
+An LLM, or [large language model](/learn/what-is-an-llm/), writes the answer, and RAG brings it the information. An LLM is the AI inside apps such as ChatGPT.
 
-So you don't choose between RAG and an LLM. RAG needs an LLM to write the answer. But an LLM can work without RAG, and then it answers from its training.
+So RAG vs LLM isn't a real choice. RAG needs an LLM to write the answer. But an LLM can work without RAG, and then it answers from its training.
 
 Training is the time when an LLM learns from a huge amount of text. It ends before you start to use the app. So if a shop changed its prices this morning, the LLM didn't learn them. With RAG, it reads the new price list first.
 
@@ -110,15 +110,15 @@ This is what the help pages of three apps said in January 2027:
 
 Only Claude's page uses the word RAG. The other two describe the same idea in different words. OpenAI's page about long files is for companies, so we can't say if the free version of ChatGPT works in the same way.
 
-[AI search engines](/learn/how-ai-search-engines-work/) also use RAG. They look for web pages, not for your files.
+[AI search engines](/learn/how-ai-search-engines-work/), such as Perplexity, work in a similar way. They find web pages first and then write the answer.
 
 ## Does RAG stop AI hallucinations?
 
 No, RAG makes false answers less common, but it doesn't stop them. When AI makes something up and says it like a fact, people call it a hallucination.
 
-Researchers from Stanford and Yale tested this in 2024. They asked about 200 legal questions to AI tools made for lawyers. These tools use RAG to search real court cases and laws. Still, the tools from LexisNexis and Thomson Reuters gave false information [between 17% and 33% of the time](https://arxiv.org/abs/2405.20362).
+Researchers from Stanford and Yale tested this in 2024. They asked about 200 legal questions to AI tools made for lawyers. These tools use RAG to search real court cases and laws. Still, the tools from LexisNexis and Thomson Reuters gave a false answer, or a source that didn't support the answer, [between 17% and 33% of the time](https://arxiv.org/abs/2405.20362).
 
-The companies may have improved these tools since 2024. But always open the link under an answer and read the page. In this study, some answers had a real link to a page that didn't support them.
+The companies may have improved these tools since 2024. But the study shows why you should open the link under an answer. Some answers named a real court case that said something different.
 
 ## Why does RAG give wrong answers about your files?
 
@@ -143,7 +143,7 @@ Then open that page and read the sentence yourself. AI can also write a wrong pa
 
 Use RAG when AI needs your facts, such as prices or rules. Use fine tuning when AI must learn a style, such as short and friendly replies to customers.
 
-Fine tuning means training an AI model again with your own examples. That takes more work, and you must do it again when the facts change. With RAG, you only replace the file. If you're not sure, try RAG first. Then read [what fine tuning is](/learn/how-fine-tuning-works/) and what it costs.
+Fine tuning means training an AI model again with your own examples. You must collect good examples first, and you must train the model again when the facts change. With RAG, you only replace the file. If you're not sure, try RAG first. Then read [what fine tuning is](/learn/how-fine-tuning-works/) and what it costs.
 
 ## Is RAG outdated in 2027?
 
@@ -151,7 +151,7 @@ No, RAG isn't outdated. AI still needs a way to find new facts and private files
 
 People ask this because AI can now read much longer texts at once. The amount that it can read is called its context window. So for one short file, the app may read all of it and not search.
 
-But a company can have thousands of files, and they don't all fit in one question. Reading too much text for each question also costs more. Two AI engineers, Hamel Husain and Ben Clavié, wrote in 2025 that [RAG isn't dead](https://hamel.dev/notes/llm/rag/not_dead.html). They agree that simple RAG systems from 2023 weren't good enough, because those only looked for similar text. They want a better search, not the end of RAG.
+But a company can have thousands of files, and they don't all fit in one question. Reading too much text for each question also costs more. Two AI engineers, Hamel Husain and Ben Clavié, wrote in 2025 that [RAG isn't dead](https://hamel.dev/notes/llm/rag/not_dead.html). They agree that the simple RAG systems from 2023 weren't good enough. Those systems picked the text that looked most similar to the question, but similar text isn't always the right text. So they want a better search, not the end of RAG.
 
 ## How can you try RAG today?
 
@@ -165,4 +165,4 @@ To try RAG without code, upload a long manual to ChatGPT or Gemini Notebook (Not
 
 Don't start with private papers, such as a contract or a medical letter. Read the app's privacy settings first.
 
-If the AI invents an answer in step 5, don't trust that app with important files without checking. You can read more AI guides in simple words at [Thinking Gravity](/).
+If the AI invents an answer in step 5, open the page every time before you use its answers. You can read more AI guides in simple words at [Thinking Gravity](/).
