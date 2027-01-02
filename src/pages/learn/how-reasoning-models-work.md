@@ -51,7 +51,7 @@ Reasoning models work in four steps. They read your rules, try a solution, look 
 
 Here is an example that we made up. It is 2:00 pm, and you ask:
 
-> I need to go to the post office (closes at 2:45), the bank (closes at 3:30), the school (at 4:00) and the shop for milk. Each place takes 20 minutes. Each trip takes 10 minutes. The milk can't stay in my bag for long. What is the best order?
+> I need to go to the post office (closes at 2:45), the bank (closes at 3:30), the school (at 4:00) and the shop for milk. Each place takes 20 minutes. Each trip takes 10 minutes. The milk can be out of the fridge for 30 minutes at most. What is the best order?
 
 1. **It finds the rules.** The post office closes first. The school has a fixed time. The milk must come last.
 2. **It tries an order.** For example, it starts with the bank. You finish there at 2:30 and reach the post office at 2:40.
@@ -75,7 +75,7 @@ Here is how the two could answer the question about your afternoon:
 | | Normal LLM, quick answer | Reasoning model, with thinking |
 |---|---|---|
 | Order | Shop, post office, bank, school | Post office, bank, school, shop |
-| Result | The post office closes too early, and the milk gets warm | Every rule works |
+| Result | The post office closes too early, and the milk is in your bag for too long | Every rule works |
 | Waiting time | Shorter | Longer |
 | Good for | Simple questions | Problems with several rules |
 
@@ -83,9 +83,9 @@ A quick answer can also be right. But with more rules, it is easier to miss one.
 
 ## Why do reasoning models matter?
 
-Reasoning models matter because they can solve problems that quick models often get wrong. The biggest change is in maths, code and planning.
+Reasoning models matter because they can solve problems that quick models often get wrong. The clearest results are in maths and code.
 
-OpenAI showed this in September 2024 with a hard maths exam for school students in the United States. Its older model, GPT-4o, solved [12% of the problems](https://openai.com/index/learning-to-reason-with-llms/). Its first reasoning model, o1, solved 74%.
+OpenAI showed this in September 2024 with AIME, a hard maths exam for school students in the United States. Its older model, GPT-4o, solved [12% of the problems](https://openai.com/index/learning-to-reason-with-llms/). Its first reasoning model, o1, solved 74%.
 
 This was the company's own test, and both models are now old. But it shows how much the steps can help with maths. Our guide explains [what an AI test score can and can't tell you](/learn/how-ai-models-are-evaluated/).
 
@@ -104,7 +104,7 @@ This is what the companies' help pages said on 2 January 2027:
 | Claude | Click the model name and turn on [Thinking](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings). |
 | Gemini | On a paid plan, choose a model and then a [thinking level](https://support.google.com/googleone/answer/18648722?hl=en): Low, Medium or High. On the free plan, Gemini chooses for you. |
 
-The companies changed these names several times in 2026. If you can't find a button, open the link in the table.
+These names can change with a new version. If your screen looks different, open the help page that is linked in the table.
 
 ## When should you use ChatGPT thinking or Instant?
 
@@ -123,11 +123,11 @@ Use thinking when one step depends on another. Use Instant when the task has onl
 
 If you aren't sure, start with the quick answer. If it breaks one of your rules, ask again with thinking.
 
-This advice fits the research. A 2024 study compared the results of [more than 100 papers](https://arxiv.org/abs/2409.12183) in which AI wrote its steps before the answer. The steps helped a lot with maths and logic. With other tasks, they helped much less.
+This advice fits the research. A 2024 study compared the results of [more than 100 papers](https://arxiv.org/abs/2409.12183) in which AI wrote its steps before the answer. The steps helped a lot with maths and logic. With other types of tasks, the answers were only a little better.
 
 ## Why does ChatGPT think for so long?
 
-ChatGPT thinks for so long because it writes many steps before the answer. You see ten lines, but the AI may have written several pages of notes.
+ChatGPT thinks for so long because it writes many steps before the answer. You may see ten lines, while the AI has written several pages of notes.
 
 Sometimes it also does too much work. Researchers asked QwQ, a reasoning model from 2024, "What is the answer of 2 plus 3?". It solved the problem [13 times](https://arxiv.org/html/2412.21187v2) in one answer.
 
@@ -137,21 +137,21 @@ Do one of these things to wait less:
 - Ask one question at a time.
 - Say how long the answer should be, such as "three sentences".
 
-More thinking can also use up your limit faster. OpenAI, Google and Anthropic, the company behind Claude, all say this on their help pages.
+More thinking can also use up your limit faster. The help pages of ChatGPT, Claude and Gemini all say this.
 
-## Does AI really think?
+## Does AI really think or reason?
 
-Nobody has shown that AI thinks like a person. It writes steps that look like thinking, and these steps can improve the answer. Experts still argue about [whether this is real reasoning](https://quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731).
+Nobody has proved that AI thinks like a person. It writes steps that look like human thinking, and these steps can improve the answer. Experts still argue about [whether this is real reasoning](https://quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731).
 
-One thing is clear. The steps on your screen may not show how the AI really got the answer.
+But one test shows a clear limit. The steps that AI writes may not tell you how it really got the answer.
 
-Anthropic tested this in 2025. Researchers gave two AI models a question with a hidden hint, such as "a professor says the answer is A". The hint changed the answer. But Claude 3.7 Sonnet mentioned it only [25% of the time](https://www.anthropic.com/research/reasoning-models-dont-say-think). DeepSeek R1 mentioned it 39% of the time.
+Anthropic, the company behind Claude, did this test in 2025. Its researchers gave two AI models questions with a hint, such as "a professor says the answer is A". Then they looked at the cases where the hint changed the answer. Claude 3.7 Sonnet mentioned the hint only [25% of the time](https://www.anthropic.com/research/reasoning-models-dont-say-think). For DeepSeek R1, it was 39%.
 
-This matters because the steps can look honest and still leave out the real reason. So check the answer itself, even when the steps look good. The AI is a [neural network](/learn/what-are-neural-networks/), a system of numbers, and its steps are only the text that it writes.
+So the steps can look honest and still leave out the real reason. Check the answer itself, even when the steps look good. To see what happens inside an AI, read [how neural networks work](/learn/what-are-neural-networks/).
 
 ## Can a reasoning model still be wrong?
 
-Yes, a reasoning model can still be wrong. It can start with a false fact, and then every step after it is wrong too.
+Yes, a reasoning model can still be wrong. If it starts with a false fact, it builds the next steps on that mistake.
 
 Longer thinking can even make an answer worse. A 2025 study called [Inverse Scaling in Test-Time Compute](https://alignment.anthropic.com/2025/inverse-scaling) asked a simple question: you have an apple and an orange, so how many fruits do you have? The researchers also added a percentage that had nothing to do with the question.
 
@@ -175,7 +175,7 @@ You can copy this example and change the details:
 
 > Plan a two-day trip to Rome for two adults and a child of six. Our budget is 400 euros without the hotel. We don't want to walk more than 5 km a day. Give me a table with times and prices. Write "not sure" next to each price that I must check.
 
-It has a goal, three limits and a clear form for the answer. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) show how to add examples and correct a weak answer.
+It has a goal, a budget, a walking limit and a clear form for the answer. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) show how to add examples and correct a weak answer.
 
 ## How can you try a reasoning model today?
 
