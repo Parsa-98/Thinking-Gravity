@@ -1,135 +1,196 @@
 ---
 layout: ../../layouts/Article.astro
-title: "How Fine Tuning Works And Where It Went"
-short: "How fine tuning works"
-description: "Fine tuning changes a model's weights rather than its instructions. Here is what that buys you, what it cannot do, and why the largest API vendors quietly stopped offering it."
-cluster: "Deep Dives"
-topic: "Deeper"
+title: "What Is Fine Tuning? A Simple Guide With Examples"
+seoTitle: "What Is Fine Tuning in AI? A Simple Guide With Examples"
+short: "What is fine tuning?"
+description: "What is fine tuning in AI? It is extra training that teaches a model to do one job your way. See simple examples, costs, limits and when you need it."
+cluster: "AI Basics"
+topic: "Beginner"
 date: "2026-08-15"
-readingTime: "11 min read"
-image: "/img/illustrations/articles/how-fine-tuning-works-violin-peg.webp"
-keyword: "how fine tuning works"
-keywords: "fine tuning vs RAG, LoRA, supervised fine tuning, when to fine tune an LLM, OpenAI fine tuning deprecation"
+updated: "2027-01-02"
+readingTime: "9 min read"
+image: "/img/illustrations/articles/what-is-fine-tuning/what-is-fine-tuning-flower-shop-lesson.webp"
+keyword: "what is fine tuning in AI"
+keywords: "what is fine tuning, how does LLM fine tuning work, LLM fine tuning examples, what is LoRA fine tuning, when to use RAG vs fine tuning, fine tuning meaning, does ChatGPT allow fine tuning"
 takeaways:
-  - "Fine tuning changes the model's weights. Prompting changes its instructions and retrieval changes what it can see, and those two solve most problems more cheaply."
-  - "It is good at teaching a model how to behave, and unreliable at teaching it new facts."
-  - "LoRA made fine tuning affordable by training a small set of extra numbers instead of all of them, reducing trainable parameters by up to ten thousand times."
-  - "OpenAI announced on 7 May 2026 that it is retiring its fine tuning platform, and the Gemini API has had no fine tunable model since May 2025."
-  - "Fine tuning has not died. It has moved to open weight models and enterprise platforms, which changes who can do it rather than whether it works."
+  - "Fine tuning in AI is extra training for a model that already has general skills. It uses examples of one job to teach the model how to do that job."
+  - "It is good at teaching a habit, such as a tone, a format or a way to sort messages. It is a poor way to teach new facts."
+  - "If AI needs your prices, rules or documents, let it look them up. This is called RAG."
+  - "Most people don't need fine tuning. Try clear instructions first, then documents, then fine tuning."
+  - "You can't fine tune the ChatGPT app. Companies usually fine tune open models, which anyone can download, or pay for a cloud service."
 faq:
   - q: "What is fine tuning in simple terms?"
-    a: "You take a model that has already been trained, show it a few hundred or a few thousand examples of the behaviour you want, and let training adjust its internal numbers so that behaviour becomes its default. The model is not learning facts so much as learning a habit."
-  - q: "Is fine tuning better than RAG?"
-    a: "They fix different problems, so the comparison is usually the wrong one. Retrieval gives a model access to information it did not have. Fine tuning changes how a model behaves with information it already has. If your problem is that the model does not know something, retrieval is the answer. If your problem is that it will not answer in the shape you need, fine tuning might be."
-  - q: "How much data do you need to fine tune a model?"
-    a: "Far less than people expect for behaviour, and more than they hope for anything else. A few hundred well chosen examples can reliably change tone, format and refusal behaviour. Teaching a body of factual knowledge takes vastly more and still works badly, which is why retrieval is preferred for that."
-  - q: "Why did OpenAI stop offering fine tuning?"
-    a: "The published reason is that the platform is being wound down, with new organisations blocked from 7 May 2026 and existing customers losing the ability to create jobs on 6 January 2027. The practical reason visible in the guidance is that base models improved to the point where prompting and retrieval solve most of what fine tuning used to be bought for."
-  - q: "Can I still fine tune a model today?"
-    a: "Yes, on open weight models you host or rent, and through enterprise platforms rather than the consumer facing APIs. What changed is not whether fine tuning works, but how much infrastructure you need before you can start."
+    a: "Fine tuning is extra training for an AI model that already works. You show it many examples of one job, and it learns to do that job in the same way."
+  - q: "What is the difference between training and fine tuning?"
+    a: "Training builds a model from the beginning with a huge amount of text. Fine tuning comes later. It uses a much smaller set of examples to teach the finished model one job."
+  - q: "How many examples do you need for fine tuning?"
+    a: "Google recommends starting with 100 examples for its Gemini models. Harder jobs can need thousands. Good examples matter more than a large number of weak ones."
+  - q: "Is a custom GPT the same as fine tuning?"
+    a: "No. A custom GPT uses your instructions and files, but the model inside stays the same. Fine tuning changes the model itself."
+  - q: "Does fine tuning stop AI from making things up?"
+    a: "No. A fine tuned model can still be wrong. One study found that teaching a model new facts this way can even make it invent more. Check important answers against a source."
 ---
 
-There are exactly three things you can change about a language model's behaviour, and almost every argument about AI engineering is really an argument about which one to reach for.
+Fine tuning in AI is extra training for a model that already has general skills. You show the model many examples of one job, and it learns to do that job in the same way.
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/three-ways-to-change-a-model.svg" alt="Diagram comparing prompting, retrieval and fine tuning by what each one changes, what it costs, and what it cannot fix" width="680" height="356" loading="lazy" />
-  <figcaption>The order matters. Each step to the right costs more, takes longer, and is harder to reverse when it turns out not to have been the problem.</figcaption>
-</figure>
+Think of a new colleague in a flower shop. They already know how to read and write. You don't teach them English. You show them 200 good replies to customers, and they learn how your shop answers. Fine tuning does the same with AI.
 
-Prompting changes the instructions. Retrieval changes what sits in the context window when the model answers. Fine tuning changes the model itself.
+This guide uses that flower shop from start to finish. You don't need code or maths.
 
-This piece is about the third one, which is the least understood and, as of this year, the hardest to get hold of.
+## What is fine tuning in AI?
 
-## What fine tuning actually changes
+Fine tuning in AI means changing a trained model a little, so it does one job better. The **model** is the part of an AI tool that writes the answers. ChatGPT, Claude and Gemini all run on models.
 
-A trained model is a very large set of numbers, called weights, that were settled during training and then frozen. When you use the model, nothing about those numbers changes. That is [inference](/learn/what-is-machine-learning/), and it is the same operation every time.
+A model first learns from a huge amount of text. That is called training, and it gives the model general skills. Training comes first in [how ChatGPT works](/learn/how-does-chatgpt-work/) too. Fine tuning comes after training and uses far fewer examples.
 
-Fine tuning unfreezes them.
+So the model keeps its general skills and learns a new habit.
 
-You take the finished model, show it a set of examples in the form you want, and run more training. Each example produces an output, the output is compared with your version, and every weight gets nudged slightly in the direction that would have made the model's answer more like yours. Same mechanism as the original training, vastly smaller scale, and starting from a model that already knows how language works.
+## What is an example of fine tuning in AI?
 
-The result is a new set of weights. Not a new model exactly, but the old one with its habits shifted.
+One example of fine tuning is a flower shop that teaches AI to answer customers in its own style. The staff are warm and quick, and they always offer two choices. This shop is not real. We wrote both answers to show the difference.
 
-**The important consequence is that fine tuning is not additive.** You are not appending knowledge to a store. You are moving every number a little, which is why fine tuning can quietly degrade abilities you were not touching. Train hard on legal summaries and the model may get worse at casual conversation, because the weights that produced that conversational ability were among the ones you moved.
+A customer writes: "My roses arrived broken."
 
-## The trick that made it affordable
+<div class="note-card is-ai">
+<p class="note-card-title">Before fine tuning</p>
+<p>We sincerely apologise for any inconvenience. Flowers can be damaged during delivery for several reasons. Please contact our customer service team with your order number for further assistance.</p>
+</div>
 
-Fine tuning every weight in a large model is expensive enough that for a while only the labs could do it.
+<div class="note-card is-ai">
+<p class="note-card-title">After fine tuning</p>
+<p>Oh no, I'm so sorry about your roses! Please send us one photo today. Would you like new roses tomorrow, or your money back? You choose.</p>
+</div>
 
-The paper that changed this is [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), published in 2021. Its idea is to leave the original weights frozen and train a small extra set of numbers alongside them, which then get added to the model's behaviour at inference time.
+The first answer is polite, but it could come from any company. The second one sounds like the shop. Nobody had to explain the style in the question, because the model learned it from examples.
 
-The reported effect is dramatic. Against GPT-3 with 175 billion parameters, the authors report reducing trainable parameters by up to ten thousand times and GPU memory requirement by three times, while performing on par with or better than full fine tuning on the models they tested.
+### Real examples of fine tuned AI
 
-That is why almost everything sold as fine tuning today is some variant of this. You are usually not training a model. You are training a small attachment to one.
+- **ChatGPT.** The first ChatGPT was itself fine tuned. [OpenAI started with a GPT-3.5 model](https://openai.com/index/chatgpt/). People wrote example conversations and ranked its answers, and the model learned from them.
+- **Customer service.** SK Telecom, a phone company in South Korea, worked with OpenAI to fine tune GPT-4 for its customer service. [OpenAI says](https://openai.com/index/introducing-improvements-to-the-fine-tuning-api-and-expanding-our-custom-models-program/) the satisfaction score rose from 3.6 to 4.5 out of 5.
+- **Medical images.** Stanford researchers [fine tuned an image model](https://hai.stanford.edu/ai-definitions/what-is-fine-tuning) to make artificial chest X-rays for research.
 
-## What it is good at, and what it is not
+The SK Telecom numbers are not from an independent test. OpenAI shared them, and OpenAI also sold the service.
 
-The honest split is narrower than the marketing.
+## How does LLM fine tuning work?
 
-**It is reliable for behaviour.** Tone, format, length, structure, house style, when to refuse, when to ask a clarifying question, how to lay out an answer. A few hundred good examples will change these consistently, because you are reinforcing a pattern the model can already produce and simply making it the default.
+LLM fine tuning takes 5 steps. An LLM is a [large language model](/learn/what-is-an-llm/), the kind of AI model behind ChatGPT.
 
-**It is unreliable for facts.** Training a model on your documentation does not install that documentation. It shifts probabilities. The model becomes more likely to produce text that sounds like your documentation, which is a different and considerably more dangerous thing, because the failures look authoritative. Nothing in the training objective distinguishes remembering from imitating.
+1. **Choose a trained model.** The shop starts with a model that already writes well.
+2. **Collect good examples.** The shop takes 200 real customer messages and the best reply to each one. It removes names, addresses and other private details.
+3. **Train the model on them.** The model writes its own reply, and the computer compares it with the shop's reply. Then it changes the settings inside the model a little, so the next reply is closer. This happens again and again.
+4. **Test it with new messages.** The shop uses messages that were not in the examples. This shows if the model learned the habit or only remembered the answers.
+5. **Use it and keep checking.** If the shop changes its style, it needs new examples and another round of training.
 
-This is the single most common expensive mistake in the field. A team wants the model to know their product, fine tunes it on their help centre, and ships something that confidently invents features in the house style.
+Here is what the examples look like:
 
-For knowledge, [retrieval augmented generation](/learn/retrieval-augmented-generation/) is the correct tool, because it puts the actual text in front of the model at the moment of answering rather than hoping it absorbed it months ago.
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Customer message</th><th>Good reply from the shop</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Can I change the delivery day?</td><td>Of course! Is Thursday or Friday better for you?</td></tr>
+    <tr><td>The card had the wrong name on it.</td><td>I'm so sorry about that! Shall we send a new card, or take the price of the card off your order?</td></tr>
+    <tr><td>Do you have flowers without a strong smell?</td><td>Yes, we do! Would you like tulips or hydrangeas?</td></tr>
+  </tbody>
+</table>
+</div>
 
-| | Prompting | Retrieval | Fine tuning |
-| --- | --- | --- | --- |
-| What it changes | The instructions | What the model can see | The weights |
-| Fixes "it does not know X" | No | Yes | Not reliably |
-| Fixes "it will not answer like this" | Sometimes | No | Yes |
-| Time to first result | Minutes | Days | Weeks |
-| Cost to reverse | None | Low | You retrain |
-| Where it fails | Long or subtle instructions get ignored | Bad retrieval means bad answers | Skills you were not targeting quietly degrade |
+Look at the pattern. Each reply is short and warm, and each one gives two choices. The model learns this pattern. If half of the examples were cold and long, it would learn that too.
 
-## The part that changed in 2026
+## Can fine tuning teach AI new facts?
 
-Here is what most explanations of fine tuning have not caught up with.
+Not well. Fine tuning is good at teaching AI how to answer. It is a poor way to teach it what is true.
 
-On 7 May 2026 OpenAI [announced](https://developers.openai.com/api/docs/deprecations) that it is retiring its fine tuning platform, on a published schedule.
+[A 2024 study](https://arxiv.org/abs/2405.05904) by researchers at Technion and Google tested this. The models learned the new facts slowly. After the models learned those facts, they made things up more often. Not everyone agrees. [Unsloth](https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/faq-+-is-fine-tuning-right-for-me), a company that makes fine tuning tools, says that fine tuning can teach new facts.
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/fine-tuning-wind-down.svg" alt="Timeline of OpenAI's fine tuning platform wind down, from the announcement in May 2026 to the final closure of new jobs in January 2027" width="680" height="308" loading="lazy" />
-  <figcaption>Existing tuned models keep answering. What ends is the ability to make new ones.</figcaption>
-</figure>
+There is also a simple problem with facts. They change. If the shop trains its model on last year's prices, the model may give last year's prices. To fix one price, the shop would have to train the model again.
 
-Google's position is quieter and arrives at a similar place. The Gemini API documentation states that with the deprecation of Gemini 1.5 Flash-001 in May 2025, [there is no model available that supports fine tuning](https://ai.google.dev/gemini-api/docs/model-tuning) in the Gemini API or AI Studio, and that there are no immediate plans to bring it back.
+## When should you use RAG vs fine tuning?
 
-So the two largest self-serve APIs have both, in effect, stopped offering fine tuning to ordinary developers within about a year of each other.
+Use RAG when AI needs your facts. Use fine tuning when AI needs to learn your way of working. RAG is short for retrieval-augmented generation. It means that AI looks for the answer in your documents before it writes.
 
-## Why it went
+Often you need neither. Start with the first row of this table and move down only if it isn't enough.
 
-No vendor owes you a reason, and the guidance they publish is suggestive.
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Your problem</th><th>What to use</th><th>In the flower shop</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">The answer is too long, too cold or too general</th><td>Better instructions</td><td>"Answer in 3 short sentences and offer two choices."</td></tr>
+    <tr><th scope="row">AI doesn't know your facts</th><td>RAG, so AI can read your documents</td><td>AI opens today's price list before it answers.</td></tr>
+    <tr><th scope="row">You repeat one job thousands of times, and instructions alone don't work well enough</th><td>Fine tuning</td><td>The model learns from 200 good replies.</td></tr>
+  </tbody>
+</table>
+</div>
 
-OpenAI's own page on reinforcement fine tuning tells you to [run evaluations first](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning), and states plainly that if a model scores zero on a task you cannot bootstrap it upward through tuning, and that if it already scores at maximum there is nothing to gain. Fine tuning only helps in the band between, on tasks where experts agree what a good answer looks like.
+You can also use them together. A fine tuned model can write in the shop's style, and RAG can give it today's prices. Our guide explains [how RAG works](/learn/retrieval-augmented-generation/).
 
-That band got narrower. Base models improved, context windows grew from a few thousand tokens to a million, and retrieval tooling matured. A great deal of what people fine tuned for in 2023, meaning format compliance, domain vocabulary and consistent structure, is now achievable by writing a better prompt and putting the right documents in the window.
+## What is LoRA fine tuning?
 
-There is a commercial reading too, and it is worth stating rather than pretending otherwise. A fine tuned model is the one thing in this market that is genuinely yours and genuinely hard to move. Retiring it is not obviously against the vendor's interest.
+LoRA is a cheaper way to fine tune an AI model. It leaves the original model as it is and trains a small extra part that works with it. The name is short for low-rank adaptation.
 
-> When a capability disappears from a platform, the useful question is not whether it still works. It is who can still use it.
+Imagine a printed cookbook. You don't print the whole book again to change a few recipes. You add notes to the pages. The book stays the same, and the notes change what you cook.
 
-## Where fine tuning still lives
+The saving can be very large. In [the paper that introduced LoRA](https://arxiv.org/abs/2106.09685), the researchers used it with GPT-3. That model has 175 billion settings inside. With LoRA, the number of settings to train was 10,000 times smaller.
 
-It did not die. It relocated.
+You don't need to understand the maths to use this idea. If a service offers "LoRA fine tuning", it means the smaller and cheaper kind.
 
-**Open weight models.** If you can download the weights, nobody can withdraw your ability to tune them. This is the strongest practical argument for the open weight ecosystem, and it is a different argument from the usual one about cost. [What open source AI actually means](/learn/what-open-source-ai-means/) covers what "open" does and does not include here, because the distinction matters a great deal when your tuning pipeline depends on it.
+## Does ChatGPT allow fine tuning?
 
-**Enterprise platforms.** Google's tuning capability lives on in its enterprise agent platform rather than the developer API. Cloud providers offer tuning for hosted open weight models. The capability is intact; the entry requirements went up.
+No, you can't fine tune the ChatGPT app. You can give it custom instructions or build a custom GPT, but the model inside stays the same.
 
-**Reinforcement style methods on reasoning models**, where instead of showing the model correct answers you write a grader that scores its attempts. Useful for narrow, checkable tasks where you can express quality as a number, and useless where you cannot.
+Developers could fine tune some OpenAI models in the past. OpenAI [closed that service](https://developers.openai.com/api/docs/deprecations) on 15 December 2026. This is what the main companies offered when we checked on 2 January 2027:
 
-## How to decide, now
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Models</th><th>Can you fine tune them?</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">OpenAI, the maker of ChatGPT</th><td>Not by yourself. The service for developers closed in December 2026.</td></tr>
+    <tr><th scope="row">Gemini</th><td>Not in Google AI Studio or the Gemini API. <a href="https://ai.google.dev/gemini-api/docs/model-tuning">Google offers it</a> on its platform for companies.</td></tr>
+    <tr><th scope="row">Claude</th><td><a href="https://platform.claude.com/docs/en/about-claude/glossary">Not in the Claude API</a> at the moment.</td></tr>
+    <tr><th scope="row">Open models, such as Llama and Qwen</th><td>Yes. You can download them, or use a service that trains them for you.</td></tr>
+  </tbody>
+</table>
+</div>
 
-Work left to right across that first diagram, and only move when the current step has actually failed.
+An open model is one that you can download and change. The rules are different for each one, so read [what open source AI means](/learn/what-open-source-ai-means/) before you choose.
 
-**Start with the prompt, and measure.** Most reported fine tuning needs turn out to be an instruction that was never written clearly. Before anything else, build a small evaluation set of real cases with known good answers, because without it you cannot tell whether a change helped. [How AI models are evaluated](/learn/how-ai-models-are-evaluated/) covers building one.
+## How much does AI fine tuning cost?
 
-**If the problem is missing knowledge, use retrieval.** No amount of tuning fixes a model that has never seen your data, and retrieval has the enormous advantage that updating your documents updates your answers immediately.
+A small job can cost only a few dollars to train. On 2 January 2027, [Together AI](https://www.together.ai/pricing) listed LoRA fine tuning for a small Qwen model at $0.34 per million tokens, with a minimum charge of $4. A token is a small piece of text, often part of a word.
 
-**If the problem is behaviour that survives a good prompt, consider tuning.** Signs it is genuinely the right tool: you need the same output shape thousands of times a day, your prompt has grown to several hundred words of instructions, and you have a few hundred examples of the behaviour already sitting in your logs.
+Here is our own estimate for the flower shop. It has 200 examples, and each one is about 200 tokens long. The model reads all of them 3 times. That makes 120,000 tokens, which costs about 4 cents. So the shop would pay the $4 minimum.
 
-**Then check you can still get it.** On a hosted API, probably not any more. On open weights, yes, and you should cost the hosting before you start rather than after.
+But training is only one part of the cost. The shop also pays for:
 
-The general lesson outlives the specific story. A capability that depends on one vendor continuing to offer it is a capability you are renting, and the terms can change with three months of notice on a documentation page. That applies to fine tuning today and to something else next year, which is worth remembering when you next read a [model comparison](/best/best-large-language-models/) and choose where to build.
+- **Time.** Someone has to choose and correct 200 good replies.
+- **Testing.** Someone has to read the new answers and find the mistakes.
+- **Running the model.** The shop pays to use its model after the training too.
+- **Doing it again.** A new style or a new model means another round.
+
+## What can go wrong with fine tuning?
+
+Fine tuning has four main risks. The model can copy mistakes, get worse at other jobs, show private details or still be wrong.
+
+- **It copies your mistakes.** If your examples have errors, the model learns the errors.
+- **It can get worse at other jobs.** The model learns something new and loses some of what it knew before. Researchers call this [catastrophic forgetting](https://arxiv.org/abs/2308.08747).
+- **It can repeat private details.** Remove names, phone numbers and health information from your examples before you start.
+- **It can still sound sure and be wrong.** Keep a person in the process, and [check what AI gives you](/use-ai/how-to-check-ai-output/).
+
+## Do you need fine tuning?
+
+No, not if you use AI for your own emails, ideas or study. Clear instructions and a good example in your message are usually enough.
+
+Fine tuning starts to make sense when all three of these are true:
+
+1. You do the same job many times a day.
+2. You tried clear instructions, and the answers are still not reliable.
+3. You have at least 100 good examples of the job.
+
+Not there yet? Take one task and write 3 examples of a perfect answer. Put them in your message to ChatGPT, Claude or Gemini and ask for a fourth one in the same style. It's free to try, and it shows you if examples help with your task.
+
+You can find a good task in our guide to [using AI at work](/use-ai/work/), or learn more simple AI topics at [Thinking Gravity](/).
