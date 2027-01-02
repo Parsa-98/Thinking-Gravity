@@ -1,5 +1,5 @@
 ---
-import { personSchema } from "../data/author.js";
+import { authorsSchema } from "../data/author.js";
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
@@ -50,7 +50,7 @@ const article = {
   image: new URL(f.image, site).href,
   datePublished: f.date,
   dateModified: f.updated ?? f.date,
-  author: personSchema(site),
+  author: authorsSchema(site),
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here + "/", site).href,
   articleSection: sectionLabel,

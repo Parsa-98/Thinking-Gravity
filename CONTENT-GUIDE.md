@@ -17,8 +17,8 @@ anything new. For fonts and sizes, see TYPOGRAPHY.md.
 
 ## Rules for every page
 
-- **Byline.** Every article has the byline "By Parsa Abbasi", linked to /about/.
-  The layouts add it for you, with the "How we check our articles" link beside it.
+- **Byline.** Every article ends with "Written by the Thinking Gravity team" and
+  "Final check by Parsa Abbasi". The layouts add it for you (`AuthorLine.astro`).
   Don't type it into the page.
 - **One main keyword per page.** Put it in `keyword:`. No two pages share the
   same one. Search the other pages' `keyword:` lines before you choose.

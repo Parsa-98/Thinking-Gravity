@@ -1,5 +1,5 @@
 ---
-import { personSchema } from "../data/author.js";
+import { authorsSchema } from "../data/author.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
 import { crumbsFor } from "../data/site.js";
@@ -25,7 +25,7 @@ const article = {
   description: f.description,
   datePublished: f.date,
   dateModified: f.checked ?? f.date,
-  author: personSchema(site),
+  author: authorsSchema(site),
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here + "/", site).href,
   articleSection: "Best Picks",
