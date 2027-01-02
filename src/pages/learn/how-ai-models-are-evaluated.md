@@ -1,110 +1,156 @@
 ---
 layout: ../../layouts/Article.astro
-title: "How AI Models Are Evaluated, and Why Benchmarks Mislead"
-short: "How AI models are evaluated"
-description: "Benchmark scores decide funding, coverage and adoption. Here is what they measure, the four ways they break, and how to read a results table properly."
+title: "What Is an AI Benchmark and Can You Trust the Score?"
+seoTitle: "What Is an AI Benchmark and Can You Trust the Score?"
+short: "What is an AI benchmark?"
+description: "An AI benchmark is a test that gives every AI model the same questions. See real examples, what the score means and how to check it."
 cluster: "Deep Dives"
-topic: "Deeper"
+topic: "Beginner"
 date: "2026-07-13"
-readingTime: "9 min read"
-image: "/img/illustrations/articles/how-ai-models-are-evaluated-paper-planes.webp"
-keyword: "how are AI models evaluated"
-keywords: "AI benchmarks explained, benchmark contamination, LLM evaluation, model leaderboards, eval methodology"
+updated: "2027-01-02"
+readingTime: "8 min read"
+image: "/img/illustrations/articles/what-is-an-ai-benchmark/ai-benchmark-school-exam.webp"
+keyword: "what is an AI benchmark"
+keywords: "AI benchmark, AI benchmarks explained, can you trust AI benchmarks, are AI benchmarks reliable, AI benchmark examples, AI benchmark ranking, SWE-bench, GPQA, Humanity's Last Exam, LMArena"
 takeaways:
-  - "A benchmark score measures performance on that specific test, not general capability, and treating the two as the same thing is the single most common error in AI coverage."
-  - "Benchmarks break in four distinct ways: contamination from training data, saturation once scores near the ceiling, construct mismatch between what is tested and what is claimed, and prompt sensitivity that can shift scores by several points."
-  - "Code benchmarks are more trustworthy than most others because correctness is checked by running the program, not by another model's opinion."
-  - "Human preference evaluation rewards answers that are longer and more confidently phrased, somewhat independently of whether they are actually correct."
-  - "A private test set of a few hundred realistic examples, kept off the public internet, tells you more about a model's fit for your task than any public leaderboard."
+  - "An AI benchmark is a test. Every AI model gets the same questions or tasks, so people can compare the results."
+  - "A score tells you how well a model did on one test. It doesn't tell you how well it will do your work."
+  - "Scores can mislead you. The AI may have seen the answers before, the test may have mistakes, or the test may be too easy."
+  - "A gap of one or two points is often too small to matter."
+  - "Use scores to choose two or three AI tools. Then give each one the same five tasks from your own life."
 faq:
-  - q: "What is benchmark contamination?"
-    a: "Contamination happens when the questions in a test appeared somewhere in a model's training data, so a high score partly reflects memorisation rather than genuine capability. Training corpora now span much of the public web, so this is a real risk for openly published benchmarks, and few labs check for it thoroughly."
-  - q: "Why do AI benchmark scores not match real-world performance?"
-    a: "A benchmark tests a specific, narrow skill, such as answering multiple-choice science questions, and that is not the same as the broader competence the headline number implies. Scores can also be inflated by contamination or narrowed by saturation, so the gap between the claimed capability and what the test actually measured is often where overclaiming lives."
-  - q: "What does it mean when a benchmark is saturated?"
-    a: "Saturation is when scores across leading models cluster near the ceiling, so the test stops discriminating between them. At that point the remaining gap is often dominated by ambiguous or mislabelled questions, meaning a model can lose points for giving a defensibly correct answer."
-  - q: "Are AI leaderboards reliable?"
-    a: "They are useful as a rough filter, not as a final answer, because self-reported numbers from a model's own lab deserve more scepticism than independently reproduced ones, and a difference smaller than the run-to-run variation is not a real difference. Whether the evaluation code is public and whether contamination was checked matter more than the score itself."
-  - q: "How should I test an AI model before using it for real work?"
-    a: "Build a small private set of realistic cases from your own data, ideally fifty to a couple of hundred, with answers you agree on, and keep it off the internet so it cannot leak into future training runs. Run every candidate model against it under identical conditions and measure the failures you actually care about, such as fabrication rate or cost per resolved case, rather than relying on published leaderboards alone."
+  - q: "What is an AI benchmark in simple words?"
+    a: "It is an exam for AI. Every AI model gets the same questions or tasks, and the score shows how many it got right."
+  - q: "What is an AI leaderboard?"
+    a: "A leaderboard is a list that puts AI models in order, from the best score to the lowest. It can use one benchmark or mix several. So always look at what the list measures."
+  - q: "Is the AI with the highest score the best one?"
+    a: "It is the best on that test. Another AI may be better for your task, cheaper or easier to use."
+  - q: "What is the hardest AI benchmark?"
+    a: "There is no official answer. Humanity's Last Exam is one of the best-known hard tests. Experts wrote its 2,500 questions because older tests had become too easy for AI."
+  - q: "Who makes AI benchmarks?"
+    a: "Universities, research groups and AI companies make them. For example, the Center for AI Safety and Scale AI organised Humanity's Last Exam, and nearly 1,000 experts helped to write it."
 ---
 
-Every model release arrives with a table of numbers. The numbers move markets, direct research funding and decide what gets adopted. They are also, taken at face value, one of the least reliable artefacts in the field.
+An AI benchmark is a test that gives every AI model the same questions or tasks. The score shows how well each model did. You can trust the score as a clue, but not as proof that an AI is right for you.
 
-This is not because anyone is necessarily cheating. It is because measuring a general-purpose system is a genuinely hard problem, and the standard methods have known failure modes that rarely appear in the announcement.
+You have probably seen the news. A company shows a new AI and says it has the best score. But best at what?
 
-## What a benchmark actually is
+Think of a school exam. A student with a great grade in maths may still write a bad email. Another student may get a great grade because the answers were on the internet. Both things happen with AI too.
 
-A benchmark is a fixed set of questions with known answers, plus a scoring rule. Run the model, compare outputs, report the percentage.
+This guide shows you how the scores work, when they mislead you, and how to check one yourself.
 
-The categories you will meet most often:
+## How does an AI benchmark work?
 
-- **Knowledge and reasoning**. Multiple-choice questions across academic subjects.
-- **Mathematics**. From school-level word problems to competition papers.
-- **Code**. Write a function, run the test suite, count passes.
-- **Long context**. Bury a fact in a very long document and ask for it back.
-- **Safety**. Attempt to elicit harmful output and measure refusals.
+An AI benchmark works like an exam, in four steps:
 
-Code benchmarks are the most trustworthy of these, for a simple reason: correctness is checked by running the program, not by another model's opinion.
+1. **People write the test.** They prepare questions or tasks, and they decide what a correct answer is.
+2. **Each AI model takes the same test.** A model is the part of an AI tool that writes the answers. For example, GPT models work [inside ChatGPT](/learn/how-does-chatgpt-work/).
+3. **Someone checks the answers.** This can be a computer program, a person or another AI.
+4. **The results become a score.** The score is often a percentage, such as 72%.
 
-The shared percentage format hides how differently these categories fail. The table below sets out what each one actually checks, against what it leaves unexamined.
+Here is a very easy question that we wrote as an example:
 
-| Benchmark type | What it tests | What it does not tell you |
+> Which planet is closest to the Sun?
+> A. Venus, B. Mercury, C. Mars, D. Earth
+
+The correct answer is B. If an AI picks B, it gets the point. Real benchmarks have hundreds or thousands of questions, and most are much harder.
+
+## What does an AI benchmark score mean?
+
+A benchmark score usually shows the share of questions or tasks that an AI got right on one test. It says nothing about other kinds of work.
+
+Let's read one together. Imagine this line in the news: "The new model scores 72% on SWE-bench Verified."
+
+- **What is the test?** [SWE-bench Verified](https://www.swebench.com) gives the AI 500 real problems from software projects.
+- **What does 72% mean?** The AI solved 360 of the 500 problems.
+- **What doesn't it mean?** It doesn't mean that 72% of your answers will be correct. It also doesn't tell you how well the AI writes an email.
+
+Not every score is a percentage. Some tests give points, like a chess ranking. There, a higher number means that the AI won more often against other models.
+
+## What are the most popular AI benchmarks?
+
+These are five names that you will often see in AI news:
+
+| Benchmark | What does the AI do? | What should you know? |
 | --- | --- | --- |
-| Knowledge and reasoning | Whether the model selects the correct answer among academic-style multiple-choice questions | Whether it can explain the reasoning, or apply the knowledge outside a multiple-choice format |
-| Mathematics | Whether the model reaches the correct final answer | Whether the working shown to get there is valid, since a right answer can follow flawed steps |
-| Code | Whether generated code passes a given test suite | Whether the code is safe, maintainable or efficient beyond satisfying those specific tests |
-| Long context | Whether a single fact can be retrieved from a long document | Whether the model can reason across several facts spread through that document at once |
-| Safety | Whether the model refuses a fixed set of harmful prompts | Whether it resists prompts phrased differently, or refuses so broadly that it becomes unhelpful |
+| **[MMLU](https://arxiv.org/abs/2009.03300)** | It answers questions from 57 subjects, such as history, law and maths. | It is from 2020, so it is old for an AI test. |
+| **[GPQA](https://arxiv.org/abs/2311.12022)** | It answers 448 hard questions about biology, physics and chemistry. | Experts in these subjects got 65% right. |
+| **[SWE-bench Verified](https://www.swebench.com)** | It fixes 500 real problems in software. | It is about code, not about everyday work. |
+| **[Humanity's Last Exam](https://lastexam.ai)** | It answers 2,500 expert questions from more than 100 subjects. | Its makers say that a high score alone would not prove [AGI](/learn/what-is-agi/), an AI that can do most things a person can. |
+| **[Arena](https://arena.ai/faq)**, also known as LMArena | It writes an answer next to another AI. People choose the one they like more. | It shows what people like, not what is true. |
 
-## The four ways they break
+You don't need to remember these names. When you see one, ask what the AI had to do.
 
-**Contamination.** If the test questions appeared anywhere in the training data, the score partly measures memorisation. With training corpora spanning much of the public web and benchmarks published openly, this is not a hypothetical risk. Some labs now report contamination checks; many do not, and the checks that exist are imperfect.
+## Can you trust AI benchmarks?
 
-**Saturation.** Once scores approach the ceiling, a benchmark stops discriminating. The remaining gap is often dominated by ambiguous or incorrectly labelled questions, so a model can lose points for being right. Several widely quoted benchmarks are known to contain a meaningful share of flawed items.
+You can trust AI benchmarks as a first clue, but a score alone is not enough to choose an AI. A good test shows which models are strong at one kind of task. But there are five common problems.
 
-**Construct mismatch.** A test measures something narrower than its name suggests. Scoring well on multiple-choice science questions demonstrates a specific skill, not scientific competence. The gap between the two is where most overclaiming lives.
+### The AI may have seen the answers
 
-**Prompt sensitivity.** The same model on the same benchmark can vary by several points depending on formatting, example selection and decoding settings. When two models are separated by less than that, the ranking is noise.
+[AI models learn](/learn/what-is-an-llm/) from a huge amount of text, and much of it comes from the internet. If the test is online too, the AI may have learned the answers before the exam. Then the score shows memory, not skill.
 
-> A benchmark number is a measurement of performance on that benchmark. Treating it as a measurement of capability is the single most common error in AI coverage.
+This really happens. In February 2026, [OpenAI stopped publishing its scores on SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/). It found that all the leading models it checked could repeat parts of some problems or their answers from memory.
 
-## Human preference, and its own problem
+### The test may have mistakes
 
-Because automated benchmarks miss so much, human evaluation is used alongside them, most visibly through arena-style comparisons where people vote between two anonymous answers.
+People write the tests, and people make mistakes. OpenAI also checked 138 problems in SWE-bench Verified that its own AI often failed. In 59.4% of them, the test or the description had a serious mistake. So an AI could do good work and still lose the point.
 
-This captures things a fixed test cannot: helpfulness, tone, whether the answer actually addressed the question. It has a well-documented weakness. Raters reward answers that are longer, more confidently phrased and better formatted, somewhat independently of whether they are correct. Optimising hard against human preference can therefore produce a model that is more pleasant and no more accurate.
+Humanity's Last Exam had a similar problem. [FutureHouse, a research group](https://futurehouse.org/research/hle-exam), checked its chemistry and biology questions. About 29% of the answers didn't agree with published research. The makers of the test did their own check and found problems in about 18%.
 
-Using a strong model as the judge, now common because it is cheap and scales, inherits these biases and adds a preference for output resembling its own style.
+### The company may show its best version
 
-## How to read a results table properly
+In April 2025, Meta's new AI, Llama 4 Maverick, took [second place on Arena](https://techcrunch.com/2025/04/06/metas-benchmarks-for-its-new-ai-models-are-a-bit-misleading). But Meta had sent a special version, made for better conversation. Meta did call it experimental, but it was not the version that people could download.
 
-A published set of scores usually looks something like this.
+Arena then tested the normal version. It came [below older models from other companies](https://techcrunch.com/2025/04/11/metas-vanilla-maverick-ai-model-ranks-below-rivals-on-a-popular-chat-benchmark), and Arena changed its rules.
 
-<figure class="chart">
-  <img src="/img/illustrations/charts/opus-5-benchmarks.svg" alt="Grouped bar chart comparing two versions of the same model across four benchmarks, with large gains on three of them" width="680" height="338" loading="lazy" />
-  <figcaption>Scores published by a model's own developer at launch, July 2026. Presented here as an example of the format, not as an independent result. Note that the benchmarks chosen are the ones where the gain is largest.</figcaption>
-</figure>
+### The test may be too easy now
 
-Nothing in that chart is false. It is still an argument rather than a measurement, because somebody chose which four benchmarks to draw.
+When all the top students get 95%, the exam can't show you who is best. The same happens with AI tests. In September 2026, [Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-2), a company that compares AI models, removed a version of GPQA from its main ranking for this reason.
 
-Six questions, in rough order of usefulness.
+### The difference may be too small
 
-1. **Who ran the evaluation?** Self-reported numbers from the model's own lab deserve more scepticism than independent replication.
-2. **Is the evaluation code public?** If nobody can reproduce it, the number is a claim, not a result.
-3. **Are error bars given?** A difference smaller than the variation across runs is not a difference.
-4. **What settings were used?** Temperature, prompt template and whether the model was allowed multiple attempts change scores substantially.
-5. **Was contamination checked?** Absence of a statement is not evidence of absence.
-6. **Does the benchmark resemble your task?** This matters more than every other question combined.
+On a test with 500 tasks, one point is only five tasks. A model with 81% may not be better than a model with 80%. It may just have had a little luck.
 
-## What good evaluation looks like in practice
+Many reports don't talk about this. [Researchers led by the Oxford Internet Institute](https://www.oii.ox.ac.uk/study-identifies-weaknesses-in-how-ai-systems-are-evaluated/) studied 445 AI benchmarks. Only 16% used statistics to compare the models. Statistics can show if a gap is real or only luck.
 
-If you are [choosing a model for real work](/best/best-large-language-models/), public benchmarks are a filter for the shortlist, not the decision.
+## Why do people still use AI benchmarks?
 
-Build a small private test set from your own data, fifty to a couple of hundred realistic cases with answers you agree on. Keep it off the internet so it cannot leak into anyone's training corpus. Run every candidate against it under identical conditions, and measure the failure modes you actually care about, whether that is fabrication rate, format compliance, or cost per resolved case.
+People still use AI benchmarks because they are better than only listening to a company's promises. Every model gets the same test, so you can compare them.
 
-A private evaluation of two hundred real examples will tell you more than any leaderboard, and it will keep telling you the truth after the leaderboard saturates.
+Benchmarks are useful for three things:
 
----
+- **To see big differences.** If one AI solves 80% of the tasks and another solves 40%, the gap is probably real.
+- **To see progress.** You can compare this year's models with last year's models on the same test.
+- **To make a short list.** You can choose two or three models to try, not twenty.
 
-For why a fluent answer and a correct one are different things, how large language models work explains the mechanism. For grounding answers in sources you control, retrieval-augmented generation is the standard approach.
+## How can you check an AI benchmark score?
+
+Ask these five questions when you read that an AI is "the best":
+
+1. **What did the AI have to do?** A test about code can't tell you who writes better emails.
+2. **Who did the test?** A result from an independent group is stronger than a result from the company that sells the AI.
+3. **Is it the same version that I can use?** Look for small words such as "experimental" or "preview".
+4. **How big is the gap?** Don't choose an AI because of one or two points.
+5. **How old is the test?** An old test may be too easy, and its answers may be online.
+
+If you can't find the answers to the first two questions, don't use the score to choose an AI.
+
+## How can you test an AI yourself?
+
+Give two AI tools the same five tasks from your own life and compare the answers. You don't need code, and you can do it with free plans.
+
+1. Choose five tasks that you really do. For example, write an email to a customer, or make a short summary of a report.
+2. Include one question where you already know the answer. It shows you if the AI makes things up.
+3. Give both tools exactly the same words. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) help you write a clear request.
+4. Put the answers next to each other. Mark each one as good, needs changes, or wrong.
+5. Choose the tool that needs the fewest changes.
+
+Five tasks can't prove which AI is best for everyone. But they come from your work, and that is what you want to know. Don't put private information in these tests.
+
+## Should you choose an AI by its benchmark score?
+
+No, don't choose an AI only by its benchmark score. Use the scores to choose two or three tools, and then use your own five tasks to decide. Price, privacy and ease of use matter too.
+
+If you want to compare tools now, start with our list of [the best large language models](/best/best-large-language-models/). It uses independent scores and explains the weak points.
+
+And remember that an AI with a great score can still be wrong. So [check the answer](/use-ai/how-to-check-ai-output/) when it matters. You can find more simple AI guides at [Thinking Gravity](/).
