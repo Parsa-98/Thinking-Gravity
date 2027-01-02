@@ -20,9 +20,9 @@ takeaways:
   - "Use scores to choose two or three AI tools. Then give each one the same five tasks from your own life."
 faq:
   - q: "What is an AI benchmark in simple words?"
-    a: "It is an exam for AI. Every AI model gets the same questions or tasks, and the score shows how many it got right."
+    a: "It is an exam for AI. Every AI model gets the same questions or tasks, such as maths problems or code to fix. The score shows how well it did."
   - q: "What is an AI leaderboard?"
-    a: "A leaderboard is a list that puts AI models in order, from the best score to the lowest. It can use one benchmark or mix several. So always look at what the list measures."
+    a: "A leaderboard is a list that puts AI models in order, from the best score to the lowest. It can use one benchmark or mix several. Before you use a list, check if it measures facts, code or what people like."
   - q: "Is the AI with the highest score the best one?"
     a: "It is the best on that test. Another AI may be better for your task, cheaper or easier to use."
   - q: "What is the hardest AI benchmark?"
@@ -33,7 +33,7 @@ faq:
 
 An AI benchmark is a test that gives every AI model the same questions or tasks. The score shows how well each model did. You can trust the score as a clue, but not as proof that an AI is right for you.
 
-You have probably seen the news. A company shows a new AI and says it has the best score. But best at what?
+A company shows a new AI and says it has the best score. The news repeats it. But best at what?
 
 Think of a school exam. A student with a great grade in maths may still write a bad email. Another student may get a great grade because the answers were on the internet. Both things happen with AI too.
 
@@ -48,22 +48,22 @@ An AI benchmark works like an exam, in four steps:
 3. **Someone checks the answers.** This can be a computer program, a person or another AI.
 4. **The results become a score.** The score is often a percentage, such as 72%.
 
-Here is a very easy question that we wrote as an example:
+Here is a very easy question. We wrote it as an example:
 
 > Which planet is closest to the Sun?
 > A. Venus, B. Mercury, C. Mars, D. Earth
 
-The correct answer is B. If an AI picks B, it gets the point. Real benchmarks have hundreds or thousands of questions, and most are much harder.
+The correct answer is B. If an AI picks B, it gets the point. A real benchmark is longer and harder. GPQA, for example, has 448 science questions, and some other tests have thousands. Other benchmarks give the AI a job to do, such as fixing a problem in a computer program.
 
 ## What does an AI benchmark score mean?
 
-A benchmark score usually shows the share of questions or tasks that an AI got right on one test. It says nothing about other kinds of work.
+A benchmark score usually shows the share of questions or tasks that an AI got right on one test. A maths score, for example, tells you nothing about how well the AI writes.
 
 Let's read one together. Imagine this line in the news: "The new model scores 72% on SWE-bench Verified."
 
-- **What is the test?** [SWE-bench Verified](https://www.swebench.com) gives the AI 500 real problems from software projects.
+- **What is the test?** [SWE-bench Verified](https://www.swebench.com) gives the AI 500 real problems from computer programs. The AI must fix them.
 - **What does 72% mean?** The AI solved 360 of the 500 problems.
-- **What doesn't it mean?** It doesn't mean that 72% of your answers will be correct. It also doesn't tell you how well the AI writes an email.
+- **What doesn't it mean?** It doesn't mean that 72% of your answers will be correct. It also doesn't tell you if the AI can write a good email.
 
 Not every score is a percentage. Some tests give points, like a chess ranking. There, a higher number means that the AI won more often against other models.
 
@@ -76,30 +76,30 @@ These are five names that you will often see in AI news:
 | **[MMLU](https://arxiv.org/abs/2009.03300)** | It answers questions from 57 subjects, such as history, law and maths. | It is from 2020, so it is old for an AI test. |
 | **[GPQA](https://arxiv.org/abs/2311.12022)** | It answers 448 hard questions about biology, physics and chemistry. | Experts in these subjects got 65% right. |
 | **[SWE-bench Verified](https://www.swebench.com)** | It fixes 500 real problems in software. | It is about code, not about everyday work. |
-| **[Humanity's Last Exam](https://lastexam.ai)** | It answers 2,500 expert questions from more than 100 subjects. | Its makers say that a high score alone would not prove [AGI](/learn/what-is-agi/), an AI that can do most things a person can. |
+| **[Humanity's Last Exam](https://lastexam.ai)** | It answers 2,500 expert questions from more than 100 subjects. | A high score alone [doesn't prove AGI](/learn/what-is-agi/), its makers say. AGI means an AI that can do most things a person can. |
 | **[Arena](https://arena.ai/faq)**, also known as LMArena | It writes an answer next to another AI. People choose the one they like more. | It shows what people like, not what is true. |
 
-You don't need to remember these names. When you see one, ask what the AI had to do.
+You don't need to remember these names. When you see one in the news, find out if the AI answered questions, wrote code or got votes.
 
 ## Can you trust AI benchmarks?
 
-You can trust AI benchmarks as a first clue, but a score alone is not enough to choose an AI. A good test shows which models are strong at one kind of task. But there are five common problems.
+You can trust AI benchmarks as a first clue, but a score alone is not enough to choose an AI. A good maths test can show which AI is strong at maths. But five common problems can make a score misleading.
 
 ### The AI may have seen the answers
 
-[AI models learn](/learn/what-is-an-llm/) from a huge amount of text, and much of it comes from the internet. If the test is online too, the AI may have learned the answers before the exam. Then the score shows memory, not skill.
+[AI models learn](/learn/what-is-an-llm/) from a huge amount of text, and much of it comes from the internet. If the test is online too, the AI may learn the answers before the exam. Then the score shows memory, not skill.
 
 This really happens. In February 2026, [OpenAI stopped publishing its scores on SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/). It found that all the leading models it checked could repeat parts of some problems or their answers from memory.
 
 ### The test may have mistakes
 
-People write the tests, and people make mistakes. OpenAI also checked 138 problems in SWE-bench Verified that its own AI often failed. In 59.4% of them, the test or the description had a serious mistake. So an AI could do good work and still lose the point.
+A wrong answer in the test makes the score wrong too. OpenAI also checked 138 problems in SWE-bench Verified that its own AI often failed. In 59.4% of them, the test or the description had a serious mistake. So an AI could do good work and still lose the point.
 
-Humanity's Last Exam had a similar problem. [FutureHouse, a research group](https://futurehouse.org/research/hle-exam), checked its chemistry and biology questions. About 29% of the answers didn't agree with published research. The makers of the test did their own check and found problems in about 18%.
+Humanity's Last Exam had a similar problem. [FutureHouse, a research group](https://futurehouse.org/research/hle-exam), checked its chemistry and biology questions. It found that about 29% of the official answers didn't agree with scientific studies. The makers of the test did their own check and found problems in about 18%.
 
 ### The company may show its best version
 
-In April 2025, Meta's new AI, Llama 4 Maverick, took [second place on Arena](https://techcrunch.com/2025/04/06/metas-benchmarks-for-its-new-ai-models-are-a-bit-misleading). But Meta had sent a special version, made for better conversation. Meta did call it experimental, but it was not the version that people could download.
+The AI with the top score may not be the one you can use. In April 2025, Meta's new AI, Llama 4 Maverick, took [second place on Arena](https://techcrunch.com/2025/04/06/metas-benchmarks-for-its-new-ai-models-are-a-bit-misleading). But Meta had sent a special version, made for better conversation. Meta did say that it was a test version. But people could only download the normal one.
 
 Arena then tested the normal version. It came [below older models from other companies](https://techcrunch.com/2025/04/11/metas-vanilla-maverick-ai-model-ranks-below-rivals-on-a-popular-chat-benchmark), and Arena changed its rules.
 
@@ -119,7 +119,7 @@ People still use AI benchmarks because they are better than only listening to a 
 
 Benchmarks are useful for three things:
 
-- **To see big differences.** If one AI solves 80% of the tasks and another solves 40%, the gap is probably real.
+- **To see big differences.** If one AI solves 80% of the tasks and another solves 40%, the difference is too big to be only luck, as long as the test has many tasks.
 - **To see progress.** You can compare this year's models with last year's models on the same test.
 - **To make a short list.** You can choose two or three models to try, not twenty.
 
@@ -128,29 +128,29 @@ Benchmarks are useful for three things:
 Ask these five questions when you read that an AI is "the best":
 
 1. **What did the AI have to do?** A test about code can't tell you who writes better emails.
-2. **Who did the test?** A result from an independent group is stronger than a result from the company that sells the AI.
+2. **Who did the test?** Trust a group that doesn't sell the AI more than the company that sells it.
 3. **Is it the same version that I can use?** Look for small words such as "experimental" or "preview".
 4. **How big is the gap?** Don't choose an AI because of one or two points.
-5. **How old is the test?** An old test may be too easy, and its answers may be online.
+5. **How old is the test?** After a few years, many AIs get almost full marks, and the answers may be online.
 
 If you can't find the answers to the first two questions, don't use the score to choose an AI.
 
 ## How can you test an AI yourself?
 
-Give two AI tools the same five tasks from your own life and compare the answers. You don't need code, and you can do it with free plans.
+Give two AI tools the same five tasks from your own life and compare the answers. You don't need code, and you can do it with free plans. Don't use private information, such as customer names.
 
 1. Choose five tasks that you really do. For example, write an email to a customer, or make a short summary of a report.
-2. Include one question where you already know the answer. It shows you if the AI makes things up.
+2. Include one question where you already know the answer. It shows you if the AI gives false facts.
 3. Give both tools exactly the same words. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) help you write a clear request.
 4. Put the answers next to each other. Mark each one as good, needs changes, or wrong.
 5. Choose the tool that needs the fewest changes.
 
-Five tasks can't prove which AI is best for everyone. But they come from your work, and that is what you want to know. Don't put private information in these tests.
+Five tasks can't prove which AI is best for everyone. But they show you which one is better for your work.
 
 ## Should you choose an AI by its benchmark score?
 
 No, don't choose an AI only by its benchmark score. Use the scores to choose two or three tools, and then use your own five tasks to decide. Price, privacy and ease of use matter too.
 
-If you want to compare tools now, start with our list of [the best large language models](/best/best-large-language-models/). It uses independent scores and explains the weak points.
+If you want to compare tools now, start with our list of [the best AI models](/best/best-large-language-models/), such as the ones in ChatGPT, Claude and Gemini. It uses independent scores and explains the weak points.
 
-And remember that an AI with a great score can still be wrong. So [check the answer](/use-ai/how-to-check-ai-output/) when it matters. You can find more simple AI guides at [Thinking Gravity](/).
+An AI with a great score can still be wrong. So [check the answer](/use-ai/how-to-check-ai-output/) before you use it for work, money or health. You can find more simple AI guides at [Thinking Gravity](/).
