@@ -1,6 +1,7 @@
 // Every illustration on the site, with the alt text that describes it.
 // Pages and cards look the alt text up here, so it stays the same everywhere.
 export const illustrations = {
+  "/img/illustrations/articles/what-is-open-source-ai/open-source-ai-cake-and-recipe.webp": "A cut cake on a stand beside an open recipe book, with a traveller under a red umbrella between them, an illustration of open source AI as sharing both the cake and its recipe",
   "/img/illustrations/articles/how-to-check-ai-output/check-ai-output-answer-vs-source.webp": "Traveller with a red umbrella watching a hand hold a magnifying glass over a source that says 25%, while the AI answer beside it says 20%, an illustration of checking AI output against the original source",
   "/img/illustrations/articles/ai-search-engines-magnifying-glass.webp": "Magnifying glass over stacked newspapers revealing a lighthouse at sea, an illustration of AI search engines finding answers",
   "/img/illustrations/articles/generative-ai-pencil-drawing-the-sea.webp": "Pencil drawing a wave that turns into a real sea with a sailboat, an illustration of generative AI creating new content",
