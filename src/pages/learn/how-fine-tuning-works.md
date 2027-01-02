@@ -191,6 +191,6 @@ Fine tuning starts to make sense when all three of these are true:
 2. You tried clear instructions, and the answers are still not reliable.
 3. You have at least 100 good examples of the job.
 
-Not there yet? Take one task and write 3 examples of a perfect answer. Put them in your message to ChatGPT, Claude or Gemini and ask for a fourth one in the same style. It's free to try, and it shows you if examples help with your task.
+Not there yet? Take one task and write 3 examples of a perfect answer. Put them in your message to ChatGPT, Claude or Gemini and ask for a fourth one in the same style. It's free to try, and it shows you if examples help with your task. Our [11 tips for better answers](/use-ai/better-answers-from-ai/) can help with the message.
 
 You can find a good task in our guide to [using AI at work](/use-ai/work/), or learn more simple AI topics at [Thinking Gravity](/).
