@@ -1,7 +1,7 @@
 // Every illustration on the site, with the alt text that describes it.
 // Pages and cards look the alt text up here, so it stays the same everywhere.
 export const illustrations = {
-  "/img/illustrations/articles/better-answers-from-ai/better-answers-from-ai-right-key.webp": "Traveller with a red umbrella beside a large gold key, in front of a keyhole that opens to a sunny valley, an illustration of finding the detail that gets a better answer from AI",
+  "/img/illustrations/articles/better-answers-from-ai/better-answers-from-ai-gold-key-keyhole.webp": "Traveller with a red umbrella beside a large gold key, in front of a giant keyhole that opens to a path through golden hills, an illustration of getting better answers from AI",
   "/img/illustrations/articles/how-to-check-ai-output/check-ai-output-answer-vs-source.webp": "Traveller with a red umbrella watching a hand hold a magnifying glass over a source that says 25%, while the AI answer beside it says 20%, an illustration of checking AI output against the original source",
   "/img/illustrations/articles/ai-search-engines-magnifying-glass.webp": "Magnifying glass over stacked newspapers revealing a lighthouse at sea, an illustration of AI search engines finding answers",
   "/img/illustrations/articles/generative-ai-pencil-drawing-the-sea.webp": "Pencil drawing a wave that turns into a real sea with a sailboat, an illustration of generative AI creating new content",

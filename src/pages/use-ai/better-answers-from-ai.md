@@ -8,7 +8,7 @@ cluster: "AI Basics"
 topic: "Essential skills"
 date: "2027-01-02"
 readingTime: "10 min read"
-image: "/img/illustrations/articles/better-answers-from-ai/better-answers-from-ai-right-key.webp"
+image: "/img/illustrations/articles/better-answers-from-ai/better-answers-from-ai-gold-key-keyhole.webp"
 keyword: "how to get better answers from ChatGPT"
 keywords: "better answers from AI, how to use ChatGPT effectively, ChatGPT tips and tricks, how to prompt ChatGPT, how to write better prompts for ChatGPT, better answers from Claude, better prompts for Gemini"
 takeaways:
