@@ -11,7 +11,7 @@
 // number and the version that was sent, so what goes live is what was reviewed.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export const REPO = "Parsa-98/intelligence-scope";
+export const REPO = "Parsa-98/Thinking-Gravity";
 export const SITE = "https://thinkinggravity.com";
 const NETLIFY_NAME = "intelligence-scope";
 const BRANCHES = ["article/", "update/"];
@@ -104,11 +104,14 @@ export function pagePath(files) {
   return file ? "/" + file.filename.replace(/^src\/pages\//, "").replace(/\.(md|astro)$/, "") + "/" : "/";
 }
 
-/** Every open draft article, oldest first. */
+/**
+ * Every open draft article, oldest first. Forks are left out by id, not by
+ * name, so renaming the repository on GitHub does not hide the drafts.
+ */
 export async function drafts() {
   const open = await github("/pulls?state=open&base=main&sort=created&direction=asc&per_page=50");
   const articles = open.filter(
-    (pr) => !pr.draft && BRANCHES.some((b) => pr.head.ref.startsWith(b)) && pr.head.repo?.full_name === REPO
+    (pr) => !pr.draft && BRANCHES.some((b) => pr.head.ref.startsWith(b)) && pr.head.repo?.id === pr.base.repo.id
   );
   return Promise.all(
     articles.map(async (pr) => {
