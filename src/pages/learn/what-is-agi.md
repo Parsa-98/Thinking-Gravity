@@ -8,7 +8,7 @@ topic: "Beginner"
 date: "2026-07-22"
 updated: "2026-12-28"
 readingTime: "10 min read"
-image: "/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp"
+image: "/img/illustrations/articles/what-is-agi-compass-to-four-peaks.webp"
 keyword: "what is artificial general intelligence"
 keywords: "what is artificial general intelligence, what is AGI, AGI vs AI, artificial general intelligence definition, does AGI exist yet, is ChatGPT AGI, when will AGI happen, AGI vs superintelligence, ARC-AGI-3, Turing test"
 takeaways:
@@ -194,4 +194,4 @@ Most headlines don’t survive the first question.
 
 And your weekend in the mountains? A chatbot can already write a good first plan. But call the hut before you go.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

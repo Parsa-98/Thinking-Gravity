@@ -248,4 +248,4 @@ The stripe is our soil sensor again: too much on one side, too much on the other
 
 Or take the pencil again. The soil is dry, tomorrow will be cool, and it will rain tonight. Does our sprinkler turn on? You get 3 − 2 = 1, so it stays off. You just did by hand what a neural network does.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

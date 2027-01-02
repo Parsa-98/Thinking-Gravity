@@ -191,4 +191,4 @@ A bedtime story passes this check in a minute. A contract doesn’t. For importa
 
 And the sock? It took the bus and saw the sea. Ask again tomorrow, and it may take the train.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

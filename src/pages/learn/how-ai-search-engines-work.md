@@ -191,4 +191,4 @@ If you don’t want AI answers in Google, see [how to hide AI Overviews](/news/t
 
 Try it today. Ask an AI search engine something you already know well, and open two of its links. You’ll quickly see how much of the answer is really on the page.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

@@ -225,6 +225,6 @@ Check the parts that would cause a problem if they were wrong, and check them ou
 3. **Read it as the person who will receive it.** Is anything missing, too strong or not true for you?
 4. **Remove what you can’t confirm.** A shorter answer is better than a wrong one.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day. This manual check is my last step. The LLM can write the draft, but my name goes on the result.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day. This manual check is my last step. The LLM can write the draft, but my name goes on the result.
 
 For the full method, with an AI summary you can practise on, read [how to check AI output](/use-ai/how-to-check-ai-output/).

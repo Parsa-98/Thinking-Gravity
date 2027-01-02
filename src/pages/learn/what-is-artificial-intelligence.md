@@ -199,4 +199,4 @@ Don’t share passwords, bank details, health records or other people’s privat
 
 A good first thing to try is something that you do every week anyway. For ideas, look at [how to organize your life with AI](/use-ai/everyday/). Or open your photo app now and type “cake”. Then look for the hat.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

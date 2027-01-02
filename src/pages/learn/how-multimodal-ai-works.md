@@ -1,99 +1,190 @@
 ---
 layout: ../../layouts/Article.astro
-title: "How Multimodal AI Works: Text, Images and Audio in One Model"
-short: "How multimodal AI works"
-description: "Multimodal models put different kinds of data into one shared representation. Here is how that is built, what it unlocks, and where it still falls down."
+title: "What Is Multimodal AI and How Does It Work?"
+seoTitle: "What Is Multimodal AI and How Does It Work?"
+short: "What is multimodal AI?"
+description: "Multimodal AI works with text, photos, sound and video together. Follow one photo step by step, see daily examples and learn what to check."
 cluster: "Deep Dives"
-topic: "Deeper"
+topic: "Beginner"
 date: "2026-07-16"
+updated: "2027-01-02"
 readingTime: "8 min read"
 image: "/img/illustrations/articles/multimodal-ai-prism.webp"
 keyword: "how does multimodal AI work"
-keywords: "multimodal AI explained, vision language models, shared embedding space, image tokens, contrastive training"
+keywords: "what is multimodal AI, multimodal AI, multimodal AI definition, what does multimodal mean in AI, multimodal AI examples, multimodal AI applications, is ChatGPT multimodal, generative AI vs multimodal AI, is it safe to upload photos to ChatGPT"
 takeaways:
-  - "A genuinely multimodal model converts every kind of input, text, images and audio, into the same internal representation, rather than stitching together separate specialised models."
-  - "Images are cut into a grid of fixed-size patches, each turned into a vector the same shape as a text token, which is what lets one transformer process both."
-  - "Contrastive training aligns images and their captions in a shared space by pulling matching pairs together and pushing mismatched pairs apart, across huge numbers of examples."
-  - "Multimodal models are reliably good at recognising what is roughly present in an image, and reliably weak at exact positions, counts and small details."
-  - "Because language data is more plentiful than paired image data, multimodal models sometimes answer from a linguistic expectation rather than from what is actually in the image."
+  - "Multimodal AI is AI that works with more than one type of information, such as text, photos, sound and video."
+  - "It turns each type into lists of numbers. Then one system can use them together."
+  - "You may already use it. ChatGPT, Gemini and Claude can all answer questions about a photo."
+  - "AI can misread a photo. Check numbers, small text and how many things there are."
+  - "Before you send a photo, hide names, addresses, faces and bank details."
 faq:
-  - q: "What makes a model multimodal rather than just several models chained together?"
-    a: "A pipeline of separate models, one for images and one for text, still loses information at the handover between them, because each part only understands its own kind of data. A genuinely multimodal model converts every input into the same internal representation, so a picture of something and the words describing it land near each other in one shared space. That shared space is what lets the model reason across the two rather than translate between them."
-  - q: "How does an image get turned into something a language model can process?"
-    a: "The image is cut into a grid of small patches, commonly around 14 or 16 pixels square, and each patch is flattened and projected into a vector the same size as a text embedding. A single image typically becomes a couple of hundred such vectors. To the transformer underneath, that sequence of vectors looks like an unusual sentence rather than a picture."
-  - q: "What is contrastive training?"
-    a: "Contrastive training is the main method used to align images and text in a shared space. The model is shown a large number of image and caption pairs and trained to pull each image's representation toward its correct caption while pushing it away from the other captions in the same batch. Done across enough pairs, related concepts end up near each other regardless of whether they arrived as pixels or words, which is also what makes zero-shot image classification possible."
-  - q: "Why are multimodal models bad at counting objects in an image?"
-    a: "Because the training objective rewards recognising what is present in an image far more than it rewards precisely locating or enumerating it. Cutting an image into a limited number of patches is also lossy, so small or overlapping detail can fail to survive clearly into the representation. Questions about exact counts, positions or left versus right remain one of the more reliable places for a multimodal model to get things wrong."
-  - q: "Should I use a multimodal model or plain OCR plus a text model?"
-    a: "It depends on what the task actually needs. If the material is mostly text and the question does not depend on layout, tables or figures, OCR followed by a text model is often more accurate and considerably cheaper. A multimodal model earns its cost when layout, visual detail, or the combination of an image and a specific written question genuinely matters to the answer."
+  - q: "What is multimodal AI in simple words?"
+    a: "It is AI that works with more than one type of information. For example, you send a photo and a question, and the AI uses both to answer."
+  - q: "Is every AI that accepts photos multimodal?"
+    a: "An app is multimodal if it uses the photo and your words together. Some apps only copy the text out of a photo. They can't tell you if the photo shows a dog or a car."
+  - q: "Can multimodal AI understand a video?"
+    a: "Partly. It usually looks at some pictures from the video, not at every moment. So it can miss something that happens quickly, such as a goal. Write down the minute the AI mentions, and watch that minute yourself."
+  - q: "Do I need to pay for multimodal AI?"
+    a: "No. You can send photos on the free plans of ChatGPT, Gemini and Claude. Free plans have lower limits, so you may have to wait before you send more."
+  - q: "Can AI tell who is in my photo?"
+    a: "Don't use it for that. Claude refuses to name people in photos, and a guess about a stranger can hurt someone."
 ---
 
-A text model reads text. An image classifier reads images. Wire the two together and you have a pipeline, not a multimodal model: each part still understands only its own kind of data, and information is lost at every handover.
+Multimodal AI is AI that works with more than one type of information, such as text, photos, sound and video. It turns text, photos and sound into numbers, so one system can compare them and use them together.
 
-A genuinely multimodal model does something different. It converts every kind of input into the same internal representation, so that a picture of a lighthouse and the words "a lighthouse" land in nearby positions in the same space. Once that is true, the model can reason across modalities rather than translating between them.
+You send ChatGPT a photo of your fridge and ask what to cook. It sees eggs, spinach and cheese, and it suggests an omelette. But how did it see the eggs?
 
-## Everything becomes a token
+This guide follows that photo from your phone to the answer. You don't need maths or code.
 
-The trick that made this practical is uniformity. Transformers process sequences of vectors. They are indifferent to where those vectors came from.
+## What does multimodal mean in AI?
 
-**Text** is already handled this way: split into tokens, each mapped to an embedding.
+In AI, multimodal means that one system can work with two or more types of information. Text, photos, sound and video are four different types.
 
-**Images** are cut into a grid of patches, typically 14 or 16 pixels square. Each patch is flattened and projected into a vector of the same size as a text embedding. A 224-pixel image becomes a couple of hundred vectors, and to the transformer that is simply a slightly unusual sentence.
+An AI that reads only text is not multimodal. You have to describe your fridge to it in words. A multimodal AI can look at the photo and read your question at the same time.
 
-**Audio** is converted to a spectrogram, a picture of frequency over time, then treated much like an image, or encoded directly into a sequence of learned vectors.
+The important word is "together". Your photo shows what food you have. Your question says what you want. The AI needs both to suggest a dinner.
 
-Set side by side, the differences are mostly about what the raw input is, not about what it becomes.
+## How does multimodal AI work?
 
-| Modality | How it becomes tokens | Typical unit |
+Multimodal AI works in four steps. It cuts your photo and words into small pieces, turns them into numbers, connects them and writes an answer.
+
+Here is our fridge example:
+
+1. **It cuts your photo and your question into pieces.** The photo becomes a grid of small squares. The question becomes words and parts of words.
+2. **It turns each piece into a list of numbers.** One list stands for a square with part of an egg. Another list stands for the word "cook".
+3. **It connects the pieces.** The AI compares the squares with each other and with your question. The word "cook" makes the food more important than the fridge light.
+4. **It writes the answer.** It builds the answer a few letters or one word at a time, as [the AI behind ChatGPT](/learn/what-is-an-llm/) does.
+
+So the AI doesn't see a photo as you do. You see eggs. The AI gets long lists of numbers.
+
+### How big are the squares?
+
+They are very small. Claude uses squares of [28 by 28 pixels](https://platform.claude.com/docs/en/build-with-claude/vision). Pixels are the tiny dots that make a picture. A photo of 1,000 by 1,000 pixels becomes 1,296 squares.
+
+### How does AI know that a shape is an egg?
+
+It learned from a huge number of photos that had words next to them. For example, an AI from OpenAI called CLIP learned from [400 million pictures with text](https://arxiv.org/abs/2103.00020) from the internet.
+
+After many photos of eggs with the word "egg", the numbers for the picture and the word become similar. That is how the AI connects them. The part that learns this is called [a neural network](/learn/what-are-neural-networks/).
+
+## How does AI understand voice and video?
+
+AI cuts sound into very short pieces and turns each piece into numbers, as it does with a photo. For video, it uses still pictures from the video together with the sound.
+
+### How does AI understand your voice?
+
+AI understands your voice in one of two ways:
+
+- **It turns your voice into text first.** Then the AI reads the text. It gets your words, but it can't hear if you sound angry or happy.
+- **It uses the sound itself.** The AI can then also notice how you speak, or a dog that barks behind you.
+
+ChatGPT used the first way until 2024. OpenAI wrote that its main AI [couldn't notice the tone of your voice or the noise behind you](https://openai.com/index/hello-gpt-4o/). Then it trained one AI on text, pictures and sound together.
+
+### How does AI understand a video?
+
+AI looks at pictures from the video, one after another, and uses the sound too. Google's guide says that many Gemini models look at [one picture for each second](https://ai.google.dev/gemini-api/docs/video-understanding) of a video. If a ball crosses the line between two pictures, the AI may miss it.
+
+## Is ChatGPT a multimodal AI?
+
+Yes, ChatGPT is a multimodal AI. You can send it text, photos, voice and video files, and it can answer with text, voice or a picture. Gemini and Claude are multimodal too.
+
+This is what the companies' help pages say on 2 January 2027:
+
+| App | What you can send | What to know |
 |---|---|---|
-| Text | Split into subword tokens, each mapped to an embedding | A token, roughly a word fragment |
-| Images | Cut into a grid of fixed-size patches, each flattened into a vector | A patch, commonly 14 or 16 pixels square |
-| Audio | Converted to a spectrogram and treated like an image, or encoded into learned vectors directly | A time-frequency slice or a learned frame |
+| ChatGPT | Text, photos, voice, video files | Photos work on [free and paid plans](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq). ChatGPT may analyse only part of a video. |
+| Gemini | Text, photos, voice, sound files, video files | Without a paid plan, video can be [up to 5 minutes](https://support.google.com/gemini/answer/14903178?hl=en) and sound up to 10 minutes. |
+| Claude | Text, photos, voice | [Voice works on all plans](https://support.claude.com/en/articles/11101966-use-voice-mode). Claude turns your speech into text first. |
 
-Once each modality is a sequence of same-shaped vectors, one architecture handles all of them. That is the whole structural insight.
+These limits change often, so check the help page if you need an exact number. To learn more about the first app, read [how ChatGPT works](/learn/how-does-chatgpt-work/).
 
-## Building the shared space
+## What are examples of multimodal AI?
 
-Getting these representations to line up meaningfully is the hard part, and the dominant method is **contrastive training**.
+A common example of multimodal AI is ChatGPT when it answers a question about your photo. Here are five ways to use ChatGPT, Gemini or Claude in daily life:
 
-Take a very large collection of images paired with their captions. Show the model many pairs at once and train it on a deceptively simple objective: pull each image's representation towards its own caption, and push it away from every other caption in the batch.
+- **Read a letter.** Take a photo of a letter in another language. Ask what it says and what you must do.
+- **Fix a problem.** Send a photo of an error message on your screen. Ask what it means and what to try first.
+- **Understand a chart.** Send the chart from a report. Ask for the main point in two sentences.
+- **Cook dinner.** Send a photo of your fridge. Ask for three meals that take less than 30 minutes.
+- **Practise a language.** Speak to the AI in Spanish. Ask it to correct your mistakes after each answer.
 
-Do that across hundreds of millions of pairs and a genuinely useful geometry emerges. Concepts cluster regardless of the form they arrived in. This is what makes **zero-shot classification** possible: you can ask a model to sort images into categories it was never explicitly trained on, simply by writing the category names as text and finding which is nearest.
+Companies use it too. For example, a repair worker can send a photo of a broken machine with a voice note. The AI can write the first version of the report, and the worker corrects it.
 
-Modern systems layer more on top, including joint training where the model generates text conditioned on images, but the aligned space underneath is what makes the rest work.
+Our [guide to AI for everyday life](/use-ai/everyday/) has more examples for your home, your meals and your trips.
 
-## What genuinely becomes possible
+## What is the difference between generative AI and multimodal AI?
 
-The interesting capabilities are the ones a pipeline of separate models cannot deliver.
+Generative AI makes something new, such as a recipe or a picture. Multimodal AI works with more than one type of information, such as a photo and a question.
 
-- **Asking questions about an image** and getting answers that depend on details you specified in words.
-- **Reading documents as documents**, where layout, tables and figures carry meaning that plain text extraction destroys.
-- **Grounded description**, where the model refers to specific regions rather than producing a generic caption.
-- **Cross-modal search**, finding video by describing what happens in it.
+Many apps are both. ChatGPT looks at your fridge photo, so it is multimodal. It writes a new recipe, so it is generative.
 
-The common thread is that the query and the content are interpreted together rather than sequentially.
+An AI can also be only one of them:
 
-## Where it still falls down
+- **Only generative:** an AI that reads text and writes text.
+- **Only multimodal:** a search tool that finds your photos when you type "beach". It connects words and photos, but it makes nothing new.
 
-Being specific about the failures is more useful than listing the wins.
+Our guide explains [what generative AI is](/learn/what-is-generative-ai/) with more examples. If you want to make pictures, start with [how to create images with AI](/use-ai/create/).
 
-**Fine detail gets lost.** Patching an image into a few hundred vectors is lossy. Small text, thin lines and precise measurements often do not survive. Many systems now process images at multiple resolutions specifically to work around this.
+## Why does AI misread photos?
 
-**Spatial and counting tasks are weak.** Questions about exact positions, left versus right, or how many of something appears remain unreliable. The training objective rewards recognising what is present far more than precisely locating or enumerating it.
+AI misreads photos because it can answer from what it usually sees, not from what is in your photo. It can also lose small details when the app makes the photo smaller.
 
-**Text dominates.** Because language data is more plentiful and better curated, models often lean on linguistic priors rather than actually looking. Ask about something the image contradicts and a model will sometimes answer from expectation instead of evidence.
+A [study from 2025](https://arxiv.org/abs/2505.23941) shows this. The researchers edited a picture of a dog and added a fifth leg. Then they asked five AI models to count the legs. Most of the time, the models still said four, because dogs normally have four legs.
 
-**Grounding is hard to verify.** When a model describes an image, distinguishing genuine perception from a plausible guess about what such an image usually contains is not straightforward.
+The study also used edited logos, flags and chess boards. The five models counted correctly only about 17% of the time. On the pictures without edits, they got 100%.
 
-> The reliable mental model: multimodal systems are strong at *what is roughly here* and weak at *exactly where, how many, and how big*.
+Newer AI does better, but it still makes this mistake. The researchers say that Google's Gemini 3 Pro got [50.6%](https://vlmsarebiased.github.io/) on the same test.
 
-## What to check before relying on one
+OpenAI's help page also gives a [list of weak points](https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq). ChatGPT may have problems with:
 
-- Test with your own material at realistic resolution and quality, not curated samples.
-- Probe the specific failure classes: counting, spatial relations, small text.
-- Ask whether the task actually needs multimodal reasoning, or whether OCR plus a text model would be more accurate and far cheaper.
+- how many things are in the photo
+- small text
+- photos that are turned or upside down
+- the exact place of things, such as pieces on a chess board
+- charts where the lines differ only by colour or style
+- medical images, such as CT scans
 
----
+Don't use ChatGPT to read a medical scan. Ask a doctor.
 
-For the architecture underneath all of this, how large language models work explains attention and tokens. For systems that decide which tool to reach for, including vision, AI agents are the next layer up.
+## How do you ask AI about a photo?
+
+To ask AI about a photo, send a clear picture, ask for a list of what it sees, and then ask your real question. The list shows you a mistake before it changes the answer.
+
+1. **Take a clear photo.** Use good light and hold the phone straight.
+2. **Show only the important part.** If you ask about one label, cut out the rest of the photo.
+3. **Ask for a list first.** For example: "List everything you can see in this fridge. Write 'not sure' next to anything that isn't clear."
+4. **Correct the list.** If the AI says milk and it is yoghurt, tell it.
+5. **Ask your question.** For example: "Now suggest three dinners with only this food."
+
+Then compare every number, name and date in the answer with the photo. Our guide shows [how to check an AI answer](/use-ai/how-to-check-ai-output/) in four steps. For questions with text only, use our [11 tips for better answers](/use-ai/better-answers-from-ai/).
+
+## Is it safe to upload photos to ChatGPT or Gemini?
+
+A photo of food or a plant is a low risk, because it shows nothing private. Don't upload a photo that shows your bank card, ID or address. OpenAI may use your chats to train its AI.
+
+On the Free, Plus and Pro plans, this training is [on by default](https://help.openai.com/en/articles/7730893-data-controls-faq). You can turn it off:
+
+1. Open **Settings** in ChatGPT.
+2. Choose **Data controls**.
+3. Turn off **Improve the model for everyone**.
+
+After that, OpenAI says it [won't use your new chats](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) for training. But if you press thumbs up or down on an answer, that chat may still be used.
+
+This setting doesn't make a photo private, because the photo still goes to OpenAI.
+
+Google has different privacy rules for Gemini. It says that people [check some of the chats](https://support.google.com/gemini/answer/13594961?hl=en), and it asks you not to enter confidential information.
+
+Before you send any photo, look for these things and hide them:
+
+- passports, ID cards and bank cards
+- names, addresses and phone numbers
+- the faces of other people, above all children
+- work papers and customer information
+- passwords on a screen or on a note
+
+## How can you try multimodal AI now?
+
+To try multimodal AI for free, open ChatGPT, Gemini or Claude and send a photo of your fridge. Ask: "List everything you can see in this photo." Then compare the list with your fridge.
+
+You will see which things the AI found, which it missed and which it got wrong. You can find more simple AI guides at [Thinking Gravity](/).

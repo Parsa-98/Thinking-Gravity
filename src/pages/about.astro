@@ -1,23 +1,24 @@
 ---
-// The About page. Its body is copied from about.html (the part between its START
-// and END comments) with the text unchanged. Fonts, sizes, the page width and the
+// The About page. Fonts, sizes, the page width and the
 // gutters come from the site (--container, --gutter), so every section lines up
 // with the header and footer.
 import Layout from "../layouts/Layout.astro";
 import { crumbsFor } from "../data/site.js";
+import { personSchema } from "../data/author.js";
 
 const site = Astro.site ?? new URL("https://thinkinggravity.com");
 const jsonld = {
   "@type": "AboutPage",
   name: "About Thinking Gravity",
   url: new URL("/about/", site).href,
+  mainEntity: personSchema(site),
 };
 ---
 
 <Layout
-  title="About Thinking Gravity | Parsa Abbasi’s Story"
-  description="Parsa Abbasi started Thinking Gravity because he was afraid of falling behind on AI too. Read how a store manager’s curiosity led to AI."
-  keywords="about Thinking Gravity, why Thinking Gravity, AI education site, understand AI, learn to use AI"
+  title="Parsa Abbasi, AI Builder | About Thinking Gravity"
+  description="Parsa Abbasi is an AI builder who focuses on SEO and marketing. Read how a store manager learned to build with AI and started Thinking Gravity."
+  keywords="Parsa Abbasi, AI builder, about Thinking Gravity, why Thinking Gravity, AI education site, understand AI, learn to use AI"
   jsonld={jsonld}
   activeNav="about"
   crumbs={crumbsFor("about", "About")}
@@ -37,6 +38,7 @@ const jsonld = {
 .ab h2{font-size:var(--fs-h2);line-height:1.16;margin:0}
 .ab p{margin:18px 0 0;text-wrap:pretty}
 .ab-pic{display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;border-radius:2px;margin:clamp(40px,5vw,64px) 0}
+.ab-start{list-style:none;margin:0;padding:0}.ab-start li+li{margin-top:12px}.ab-start a{color:inherit;font-weight:700;text-underline-offset:4px}
 .ab-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}.ab-act .ab-btn{margin:0}.ab-in{color:#ffcf87;font-weight:600;font-size:var(--fs-ui);text-underline-offset:4px}.ab-in:hover{color:#ffe0ad}
 .ab-team{margin-top:clamp(40px,5vw,64px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ab-line)}
 .ab-jobs{list-style:none;margin:clamp(32px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ab-line)}
@@ -63,9 +65,12 @@ const jsonld = {
 <p>I know that fear. One day, I was one of those people.</p>
 <p>So I had an idea. What if all the important things about AI were in one place, in simple words, and could take you from beginner to AI native? That’s how Thinking Gravity started.</p>
 </div></div>
+<div class="ab-row" id="parsa-abbasi"><h2>Hi, I’m Parsa Abbasi</h2><div>
+<p>I’m an AI builder, and I focus on SEO and marketing. I build automated workflows with AI. Then I explain what I learn here, in words that don’t need a technical background.</p>
+</div></div>
 <img class="ab-pic" src="/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp" width="828" height="462" alt="A person with a red umbrella standing where three paths lead to golden mountains">
 <div class="ab-row"><h2>It started in a store</h2><div>
-<p>My name is Parsa Abbasi. I began my career in 2017 as a salesman. Later I became an assistant manager, and then the manager.</p>
+<p>I began my career in 2017 as a salesman. Later I became an assistant manager, and then the manager.</p>
 <p>As a manager, I always wanted to predict what our visitors would do. How many started from the left side of the store? Why did one part sell more than another? I studied the data, changed things based on what I saw, and our sales grew. I loved that feeling.</p>
 <p>But a store only has so many visitors. I wanted to understand more people.</p>
 </div></div>
@@ -73,9 +78,17 @@ const jsonld = {
 <p>In 2020 I started learning SEO. The question was the same, but the store was now the whole internet. What are people looking for, and why?</p>
 <p>SEO taught me how to search well, how to find data I can trust, and how to turn it into something useful. That’s still how I work today, in SEO and in AI search.</p>
 </div></div>
-<div class="ab-row"><h2>Now I’m trying to understand AI</h2><div>
-<p>Today I work with AI every day. I build automated workflows with it, and I’m still curious about the same thing: how does it work, and how does it make its decisions?</p>
-<p>I’m still learning. There’s a lot to learn. Here we collect the parts that matter most, so your path can be easier than mine.</p>
+<div class="ab-row"><h2>Now I build with AI</h2><div>
+<p>Today I work with AI every day and build automated workflows with it. I focus on SEO and marketing, because that’s the work I know best.</p>
+<p>Before AI does a job for me, I do every step myself. Then I compare my result with the AI result and look for the step that went wrong. This is how I find out what AI does well and where it makes mistakes.</p>
+<p>I’m still learning, and there’s a lot to learn. Here we collect the parts that matter most, so your path can be easier than mine.</p>
+</div></div>
+<div class="ab-row"><h2>Where you can start</h2><div>
+<ul class="ab-start">
+<li><a href="/learn/">Learn</a> explains how AI works, in simple words.</li>
+<li><a href="/use-ai/">Use AI</a> shows how to use it for your work and daily life.</li>
+<li><a href="/best/">Best Picks</a> helps you choose the right AI tool.</li>
+</ul>
 </div></div>
 <section class="ab-team" id="team" aria-labelledby="ab-team-h">
 <div class="ab-row"><h2 id="ab-team-h">Now we’re a team of 8</h2><div><p>Thinking Gravity is a 100% free AI learning website made by a team of 8 people. Each of us has one clear job, so what you read is accurate and easy to follow.</p></div></div>
@@ -92,7 +105,7 @@ const jsonld = {
 <p>Many people think becoming AI native is only for a few very technical people. It isn’t. It’s easier than you think, but it does take effort and practice.</p>
 <p>So don’t be afraid. Read a little, try it, and try again. You’ll start to see the difference in your work and in your life.</p>
 <p>You could be the next AI native in your company. Or maybe you’ll use what you learn here to build a company of your own.</p>
-<p class="ab-sign">Parsa Abbasi<span>Founder of Thinking Gravity</span></p>
+<p class="ab-sign">Parsa Abbasi<span>AI builder and founder of Thinking Gravity</span></p>
 <div class="ab-act"><a class="ab-btn" href="/ai-skills-test/">Find your AI level</a><a class="ab-in" href="https://www.linkedin.com/in/parsaabbasii/" target="_blank" rel="noopener me">Connect with me on LinkedIn</a></div>
 </div>
 <div class="ab-me"><img src="/img/about/parsa-abbasi.webp" width="905" height="931" alt="Parsa Abbasi, founder of Thinking Gravity"></div>

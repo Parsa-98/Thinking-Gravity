@@ -1,6 +1,7 @@
 // Every illustration on the site, with the alt text that describes it.
 // Pages and cards look the alt text up here, so it stays the same everywhere.
 export const illustrations = {
+  "/img/illustrations/articles/better-answers-from-ai/better-answers-from-ai-gold-key-keyhole.webp": "Traveller with a red umbrella beside a large gold key, in front of a giant keyhole that opens to a path through golden hills, an illustration of getting better answers from AI",
   "/img/illustrations/articles/how-to-check-ai-output/check-ai-output-answer-vs-source.webp": "Traveller with a red umbrella watching a hand hold a magnifying glass over a source that says 25%, while the AI answer beside it says 20%, an illustration of checking AI output against the original source",
   "/img/illustrations/articles/ai-search-engines-magnifying-glass.webp": "Magnifying glass over stacked newspapers revealing a lighthouse at sea, an illustration of AI search engines finding answers",
   "/img/illustrations/articles/generative-ai-pencil-drawing-the-sea.webp": "Pencil drawing a wave that turns into a real sea with a sailboat, an illustration of generative AI creating new content",
@@ -15,7 +16,7 @@ export const illustrations = {
   "/img/illustrations/articles/neural-networks-tree-roots.webp": "Tree with blue fruit above a dense web of red roots, an illustration of the connected layers of a neural network",
   "/img/illustrations/articles/open-source-ai-open-toolbox.webp": "Open toolbox full of brass gears under spread-out blueprints, an illustration of open source AI models anyone can inspect",
   "/img/illustrations/articles/retrieval-augmented-generation-library-book.webp": "Hand pulling a book from a library shelf with a ribbon leading to an open book, an illustration of retrieval augmented generation",
-  "/img/illustrations/articles/what-is-agi-crossroads-to-the-mountains.webp": "Traveller with a red umbrella at a fork in the road with paths winding toward distant mountains, illustrating the open question of artificial general intelligence",
+  "/img/illustrations/articles/what-is-agi-compass-to-four-peaks.webp": "Traveller with a red umbrella beside a giant compass that points across the sea to four mountain peaks with flags, an illustration of the different goals people call artificial general intelligence",
   "/img/illustrations/articles/what-is-agi-telescope-and-paths.webp": "Brass telescope on a rock looking over winding paths toward a sunlit mountain, an illustration of looking ahead to artificial general intelligence",
   "/img/illustrations/articles/what-is-artificial-intelligence-eye-and-apple.webp": "Large watchful eye with a green apple as its pupil above an orchard, an illustration of how AI learns to recognise things",
   "/img/illustrations/articles/what-is-artificial-intelligence-lightbulb-orchard.webp": "Traveller with a red umbrella looking up at an orchard tree hung with glowing light bulbs, an illustration of what artificial intelligence is",

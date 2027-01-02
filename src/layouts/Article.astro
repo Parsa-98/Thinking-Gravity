@@ -1,4 +1,5 @@
 ---
+import { authorsSchema } from "../data/author.js";
 import { altFor } from "../data/illustrations.js";
 import Layout from "./Layout.astro";
 import Byline from "../components/Byline.astro";
@@ -49,7 +50,7 @@ const article = {
   image: new URL(f.image, site).href,
   datePublished: f.date,
   dateModified: f.updated ?? f.date,
-  author: { "@type": "Person", name: "Parsa Abbasi", url: new URL("/about/", site).href },
+  author: authorsSchema(site),
   publisher: { "@id": new URL("/#organization", site).href },
   mainEntityOfPage: new URL(here + "/", site).href,
   articleSection: sectionLabel,
@@ -74,7 +75,7 @@ const text = prepareTables(await Astro.slots.render("default"));
 ---
 
 <Layout
-  title={`${f.title} | Thinking Gravity`}
+  title={f.seoTitle ?? `${f.title} | Thinking Gravity`}
   description={f.description}
   keywords={`${f.keyword}, ${f.keywords}`}
   image={f.image}

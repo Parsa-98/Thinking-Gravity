@@ -5,7 +5,7 @@
 // so there is no index to update by hand.
 //
 //   src/pages/learn/      explainers   -> Learn
-//   src/pages/use-ai/how-to-check-ai-output.md   the one explainer in Use AI
+//   src/pages/use-ai/*.md   the essential skills in Use AI
 //   src/pages/news/       news         -> AI News
 //   src/pages/best/       roundups     -> Best Picks
 //   src/pages/compare/    head-to-head -> Best Picks
@@ -20,7 +20,7 @@ const collect = (modules) =>
 /* ---------------------------------------------------------- explainers */
 
 export const posts = collect(
-  import.meta.glob(["../pages/learn/*.md", "../pages/use-ai/how-to-check-ai-output.md"], { eager: true })
+  import.meta.glob(["../pages/learn/*.md", "../pages/use-ai/*.md"], { eager: true })
 );
 
 export const byCluster = (cluster) => posts.filter((p) => p.cluster === cluster);

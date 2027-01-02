@@ -1,95 +1,171 @@
 ---
 layout: ../../layouts/Article.astro
-title: "What \"Open Source AI\" Actually Means"
-short: "What open source AI means"
-description: "Open weights, open data and open source are not the same thing. Four questions that tell you what you can really do with a model that calls itself open."
+title: "What Is Open Source AI?"
+seoTitle: "What Is Open Source AI? Meaning, Examples and Risks"
+short: "What is open source AI?"
+description: "Open source AI is AI that anyone can use, study, change and share. See real examples, what is free, what is safe, and how it differs from open weight AI."
 cluster: "Deep Dives"
-topic: "Deeper"
+topic: "Beginner"
 date: "2026-07-18"
-readingTime: "7 min read"
+updated: "2027-01-02"
+readingTime: "8 min read"
 image: "/img/illustrations/articles/open-source-ai-open-toolbox.webp"
 keyword: "what is open source AI"
-keywords: "open weights vs open source, AI model licences, open source AI definition"
+keywords: "open source AI meaning, open source vs closed source AI, open source vs open weight AI, open source AI examples, is ChatGPT open source, is open source AI free, is open source AI safe"
 takeaways:
-  - "A model release can include up to four separate components, weights, architecture and inference code, training data, and training code and recipe, and any of them can be withheld while the release is still called open."
-  - "Open weights is the accurate term for the common case where you can download and run a model but cannot rebuild it from scratch or audit what went into it."
-  - "A licence that restricts particular uses, sets a scale threshold for commercial use, or forbids training competing models fails the Open Source Initiative's definition, whatever the release calls itself."
-  - "Training data is the component least likely to be released, largely because of copyright exposure and because data curation is a significant competitive advantage."
-  - "Four questions settle what a release actually gives you: can you download the weights, what the licence permits, whether the training data was disclosed, and whether the post-training recipe was published."
+  - "Open source AI is AI that anyone can use, study, change and share without asking for permission."
+  - "Many models that are called open source are really open weight. You can download the finished model, but the company doesn't share everything it used to make it."
+  - "ChatGPT, Claude and Gemini are closed. Olmo is one of the clearest examples of open source AI."
+  - "The download is usually free. A strong computer or an online service still costs money."
+  - "A model on your own computer can keep your chats private. An online app sends them to a company, even if its model is open."
 faq:
-  - q: "What is the difference between open weights and open source AI?"
-    a: "Open weights means the trained model's parameters are public and can be downloaded and run on your own hardware. Open source, in the sense established by decades of software use, would additionally mean the training data and procedure are public enough that the model could be rebuilt from scratch, which is far rarer than the label suggests."
-  - q: "Can I use an open weights model commercially?"
-    a: "It depends entirely on the licence, not on the fact that the weights are downloadable. Many releases attach acceptable use policies, scale thresholds that require a separate commercial agreement, or restrictions on using the model's output to train competing models, any one of which limits commercial use even though the weights themselves are free to download."
-  - q: "Why don’t AI companies release their training data?"
-    a: "Mainly for two reasons. Legal exposure over copyrighted material used in training is significant, and the specific mix and cleaning of data is a large part of what makes one model behave differently from another, so it tends to be treated as a competitive asset. This is why weights are shared far more often than the data behind them."
-  - q: "Is a model still open source if the licence restricts how I can use it?"
-    a: "Not in the sense defined by the Open Source Initiative, which requires that a licence not discriminate against particular fields of use. A restriction on certain applications or on the scale of usage may be a reasonable business decision, but it means the accurate term is something other than open source, typically open weights under a custom licence."
-  - q: "What should I check before using a model that calls itself open source?"
-    a: "Whether you can actually download the weights, what the licence permits when you read it rather than the announcement post, whether the training data was disclosed, and whether the post-training recipe was published. Those four answers tell you more about what you can legally and technically do than the label on the release ever will."
+  - q: "What is open source AI in simple words?"
+    a: "Open source AI is AI that anyone can use, study, change and share. The makers share the finished model, the code and clear information about the data they used."
+  - q: "Is DeepSeek open source?"
+    a: "DeepSeek is usually called open weight. Anyone can download its models and use them under the MIT licence, which has very few rules. The company doesn't share all its training data."
+  - q: "Is Gemini open source?"
+    a: "No. Gemini is closed. Google also makes Gemma, a separate family of models that you can download."
+  - q: "Can a business use open source AI?"
+    a: "Usually yes, but the licence decides. Apache 2.0 and MIT both allow business use. Some companies write their own licence with extra rules, so read it first."
+  - q: "What is the best open source AI?"
+    a: "There is no single best one. It depends on your task and your computer. A smaller model that runs well on your laptop can be more useful than a larger one that doesn't run at all."
 ---
 
-In traditional software, open source has a settled meaning. You get the source code, you can read it, modify it, and redistribute it, subject to a licence. The term is precise enough that disputes are rare.
+Open source AI is AI that anyone can use, study, change and share. You don't need to ask for permission or pay for a licence.
 
-Applied to AI models, it fractures. Two systems both described as open source can differ so much that the label tells you almost nothing useful. It is worth knowing what the components actually are, because which ones you receive determines what you can genuinely do.
+Think of a cake. With open source AI, you get the cake and the full recipe. With closed AI, you can only buy a slice in the café. Other companies give you the whole cake but keep the recipe. This is called open weight AI.
 
-## The four things that could be released
+People often mix up the first group and the last one. This guide shows you which AI belongs where, what is free and what is safe.
 
-A trained model is not one artefact. It is several, and any of them can be withheld.
+## What does open source mean in AI?
 
-**Weights.** The billions of learned numbers that constitute the trained model. Without these you cannot run the model at all. This is what most "open" releases mean, and it is the component most commonly shared.
+In AI, open source means that the makers share the finished model, the code and information about the data, and let everyone use them. The idea comes from software. Anyone can read the code of an open source program, change it and share the new version.
 
-**Architecture and inference code.** The program describing how the weights are used to produce output. Almost always released, and rarely the bottleneck, since architectures are usually published in papers anyway.
+AI has more parts than normal software, so sharing the code is not enough. The Open Source Initiative, a group that looks after the meaning of open source, wrote [a definition for AI](https://opensource.org/ai/open-source-ai-definition) in 2024. It asks the makers to share three things:
 
-**Training data.** The corpus the model learned from. Very rarely released. Legal exposure over copyrighted material is one reason. Competitive advantage is another, since data curation is a large part of what separates similar models.
+- **The finished model.** This is the part that writes the answers. It stores what it learned as a very long list of numbers. These numbers are called **weights**.
+- **The code.** This is the program that trains the model and runs it.
+- **Information about the data.** This explains what the model learned from, in enough detail for an expert to build a similar one.
 
-**Training code and recipe.** The pipeline, hyperparameters, data cleaning steps and post-training procedure. Occasionally released in part, seldom completely.
+The makers must also let you use, study, change and share all of it, for any purpose.
 
-Set side by side, the pattern becomes clear: the components easiest to release are not the ones that matter most for actually reproducing a model.
+Not everyone likes this definition. Some people say that the makers should share the training data too, not only information about it.
 
-| Component | How often it is released | What having it lets you do |
+## What is the difference between open source and closed source AI?
+
+You can download and change open source AI. You can only use closed source AI through its company or a partner.
+
+| | Open source AI | Closed source AI |
 | --- | --- | --- |
-| Weights | Most common, this is what "open" usually refers to | Run the model on your own hardware and fine-tune it |
-| Architecture and inference code | Almost always, and rarely a bottleneck | Understand and reproduce how the weights turn into output |
-| Training data | Rare | Audit what the model actually learned from |
-| Training code and recipe | Occasional, seldom complete | Rebuild the model from scratch or fully reproduce its behaviour |
+| **Where it runs** | On your computer or any online service | Only through the company or its partners |
+| **Can you see how it was made?** | Yes | No, or only a little |
+| **Can you change it?** | Yes | Only in the ways the company allows |
+| **Who helps when it breaks?** | You, or a community | The company |
+| **Example** | Olmo | ChatGPT |
 
-## Open weights is not open source
+Closed AI is easier to start with, because you only open a website and type. Open source AI gives you more control, but you or your company must do more of the work.
 
-The common case is a model where weights and inference code are public, and data and training procedure are not.
+## What is the difference between open source and open weight AI?
 
-This is genuinely valuable. You can run it on your own hardware, keep your data local, fine-tune it, study its behaviour, and build products without depending on someone else's uptime or pricing. Those are real freedoms and they matter.
+With open weight AI, you can download the finished model, but you don't get everything that was used to make it. With open source AI, you get the model, the code and the information about its data.
 
-But it is not reproducibility. You cannot rebuild the model from scratch, verify what went into it, or audit it for the presence of particular material. Given the weights alone, you can observe what a model does but not why it came to do it.
+Open weight AI is the cake without the recipe. You can eat it and put your own topping on it. But you can't see exactly what is inside or bake the same cake again.
 
-The clearer term is **open weights**, and it is worth using, because it describes what you actually got.
+[A researcher who explains this for PBS](https://www.pbs.org/newshour/science/whats-the-difference-between-closed-open%E2%80%91source-and-open-weight-ai-a-researcher-explains) puts DeepSeek and Qwen in the open weight group.
 
-> If you can download it and run it, that is open weights. If you could rebuild it from published ingredients, that would be open source. The second is much rarer than the marketing implies.
+Open weight models are still very useful. You can run them on your own computer. You can also teach them your style, which is called [fine tuning](/learn/how-fine-tuning-works/).
 
-## Then there are the licences
+The problem is the name. Companies and news sites often say "open source" when they mean "open weight". So look at what you really get, not at the label.
 
-Even where weights are public, the licence often is not an open source licence in the established sense. Common restrictions include:
+## What are some examples of open source AI?
 
-- **Acceptable use policies** prohibiting particular applications
-- **Scale thresholds** requiring a separate commercial agreement above some level of usage
-- **Output restrictions** forbidding use of the model's outputs to train competing models
-- **Naming requirements** governing how derivatives must be labelled
+Olmo is one of the clearest examples of open source AI. It comes from Ai2, a research institute in the US that doesn't work for profit. [Ai2 shares](https://allenai.org/olmo) the models, the code and the training data.
 
-Any one of these means the licence fails the Open Source Initiative's definition, which prohibits discrimination against fields of endeavour. That does not make such licences unreasonable. It does mean "open source" is the wrong word for them, and the distinction becomes concrete the moment a lawyer reviews your deployment.
+Most other famous names are open weight or closed. This is what we found on 2 January 2027:
 
-## How to evaluate a release in practice
+| AI | What is it? | What should you know? |
+| --- | --- | --- |
+| **Olmo 3** | Open source | You get the model, the code and the data. |
+| **DeepSeek** | Open weight | The [MIT licence](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) lets you use it for almost anything. |
+| **Qwen** | Open weight | [Qwen4-35B](https://huggingface.co/Qwen/Qwen4-35B-A3B) uses the Apache 2.0 licence. Some other Qwen models have different rules. |
+| **Gemma 4** | Open weight | Google moved it to [the Apache 2.0 licence](https://opensource.googleblog.com/2026/03/gemma-4-expanding-the-gemmaverse-with-apache-20.html) in 2026. |
+| **Llama 4** | Open weight, with extra rules | [Meta's own licence](https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE) says that companies with more than 700 million monthly users must ask Meta first. |
+| **ChatGPT, Claude and Gemini** | Closed | You can't download the models behind them. |
 
-When you encounter a model described as open, four questions settle what you are dealing with:
+A licence is the text that says what you can and can't do with a model. Apache 2.0 and MIT are two common open source licences. With both, you can use the model, change it and sell what you make with it.
 
-1. **Can I download the weights?** If no, "open" refers to something else entirely, perhaps just an API.
-2. **What does the licence actually permit?** Read it rather than the announcement post. Look specifically for use restrictions and scale thresholds.
-3. **Was the training data disclosed?** Determines whether you can audit or reproduce anything.
-4. **Is the post-training recipe published?** Determines how far you can meaningfully modify behaviour rather than just fine-tune around the edges.
+The Open Source Initiative doesn't give certificates to models. It did check some models when it wrote the definition. [An earlier Olmo passed](https://opensource.org/ai/faq), and Llama 2 did not.
 
-## Why the ambiguity persists
+## Is ChatGPT open source AI?
 
-Partly it is marketing. "Open source" carries thirty years of accumulated goodwill and costs nothing to claim.
+No, ChatGPT is not open source, even though the company is called OpenAI. You can use the app, but you can't download the models that run it.
 
-But partly the concept genuinely does not transfer. Source code is the complete, human-readable specification of a program's behaviour. Model weights are not readable in any comparable sense, and the thing that would be analogous to source code, the training data plus procedure, is precisely what is legally and commercially hardest to release.
+OpenAI also made an open weight model called [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b). Anyone can download this model. But it is not ChatGPT, which is a separate product.
 
-The vocabulary is still settling. In the meantime, the specific questions above will tell you more than the label ever will.
+You can learn more about the app in our guide to [how ChatGPT works](/learn/how-does-chatgpt-work/).
+
+## Is open source AI free?
+
+Open source AI is usually free to download, but running it is not always free. You pay in one of two ways:
+
+- **You use your own computer.** Small models run on a good laptop. OpenAI says that gpt-oss-20b needs 16 GB of memory. The largest models need special computers that cost far more.
+- **You use an online service.** The service runs the model for you and charges for each use. Some also have a free plan.
+
+Open models are often cheaper than closed ones. [A study by researchers at MIT and Georgia Tech](https://mitsloan.mit.edu/ideas-made-to-matter/ai-open-models-have-benefits-so-why-arent-they-more-widely-used) looked at one service that sells access to many models, from May to September 2025. These services count text in tokens. A token is a small piece of text, often part of a word. On average, a million tokens cost 23 cents with open models and $1.86 with closed models.
+
+## Is open source AI as good as ChatGPT?
+
+Open models are often close, but closed models are still a little stronger on average. In the same MIT and Georgia Tech study, open models reached about 90% of the score of closed models.
+
+The gap also became smaller. An open model usually caught up with a new closed model in 13 weeks. One year earlier, it took 27 weeks.
+
+These numbers are from 2025, and AI changes fast. Our list of [the best large language models](/best/best-large-language-models/) shows newer scores. For simple jobs, such as a summary or a short email, you may not notice a difference.
+
+## Is open source AI safe and private?
+
+Open source AI can be more private than a normal AI app, but it is not always safe. It depends on where you run it and where you downloaded it.
+
+**On your own computer, your chats can stay with you.** For example, the makers of LM Studio, an app that runs open models, say that [nothing you type in a chat leaves your device](https://lmstudio.ai/docs/app/offline).
+
+**In an online app, your chats go to a company.** DeepSeek is a good example. You can download its model and run it at home. But if you use the DeepSeek app, [its privacy policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) says that your data is stored in China. It is the same name, but the privacy is very different.
+
+There are three risks to know:
+
+- **People can remove the safety rules.** Anyone can change an open model, so some people make versions that answer dangerous questions. In 2026, [CBS News counted](https://www.cbsnews.com/news/open-weight-ai-models-safety-risks/) more than 8,000 models on Hugging Face under the word "abliterated". It means that the safety rules were removed.
+- **A bad file can harm your computer.** [Hugging Face](https://huggingface.co/docs/hub/security-pickle), a large site for open models, tells people to load models only from makers they trust.
+- **It can still be wrong.** Open models make things up too, so [check the answers](/use-ai/how-to-check-ai-output/) that matter.
+
+## How can you tell if an AI is really open source?
+
+Ask these four questions. You can usually find the answers on the model's page on Hugging Face.
+
+1. **Can I download the model?** If not, it is closed.
+2. **Does the licence let everyone use it for any purpose?** Look for Apache 2.0 or MIT. Read any other licence with care.
+3. **Do the makers share the code they used to train it?**
+4. **Do they explain what data they used?**
+
+If all four answers are yes, you can call it open source. If only the first one or two are yes, it is open weight. Many models are in between. For example, the makers may share the code but say little about the data.
+
+## How can you try an open model without code?
+
+You can try an open AI model with an app such as LM Studio, without writing code. These steps come from [its help pages](https://lmstudio.ai/docs/app/basics):
+
+1. Check on the LM Studio website that your computer has enough memory. Then install the app.
+2. Open the Discover tab and choose a model. Start with a small one.
+3. Wait for the download. Model files are large.
+4. Open the Chat tab, choose your model and start writing.
+
+After the download, the chat works without the internet.
+
+## Should you use open source AI?
+
+You don't need open source AI for everyday tasks. ChatGPT, Claude and Gemini are easier to start and need no strong computer.
+
+Open source or open weight AI is worth a try when one of these is true:
+
+- You have private text that must not leave your computer.
+- You need AI in a place without the internet.
+- You want to change how the model works.
+- Your company uses AI so much that the price matters.
+
+Not sure yet? Write down one task where privacy matters to you, and try a small open model with it. To see what happens inside the model, read our guide to [large language models](/learn/what-is-an-llm/). You can find more simple AI guides at [Thinking Gravity](/).

@@ -194,6 +194,8 @@ You get better answers when you work with the way ChatGPT works. Each fact on th
 </table>
 </div>
 
+For more, see our [11 tips for getting better answers](/use-ai/better-answers-from-ai/), with one email improved step by step.
+
 ### My manual check before I use an answer
 
 Before I use an answer from ChatGPT, I ask three questions:
@@ -202,6 +204,6 @@ Before I use an answer from ChatGPT, I ask three questions:
 2. **What happens if it’s wrong?** The bigger the problem, the more I check.
 3. **Would I say it like this?** If not, I rewrite it.
 
-These questions take less time than fixing a mistake later. I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+These questions take less time than fixing a mistake later. I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.
 
 You can practise this with [how to check AI output](/use-ai/how-to-check-ai-output/). Or pick one task from your week and try [using AI at work](/use-ai/work/).
