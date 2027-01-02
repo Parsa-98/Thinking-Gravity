@@ -93,13 +93,13 @@ This really happens. In February 2026, [OpenAI stopped publishing its scores on 
 
 ### The test may have mistakes
 
-A wrong answer in the test makes the score wrong too. OpenAI also checked 138 problems in SWE-bench Verified that its own AI often failed. In 59.4% of them, the test or the description had a serious mistake. So an AI could do good work and still lose the point.
+A wrong answer in the test makes the score wrong too. OpenAI also checked 138 problems in SWE-bench Verified that one of its models couldn't solve every time. In 59.4% of them, the test or the description had a serious problem. So an AI could do good work and still lose the point.
 
-Humanity's Last Exam had a similar problem. [FutureHouse, a research group](https://futurehouse.org/research/hle-exam), checked its chemistry and biology questions. It found that about 29% of the official answers didn't agree with scientific studies. The makers of the test did their own check and found problems in about 18%.
+Humanity's Last Exam had a similar problem. [FutureHouse, a research group](https://futurehouse.org/research/hle-exam), checked its chemistry and biology questions that have no pictures. It found that about 29% of the official answers didn't agree with scientific studies. The makers of the test then checked some of the questions in these subjects. They found problems in about 18%.
 
 ### The company may show its best version
 
-The AI with the top score may not be the one you can use. In April 2025, Meta's new AI, Llama 4 Maverick, took [second place on Arena](https://techcrunch.com/2025/04/06/metas-benchmarks-for-its-new-ai-models-are-a-bit-misleading). But Meta had sent a special version, made for better conversation. Meta did say that it was a test version. But people could only download the normal one.
+The AI with the top score may not be the one you can use. In April 2025, Meta's new AI, Llama 4 Maverick, took [second place on Arena](https://techcrunch.com/2025/04/06/metas-benchmarks-for-its-new-ai-models-are-a-bit-misleading). But Meta had sent a special version, made for better conversation. Meta did call it an experimental chat version. But people could only download the normal one.
 
 Arena then tested the normal version. It came [below older models from other companies](https://techcrunch.com/2025/04/11/metas-vanilla-maverick-ai-model-ranks-below-rivals-on-a-popular-chat-benchmark), and Arena changed its rules.
 
@@ -111,7 +111,7 @@ When all the top students get 95%, the exam can't show you who is best. The same
 
 On a test with 500 tasks, one point is only five tasks. A model with 81% may not be better than a model with 80%. It may just have had a little luck.
 
-Most studies don't check this. [Researchers led by the Oxford Internet Institute](https://www.oii.ox.ac.uk/study-identifies-weaknesses-in-how-ai-systems-are-evaluated/) studied 445 AI benchmarks. Only 16% used statistics to compare the models. Statistics is the kind of maths that can show if a gap is real or only luck.
+Most studies don't check this. [Researchers led by the Oxford Internet Institute](https://www.oii.ox.ac.uk/study-identifies-weaknesses-in-how-ai-systems-are-evaluated/) studied 445 AI benchmarks. Only 16% of the studies used statistics to compare the models. Statistics is the kind of maths that can show if a gap is real or only luck.
 
 ## Why do people still use AI benchmarks?
 
