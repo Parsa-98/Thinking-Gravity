@@ -53,7 +53,7 @@ Here is a very easy question. We wrote it as an example:
 > Which planet is closest to the Sun?
 > A. Venus, B. Mercury, C. Mars, D. Earth
 
-The correct answer is B. If an AI picks B, it gets the point. A real benchmark is longer and harder. GPQA, for example, has 448 science questions, and some other tests have thousands. Other benchmarks give the AI a job to do, such as fixing a problem in a computer program.
+The correct answer is B. If an AI picks B, it gets the point. A real benchmark is longer and harder. For example, a test called GPQA has 448 science questions, and other tests have thousands. Other benchmarks give the AI a job to do, such as fixing a problem in a computer program.
 
 ## What does an AI benchmark score mean?
 
@@ -111,7 +111,7 @@ When all the top students get 95%, the exam can't show you who is best. The same
 
 On a test with 500 tasks, one point is only five tasks. A model with 81% may not be better than a model with 80%. It may just have had a little luck.
 
-Many reports don't talk about this. [Researchers led by the Oxford Internet Institute](https://www.oii.ox.ac.uk/study-identifies-weaknesses-in-how-ai-systems-are-evaluated/) studied 445 AI benchmarks. Only 16% used statistics to compare the models. Statistics can show if a gap is real or only luck.
+Most studies don't check this. [Researchers led by the Oxford Internet Institute](https://www.oii.ox.ac.uk/study-identifies-weaknesses-in-how-ai-systems-are-evaluated/) studied 445 AI benchmarks. Only 16% used statistics to compare the models. Statistics is the kind of maths that can show if a gap is real or only luck.
 
 ## Why do people still use AI benchmarks?
 
@@ -145,12 +145,12 @@ Give two AI tools the same five tasks from your own life and compare the answers
 4. Put the answers next to each other. Mark each one as good, needs changes, or wrong.
 5. Choose the tool that needs the fewest changes.
 
-Five tasks can't prove which AI is best for everyone. But they show you which one is better for your work.
+Five tasks can't prove which AI is best for everyone. But they show you which one did better on the work you really do.
 
 ## Should you choose an AI by its benchmark score?
 
 No, don't choose an AI only by its benchmark score. Use the scores to choose two or three tools, and then use your own five tasks to decide. Price, privacy and ease of use matter too.
 
-If you want to compare tools now, start with our list of [the best AI models](/best/best-large-language-models/), such as the ones in ChatGPT, Claude and Gemini. It uses independent scores and explains the weak points.
+If you want to compare tools now, start with our list of [the best AI models](/best/best-large-language-models/), such as the ones in ChatGPT, Claude and Gemini. It uses scores from outside groups and names the weak points of each choice.
 
 An AI with a great score can still be wrong. So [check the answer](/use-ai/how-to-check-ai-output/) before you use it for work, money or health. You can find more simple AI guides at [Thinking Gravity](/).
