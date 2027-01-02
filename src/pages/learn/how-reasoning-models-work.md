@@ -35,7 +35,7 @@ A reasoning model is an AI that works through a problem in steps before it gives
 
 You ask a question, and then you wait for twenty seconds. What is the AI doing? And will the answer be better than a quick one?
 
-This guide shows each step with one example, a busy afternoon with four stops. Then you get a table that tells you when to wait and when to choose the quick answer.
+So how do reasoning models work? This guide shows each step with one example, a busy afternoon with four stops. Then you get a table that tells you when to wait and when to choose the quick answer.
 
 ## What is a reasoning model?
 
@@ -141,7 +141,7 @@ More thinking can also use up your limit faster. The help pages of ChatGPT, Clau
 
 ## Does AI really think or reason?
 
-Nobody has proved that AI thinks like a person. It writes steps that look like human thinking, and these steps can improve the answer. Experts still argue about [whether this is real reasoning](https://quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731).
+No, nobody has proved that AI thinks like a person. It writes steps that look like human thinking, and these steps can improve the answer. Experts still argue about [whether this is real reasoning](https://quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731).
 
 But one test shows a clear limit. The steps that AI writes may not tell you how it really got the answer.
 
@@ -183,7 +183,7 @@ To try a reasoning model, ask the same question twice in ChatGPT, once without t
 
 1. Choose a real problem with at least three rules, such as your plan for Saturday.
 2. Send it and save the quick answer.
-3. Start a new chat, select Think and send the same question.
+3. Start a new chat, select Think and send the same question. Now the reasoning model works through it in steps.
 4. Count how many of your rules each answer follows.
 
 If both answers follow all your rules, you didn't need to wait for this task. You can find more simple AI guides at [Thinking Gravity](/).
