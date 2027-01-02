@@ -23,4 +23,5 @@ export const practice = {
 // articles. Keyed by slug; each entry is a list of page addresses.
 export const readNextOverride = {
   "how-to-check-ai-output": ["/use-ai/work/", "/use-ai/marketing/", "/use-ai/operations/"],
+  "better-answers-from-ai": ["/use-ai/how-to-check-ai-output/", "/learn/how-does-chatgpt-work/", "/use-ai/work/"],
 };

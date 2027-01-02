@@ -9,7 +9,7 @@ import { formatDate } from "../lib/posts.js";
 // each one carries the distinct words on that page, so a word that only appears
 // in the text (like "ChatGPT") still finds it. No server and no outside service.
 
-const md = import.meta.glob(["./learn/*.md", "./use-ai/how-to-check-ai-output.md", "./news/*.md", "./best/*.md"], { eager: true });
+const md = import.meta.glob(["./learn/*.md", "./use-ai/*.md", "./news/*.md", "./best/*.md"], { eager: true });
 const guides = import.meta.glob(["./use-ai/*.astro", "!./use-ai/index.astro"], { eager: true, query: "?raw", import: "default" });
 const testPage = import.meta.glob("./ai-skills-test.astro", { eager: true, query: "?raw", import: "default" });
 

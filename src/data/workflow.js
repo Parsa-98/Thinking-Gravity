@@ -5,7 +5,7 @@
  * Essential skills: articles that help in every job. They head the Use AI page.
  * To add one, put its slug (the file name in src/pages/learn/ or src/pages/use-ai/) in this list.
  */
-export const essentialSkills = ["how-to-check-ai-output"];
+export const essentialSkills = ["how-to-check-ai-output", "better-answers-from-ai"];
 
 /** Guides organised by the kind of work someone does. */
 export const departments = [
