@@ -1,4 +1,5 @@
 ---
+import { personSchema } from "../data/author.js";
 import { altFor } from "../data/illustrations.js";
 import Header from "../components/Header.astro";
 import Newsletter from "../components/Newsletter.astro";
@@ -33,11 +34,7 @@ const org = {
   name: "Thinking Gravity",
   url: site.href,
   logo: new URL("/logo-512.webp", site).href,
-  founder: {
-    "@type": "Person",
-    name: "Parsa Abbasi",
-    sameAs: ["https://www.linkedin.com/in/parsaabbasii/"],
-  },
+  founder: personSchema(site),
   description:
     "An independent publication explaining artificial intelligence in plain language.",
 };

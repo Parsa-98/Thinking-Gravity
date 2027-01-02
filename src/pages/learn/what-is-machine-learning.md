@@ -209,4 +209,4 @@ If you want to learn more, let AI [explain a topic step by step](/use-ai/learn/)
 
 And your pear? Press gently near the stem. If it gives a little, it’s ripe. You don’t need an app for that.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

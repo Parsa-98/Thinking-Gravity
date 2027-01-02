@@ -268,4 +268,4 @@ If one of the three is wrong, I check every step.
 
 Now try it with one small task this week. Choose one that only reads information, ask for the plan first, and watch each round. If you need an idea, look at [how to use AI for operations](/use-ai/operations/).
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.

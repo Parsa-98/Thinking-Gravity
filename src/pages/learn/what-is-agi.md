@@ -194,4 +194,4 @@ Most headlines don’t survive the first question.
 
 And your weekend in the mountains? A chatbot can already write a good first plan. But call the hut before you go.
 
-I’m Parsa Abbasi, a senior SEO specialist, and I work with AI every day.
+I’m Parsa Abbasi, an AI builder who focuses on SEO and marketing, and I work with AI every day.
