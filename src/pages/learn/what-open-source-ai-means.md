@@ -43,7 +43,7 @@ In AI, open source means that the makers share the finished model, the code and 
 
 AI has more parts than normal software, so sharing the code is not enough. The Open Source Initiative, a group that looks after the meaning of open source, wrote [a definition for AI](https://opensource.org/ai/open-source-ai-definition) in 2024. It asks the makers to share three things:
 
-- **The finished model.** This is the part that writes the answers. During training, it learns billions of small settings. These settings are called **weights**.
+- **The finished model.** This is the part that writes the answers. It stores what it learned as a very long list of numbers. These numbers are called **weights**.
 - **The code.** This is the program that trains the model and runs it.
 - **Information about the data.** This explains what the model learned from, in enough detail for an expert to build a similar one.
 
@@ -53,7 +53,7 @@ Not everyone likes this definition. Some people say that the makers should share
 
 ## What is the difference between open source and closed source AI?
 
-You can download and change open source AI. You can only use closed source AI through the company that owns it.
+You can download and change open source AI. You can only use closed source AI through its company or a partner.
 
 | | Open source AI | Closed source AI |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Open models are often cheaper than closed ones. [A study by researchers at MIT a
 
 ## Is open source AI as good as ChatGPT?
 
-Open AI models are often close, but closed models are still a little stronger on average. In the same MIT and Georgia Tech study, open models reached about 90% of the score of closed models.
+Open models are often close, but closed models are still a little stronger on average. In the same MIT and Georgia Tech study, open models reached about 90% of the score of closed models.
 
 The gap also became smaller. An open model usually caught up with a new closed model in 13 weeks. One year earlier, it took 27 weeks.
 
@@ -131,8 +131,8 @@ Open source AI can be more private than a normal AI app, but it is not always sa
 
 There are three risks to know:
 
-- **People can remove the safety rules.** Anyone can change an open model, so some people make versions that answer dangerous questions. In 2026, [CBS News counted](https://www.cbsnews.com/news/open-weight-ai-models-safety-risks/) more than 8,000 results for a word that describes models without safety rules.
-- **A bad file can harm your computer.** [Hugging Face](https://huggingface.co/docs/hub/security-pickle), the best known site for open models, tells people to load models only from makers they trust.
+- **People can remove the safety rules.** Anyone can change an open model, so some people make versions that answer dangerous questions. In 2026, [CBS News counted](https://www.cbsnews.com/news/open-weight-ai-models-safety-risks/) more than 8,000 models on Hugging Face under the word "abliterated". It means that the safety rules were removed.
+- **A bad file can harm your computer.** [Hugging Face](https://huggingface.co/docs/hub/security-pickle), a large site for open models, tells people to load models only from makers they trust.
 - **It can still be wrong.** Open models make things up too, so [check the answers](/use-ai/how-to-check-ai-output/) that matter.
 
 ## How can you tell if an AI is really open source?
@@ -144,7 +144,7 @@ Ask these four questions. You can usually find the answers on the model's page o
 3. **Do the makers share the code they used to train it?**
 4. **Do they explain what data they used?**
 
-If all four answers are yes, you can call it open source. If only the first one is yes, it is open weight. Many models are in between. For example, the makers may share the code but say little about the data.
+If all four answers are yes, you can call it open source. If only the first one or two are yes, it is open weight. Many models are in between. For example, the makers may share the code but say little about the data.
 
 ## How can you try an open model without code?
 
