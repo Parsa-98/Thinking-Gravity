@@ -24,7 +24,7 @@ faq:
   - q: "Can you explain RAG in simple words?"
     a: "RAG is like an exam where you can open the book. The AI finds the right page first and then writes the answer, so it doesn't depend only on its memory."
   - q: "Is ChatGPT a RAG model?"
-    a: "No. ChatGPT is an app that uses a large language model. It works in the RAG way when it searches the web or your files before it answers."
+    a: "No. ChatGPT is an app that uses a large language model. ChatGPT uses RAG when it searches the web or your files before it answers."
   - q: "Do I need to code to use RAG?"
     a: "No. Upload a file to an app such as Gemini Notebook and ask a question about it. You need technical help only to build your own RAG system for a company."
   - q: "Does RAG train the AI on my files?"
@@ -33,15 +33,15 @@ faq:
 
 Retrieval-augmented generation (RAG) means that AI looks for information first and then uses it to write your answer. The information can come from your files, a company's documents or the web.
 
-You may have used RAG without knowing its name. When ChatGPT searches the web and shows you links, it works in this way.
+You may have used RAG without knowing its name. When you ask ChatGPT about today's news, it searches the web, reads some pages and then answers. That is RAG.
 
 This guide explains RAG with one example, a washing machine that stops working. You'll also learn why AI can read your file and still give you a wrong answer.
 
 ## What is RAG in AI?
 
-RAG is a way to give AI the right information before it answers. Without RAG, AI answers from what it learned in training, which is like its memory.
+RAG, or retrieval-augmented generation, is a way to give AI the right information before it answers. Without RAG, AI answers from what it learned in training, which is like its memory.
 
-Think of two exams. In the first one, you must remember everything. In the second one, you can open the book. Luis Lastras from IBM Research uses [the same comparison](https://research.ibm.com/blog/retrieval-augmented-generation-RAG). RAG is the exam with the open book.
+Imagine that you take the same exam twice. The first time, you must remember everything. The second time, you can open the book and look for the answer. Luis Lastras from IBM Research uses [the same comparison](https://research.ibm.com/blog/retrieval-augmented-generation-RAG). RAG is the exam with the open book.
 
 The three letters describe three actions:
 
@@ -51,11 +51,11 @@ The three letters describe three actions:
 
 The name comes from [a research paper from 2020](https://arxiv.org/abs/2005.11401). Its lead author, Patrick Lewis, later said that the team [would have chosen a better name](https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/) if they had known how popular it would become.
 
-## How does RAG work, step by step?
+## How does retrieval-augmented generation work?
 
-RAG works in three steps. It finds the right text, adds it to your question and then writes the answer.
+Retrieval-augmented generation works in three steps. It finds the right text, adds it to your question and then writes the answer.
 
-Here is an example that we made up. Your washing machine, a W200, stops and shows the code E4. You upload its 60-page manual to an AI app and ask, "What does E4 mean?"
+Here is how RAG works with an example that we made up. Your washing machine, a W200, stops and shows the code E4. You upload its 60-page manual to an AI app and ask, "What does E4 mean?"
 
 1. **Find.** The app searches the manual for the parts that fit your question. It finds the table of codes on page 42.
 2. **Add.** The app puts the text from page 42 next to your question. You don't see this step.
@@ -82,21 +82,21 @@ A simple example of RAG is an AI app that reads your manual before it explains a
 
 Companies use RAG for the same reason. Here are three common examples:
 
-- **A shop** lets its chatbot read the return rules. Our guide shows more ways to use [AI in customer support](/use-ai/support/).
+- **A shop** lets its chatbot read the return rules before it [answers a customer](/use-ai/support/).
 - **An office** lets workers ask how many holidays they have left.
-- **A lawyer** searches thousands of old court cases with one question.
+- **A lawyer** asks one question, and AI looks for the answer in thousands of old court cases.
 
-## RAG vs LLM, what is the difference?
+## What is the difference between RAG and an LLM?
 
-An LLM writes the answer, and RAG brings it the information. LLM is short for [large language model](/learn/what-is-an-llm/). It is the AI inside apps such as ChatGPT.
+In RAG vs LLM, each has its own job. The LLM writes the answer, and RAG brings it the information. LLM is short for [large language model](/learn/what-is-an-llm/). It is the AI inside apps such as ChatGPT.
 
 So you don't choose between RAG and an LLM. RAG needs an LLM to write the answer. But an LLM can work without RAG, and then it answers from its training.
 
-This training ends on a certain date. After that date, the LLM doesn't learn new facts by itself. With RAG, it can read a price list that you changed this morning.
+An LLM's training stops before the app reaches you. If a shop changed its prices this morning, the LLM can't know them from training. With RAG, it reads the new price list first.
 
 ## Does ChatGPT use RAG?
 
-Yes, ChatGPT can work in the RAG way, but not for every question. It does this when it searches the web or looks for an answer in a long file. If you ask for a birthday message, it has nothing to look up.
+Yes, ChatGPT uses RAG when it searches the web or looks for an answer in a long file. It doesn't need RAG for every question. If you ask for a birthday message, there is nothing to look up.
 
 This is what the help pages of three apps said in January 2027:
 
@@ -108,19 +108,19 @@ This is what the help pages of three apps said in January 2027:
 
 Only Claude's page uses the word RAG. The other two describe the same idea in different words.
 
-Google's AI answers also find web pages before they write. Our guide explains [how AI search engines work](/learn/how-ai-search-engines-work/).
+AI search engines also use RAG, with web pages in place of your files. See [how AI search engines work](/learn/how-ai-search-engines-work/).
 
-## Does RAG stop AI from making things up?
+## Does RAG stop AI hallucinations?
 
 No, RAG makes false answers less common, but it doesn't stop them. When AI makes something up and says it like a fact, people call it a hallucination.
 
 Researchers from Stanford and Yale tested this in 2024. They asked about 200 legal questions to AI tools made for lawyers. These tools use RAG to search real court cases and laws. Still, the tools from LexisNexis and Thomson Reuters gave false information [between 17% and 33% of the time](https://arxiv.org/abs/2405.20362).
 
-The test is from 2024, so these tools may be better now. But the lesson is still useful. A link under an answer doesn't prove that the answer is right.
+The companies may have improved these tools since 2024. But one lesson hasn't changed. A link under an answer doesn't prove that the answer is right, so open the link and read it.
 
-## Why does AI get your file wrong?
+## Why does RAG give wrong answers about your files?
 
-AI often gets your file wrong because the search found the wrong part, or missed the right one. The AI then writes a confident answer from the wrong text.
+RAG often gives a wrong answer because the search found the wrong part of your file, or missed the right one. The AI then writes a confident answer from the wrong text.
 
 Here are four common problems and what you can do:
 
@@ -135,25 +135,25 @@ You can add this text to any question about a file:
 
 > Use only the file that I uploaded. Copy the exact sentence that gives the answer, and tell me the page number. If the answer isn't in the file, write "not in the file".
 
-Then open that page and read the sentence yourself. AI can also write a wrong page number. Our guide shows [how to check an AI answer](/use-ai/how-to-check-ai-output/) step by step.
+Then open that page and read the sentence yourself. AI can also write a wrong page number. For prices, dates and health advice, use all the steps in [how to check an AI answer](/use-ai/how-to-check-ai-output/).
 
 ## Should you use RAG or fine tuning?
 
 Use RAG when AI needs your facts, such as prices or rules. Use fine tuning when AI must learn a style or a way of working.
 
-Fine tuning means training an AI model again with your own examples. That takes more work, and you must do it again when the facts change. With RAG, you only replace the file. Our guide explains [what fine tuning is](/learn/how-fine-tuning-works/) and when it helps.
+Fine tuning means training an AI model again with your own examples. That takes more work, and you must do it again when the facts change. With RAG, you only replace the file. If you're not sure, try RAG first. Then read [what fine tuning is](/learn/how-fine-tuning-works/) and what it costs.
 
 ## Is RAG outdated in 2027?
 
 No, RAG isn't outdated. AI still needs a way to find new facts and private files.
 
-People ask this because AI can now read much longer texts at once. So for one short file, the app may not need to search. It can read the whole file.
+People ask this because AI can now read much longer texts at once. The amount that it can read is called its context window. So for one short file, the app may read all of it and not search.
 
-But a company can have thousands of files, and they don't all fit in one question. Reading too much text for each question also costs more. Two AI engineers, Hamel Husain and Ben Clavié, wrote in 2025 that [RAG isn't dead](https://hamel.dev/notes/llm/rag/not_dead.html). In their view, only the first simple versions are out of date.
+But a company can have thousands of files, and they don't all fit in one question. Reading too much text for each question also costs more. Two AI engineers, Hamel Husain and Ben Clavié, wrote in 2025 that [RAG isn't dead](https://hamel.dev/notes/llm/rag/not_dead.html). They say that the simple RAG systems from 2023 had real problems. Their answer is a better search, not the end of RAG.
 
 ## How can you try RAG today?
 
-To try RAG without code, upload a long manual to Gemini Notebook or ChatGPT and ask about one detail.
+To try RAG without code, upload a long manual to ChatGPT or Gemini Notebook, the old NotebookLM, and ask about one detail.
 
 1. Find the PDF manual of something you own, such as your washing machine.
 2. Open a page in the middle and choose one small fact.
@@ -163,4 +163,4 @@ To try RAG without code, upload a long manual to Gemini Notebook or ChatGPT and 
 
 Don't start with private papers, such as a contract or a medical letter. Read the app's privacy settings first.
 
-If the AI fails step 5, you know why you should always open the page. You can find more simple AI guides at [Thinking Gravity](/).
+If the AI invents an answer in step 5, don't trust that app with important files without checking. You can read more AI guides in simple words at [Thinking Gravity](/).
