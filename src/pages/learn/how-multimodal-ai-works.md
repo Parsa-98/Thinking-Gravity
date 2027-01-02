@@ -77,9 +77,9 @@ AI cuts sound into very short pieces and turns each piece into numbers, as it do
 - **First turn the voice into text.** Then the AI reads the text. This works well for words, but the AI can't hear if you sound angry or happy.
 - **Use the sound itself.** The AI can then also notice how you speak, or a noise behind you.
 
-ChatGPT used the first way until 2024. OpenAI wrote that its main AI [couldn't hear the tone, several speakers or background noise](https://openai.com/index/hello-gpt-4o/). Then it trained one AI on text, pictures and sound together.
+ChatGPT used the first way until 2024. OpenAI wrote that its main AI [couldn't notice the tone of your voice or the noise behind you](https://openai.com/index/hello-gpt-4o/). Then it trained one AI on text, pictures and sound together.
 
-**Video.** Google's guide says that Gemini normally looks at [one picture for each second](https://ai.google.dev/gemini-api/docs/video-understanding) of a video. If a ball crosses the line between two pictures, the AI may miss it.
+**Video.** Google's guide says that many Gemini models look at [one picture for each second](https://ai.google.dev/gemini-api/docs/video-understanding) of a video. If a ball crosses the line between two pictures, the AI may miss it.
 
 ## Is ChatGPT a multimodal AI?
 
