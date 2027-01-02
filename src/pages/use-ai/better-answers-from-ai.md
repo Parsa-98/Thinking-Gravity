@@ -34,7 +34,7 @@ faq:
 
 To get better answers from ChatGPT, Claude or Gemini, tell it three things: what you want to do with the answer, who it's for, and the facts only you know. When an answer is too general, one of these is often missing.
 
-These 11 tips show you how to write better prompts and use ChatGPT effectively. They work in Claude and Gemini too, and you don't need technical words. We'll improve one email from start to finish, so you can see what each detail changes.
+This [Thinking Gravity](/) guide gives you 11 tips to write better prompts and use ChatGPT effectively. They work in Claude and Gemini too, and you don't need technical words. We'll improve one email from start to finish, so you can see what each detail changes.
 
 ## How does a better prompt get better answers from ChatGPT?
 
@@ -96,7 +96,7 @@ Name the reader and say one thing about them that matters. In our example, Sara 
 
 ### 3. Add the details only you know
 
-This is the most useful ChatGPT tip in the list. AI doesn't know your manager, your customers or what happened last week. Without these facts, it guesses and writes a general answer.
+This is the most useful ChatGPT tip in the list. AI doesn't know your manager, your customers or what happened last week. Without these facts, it guesses and writes a general answer. Our article on [how ChatGPT works](/learn/how-does-chatgpt-work/) shows what it reads before it answers you.
 
 In our example, the key detail is Sara's worry about customer calls. To find yours, ask yourself: **what would a new colleague ask me before doing this job?** Put the answers in your prompt.
 
@@ -146,6 +146,8 @@ For example, if you need a 10-minute talk for your team, break the work into 4 s
 
 This takes more messages, so keep it for bigger work.
 
+Some AI models also work through a hard problem in steps before they answer. You can read [how reasoning models work](/learn/how-reasoning-models-work/) to see when that helps. You should still check each step yourself.
+
 ### 8. Tell AI exactly what to change
 
 Point to the sentence, say what is wrong, and say what you want there. "Make it better" doesn't tell AI what you disliked, so it may change the parts you wanted to keep.
@@ -153,7 +155,7 @@ Point to the sentence, say what is wrong, and say what you want there. "Make it 
 - **Before:** "Make it better."
 - **After:** "Keep the first two sentences. The last one sounds cold. End with a short, friendly question."
 
-It also helps to write "change nothing else". Then read the whole text again, because AI sometimes changes other parts anyway.
+It also helps to write "change nothing else". Then read the whole text again, because AI sometimes changes other parts anyway. Our guide to [checking AI output](/use-ai/how-to-check-ai-output/) shows you what to look at first.
 
 ### 9. Ask for weak points, not praise
 
@@ -244,7 +246,9 @@ Check every name, number, date and promise. A good prompt makes an answer more u
 
 AI can also add a promise that you never asked for. Our second email says, "If any calls are missed, I'll come back to the office on Fridays." That promise wasn't in the prompt. It sounds reasonable, so it's easy to miss. If you don't want to promise it, delete it.
 
-Our guide shows you [how to check AI output](/use-ai/how-to-check-ai-output/) step by step. If you want to know why AI fills gaps like this, read [how ChatGPT works](/learn/how-does-chatgpt-work/).
+If the answer has links, open them. A link can be real, and the page behind it may still not support the claim. Read [how AI search engines work and if you can trust them](/learn/how-ai-search-engines-work/).
+
+For the full method, see [how to check AI output before you use it](/use-ai/how-to-check-ai-output/).
 
 ## Try it on one real task
 
