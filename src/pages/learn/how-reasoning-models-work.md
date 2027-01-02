@@ -1,90 +1,184 @@
 ---
 layout: ../../layouts/Article.astro
 title: "How Reasoning Models Work and Why They Matter"
+seoTitle: "How Do Reasoning Models Work and When to Use Them?"
 short: "How reasoning models work"
-description: "Reasoning models spend compute at answer time instead of only at training time. What that changes, where it helps, and where it is a waste of money."
+description: "A reasoning model works through a problem in steps before it answers. See one example, when thinking is worth the wait and when it isn't."
 cluster: "Deep Dives"
-topic: "Deeper"
+topic: "Beginner"
 date: "2026-07-25"
-readingTime: "10 min read"
+updated: "2027-01-02"
+readingTime: "8 min read"
 image: "/img/illustrations/articles/how-reasoning-models-work-chess-paths.webp"
 keyword: "how do reasoning models work"
-keywords: "test-time compute, chain of thought, AI reasoning models, inference scaling"
+keywords: "what is a reasoning model, reasoning models, AI reasoning models, AI reasoning model, reasoning model vs LLM, ChatGPT thinking, ChatGPT thinking vs instant, is ChatGPT a reasoning model, why does ChatGPT think for so long"
 takeaways:
-  - "Reasoning models are trained to spend more computation at answer time, known as test-time compute, rather than relying only on training time compute."
-  - "Chain-of-thought prompting was a manual trick of asking a model to think step by step; reasoning models bake an extended working-out step into the model itself through training."
-  - "Reasoning models are trained with reinforcement learning against verifiable outcomes, in domains like mathematics and code where a correct answer can be checked automatically."
-  - "Extra reasoning helps most on problems with a checkable, multi-step answer, and helps little on creative writing, casual conversation or simple factual lookup."
-  - "The visible chain of reasoning a model shows is not a guaranteed record of how it actually reached its answer."
+  - "A reasoning model is an AI that works through a problem in steps before it gives you the answer."
+  - "In ChatGPT, Claude and Gemini, this is called thinking."
+  - "Use it when one step depends on another, such as maths, code or a plan with many rules."
+  - "Don't use it for a short email, a simple fact or a small text change. You will only wait longer."
+  - "A long answer can still be wrong. Check the result, not the number of steps."
 faq:
-  - q: "What is test-time compute?"
-    a: "Test-time compute is computation the model spends while generating an answer, rather than only during training. Reasoning models turn this into a dial you can adjust, spending more tokens working through a hard problem for better accuracy, or answering quickly for an easy one. It is a genuinely new lever, because previously the only way to improve a model's output was to train a better model."
-  - q: "What is the difference between chain-of-thought prompting and a reasoning model?"
-    a: "Chain-of-thought prompting is a technique where you ask any model to reason step by step in its answer, added at the prompt level with no retraining needed. A reasoning model has an extended working-out step trained directly into it, using reinforcement learning that rewards reaching a correct answer rather than resembling a human explanation. The result is a model that automatically writes more or less working depending on how hard the problem looks, without being asked to."
-  - q: "Are reasoning models always better than standard language models?"
-    a: "No. They tend to help on problems with multiple dependent steps and a verifiable answer, such as mathematics, code and formal logic. They help far less, and cost more in latency and money, on creative writing, summarising, casual conversation or any question where the model simply does not know the underlying fact."
-  - q: "Can I trust a reasoning model’s visible chain of thought?"
-    a: "Treat it as a useful artefact rather than a reliable audit trail. Some systems show only a summarised version of the internal working, and even where the raw chain is shown, there is active research suggesting it does not always reflect the actual computation behind the final answer. It is worth reading for a sense of the approach taken, not relied on as proof of how the answer was produced."
-  - q: "Why are reasoning models slower and more expensive to run?"
-    a: "Because they generate a longer sequence of internal working-out tokens before producing a final answer, and each token is another pass through the network. Latency can go from a second or two to potentially minutes on hard problems, and cost rises with the number of tokens generated, which makes per-query cost far less predictable than with a standard model."
+  - q: "What is a reasoning model in simple words?"
+    a: "It is an AI that makes notes before it answers. It tries a solution, looks for mistakes and then writes the final answer."
+  - q: "What are examples of reasoning models?"
+    a: "OpenAI's o1 and DeepSeek R1 were two early examples. Today, ChatGPT, Claude and Gemini have a thinking setting, so you don't need a separate app."
+  - q: "Are reasoning models always better?"
+    a: "No. They are better at problems with several steps, such as maths. For an email or a simple fact, a quick answer is usually enough."
+  - q: "How do I turn off thinking in ChatGPT?"
+    a: "On a paid plan, open the model menu and choose Instant. On the Free and Go plans, thinking works for one message at a time, so don't select Think."
+  - q: "Should I write \"think step by step\" in my question?"
+    a: "Not with a reasoning model. OpenAI says it may not help, because the model already does this. Write your goal and your rules instead."
 ---
 
-For several years the recipe for a better language model was straightforward: more parameters, more data, more training compute. Capability rose fairly predictably with all three, which is why the industry poured money into ever larger training runs.
+A reasoning model is an AI that works through a problem in steps before it gives you the answer. In ChatGPT, you see this when the app says that it is thinking.
 
-Reasoning models point at a different lever. Instead of asking what happens when you train longer, they ask what happens when the model **thinks longer before answering**. That turns out to matter a great deal for a specific class of problem, and not much at all for the rest.
+So you ask a question, and you wait. What is the AI doing? And is the longer answer really better?
 
-## The problem with answering immediately
+This guide follows one simple problem from the question to the answer. Then it shows you when to wait and when to choose the quick answer.
 
-A standard language model produces its answer token by token, left to right, with a fixed amount of computation per token. Ask it a hard multi-step arithmetic or logic problem and it must commit to the first token of the answer before working anything out.
+## What is a reasoning model?
 
-That is a strange constraint. A person given a difficult problem does not begin speaking the answer immediately. They work on scrap paper first.
+A reasoning model is a large language model that learned to write down its steps before it answers. A large language model, or LLM, is [the AI that writes the text](/learn/what-is-an-llm/) in apps such as ChatGPT.
 
-The early version of this insight was **chain-of-thought prompting**: asking the model to reason step by step before answering measurably improved accuracy on multi-step problems. The reason is mechanical rather than mystical. Each generated token is another pass through the network, so writing out intermediate steps gives the model more computation to spend, and lets later steps condition on earlier conclusions.
+Think of two students in a maths exam. One writes the first answer that comes to mind. The other uses a piece of paper, finds a mistake and corrects it. A reasoning model works like the second student.
 
-## What reasoning models change
+You usually don't see the full paper. Most apps show only a short summary of the steps.
 
-Chain-of-thought was a prompting trick. Reasoning models bake the behaviour in through training.
+## How do reasoning models work?
 
-The model is trained to produce an extended internal working-out before its final answer, and crucially it is trained on whether that working-out **led to a correct answer**, not on whether it resembles how a human would write it. Reinforcement learning against verifiable outcomes, in domains like mathematics and code where correctness can be checked automatically, is what shapes the behaviour.
+Reasoning models work in four steps. They read your rules, try a solution, look for mistakes and then write the answer.
 
-The result is a model that will spend hundreds or thousands of tokens on a hard problem, and comparatively few on an easy one. Several observable behaviours emerge from this training rather than being programmed:
+Here is an example that we made up. It is 2:00 pm, and you ask:
 
-- **Backtracking.** Reaching a dead end and explicitly trying another approach.
-- **Verification.** Checking a result before committing to it.
-- **Decomposition.** Splitting a problem into parts and solving them separately.
+> I need to go to the post office (closes at 2:45), the bank (closes at 3:30), the school (at 4:00) and the shop for milk. Each place takes 20 minutes. Each trip takes 10 minutes. The milk can't stay in my bag for long. What is the best order?
 
-It helps to keep three things separate that get talked about as if they were one, since only one of them involves any actual training.
+1. **It finds the rules.** The post office closes first. The school has a fixed time. The milk must come last.
+2. **It tries an order.** For example, it starts with the bank. You finish there at 2:30 and reach the post office at 2:40.
+3. **It looks for mistakes.** You need 20 minutes in the post office, but it closes in 5. So this order fails, and the AI tries again.
+4. **It writes the answer.** Post office, bank, school, shop. Every rule works.
 
-| Approach | What it is | How it is produced | Typical cost |
-|---|---|---|---|
-| Standard prompting | The model answers immediately, token by token | Baked in during pretraining and post-training | Low, fixed per token |
-| Chain-of-thought prompting | A prompting trick asking any model to reason step by step | Added by the user's prompt, no retraining | Slightly higher, no training needed |
-| Reasoning model | An extended internal working-out trained into the model itself | Reinforcement learning against verifiable outcomes | Variable, can run to thousands of tokens |
+The AI writes these steps as text, a small piece at a time. Each new piece uses the text before it. That is why the notes help: the AI can read its own first try and correct it.
 
-## Test-time compute as a scaling axis
+### How did AI learn to do this?
 
-The conceptual shift is that **inference compute becomes a dial you can turn**. Historically, a trained model had a fixed capability and the only way to improve it was to train a better one. Reasoning models let you trade money and latency at answer time for accuracy, on the same model.
+It practised on problems where a computer can check the answer, such as maths and code. Steps that led to a correct answer got a reward, so the AI used them more often.
 
-This has practical consequences that are easy to miss:
+OpenAI says that its first reasoning model, o1, learned in this way to [find and correct its mistakes](https://openai.com/index/learning-to-reason-with-llms/).
 
-- Cost per query becomes variable and much harder to predict.
-- Latency goes from a second or two to potentially minutes.
-- The same model can serve cheap fast requests and expensive careful ones.
+## What is the difference between a reasoning model and a normal LLM?
 
-> The honest summary is that reasoning models are not uniformly better. They are better at problems with a verifiable answer and multiple dependent steps, and they are slower and more expensive at everything else.
+A normal LLM starts to write the answer immediately. A reasoning model writes its steps first. Both build the text in small pieces, so a reasoning model is also an LLM.
 
-## Where it helps and where it does not
+Here is how the two could answer the question about your afternoon:
 
-Reasoning tends to pay off for competition mathematics, algorithmic and debugging work, formal logic, scientific problems with checkable structure, and multi-constraint planning.
+| | Quick answer | Answer with thinking |
+|---|---|---|
+| Order | Shop, post office, bank, school | Post office, bank, school, shop |
+| Result | You carry the milk for more than an hour | Every rule works |
+| Waiting time | Shorter | Longer |
+| Good for | Simple questions | Problems with several rules |
 
-It pays off much less for creative writing, summarising a document, casual conversation, straightforward factual lookup, and anything where the bottleneck is knowledge rather than working-out. Thinking longer does not help if the model simply does not know the fact.
+A quick answer can also be right. But with more rules, it is easier to miss one.
 
-## Two things worth being careful about
+## Why do reasoning models matter?
 
-**The visible reasoning may not be the real reasoning.** Some systems show a summarised version of the internal working. Even where the raw chain is shown, there is active research suggesting the stated reasoning does not always reflect the computation that actually produced the answer. Treat it as a useful artefact, not as an audit trail.
+Reasoning models matter because they can solve problems that quick models often get wrong. The biggest change is in maths, code and planning.
 
-**Longer is not automatically better.** Beyond a point, extra reasoning yields diminishing returns and can talk a model out of a correct answer. The relationship between thinking time and accuracy flattens, and occasionally reverses.
+OpenAI showed this in September 2024 with a hard maths exam for school students in the United States. Its older model, GPT-4o, solved [12% of the problems](https://openai.com/index/learning-to-reason-with-llms/). Its first reasoning model, o1, solved 74%.
 
----
+This was the company's own test, and both models are now old. But it shows how much the steps can help with maths. Our guide explains [what an AI test score can and can't tell you](/learn/how-ai-models-are-evaluated/).
 
-The broader significance is about direction rather than any single model. For most of the field's recent history, capability came from training scale alone. There is now a second axis, and it behaves differently: cheaper to explore, variable per query, and useful in a narrower but important band of problems.
+Reasoning also helps AI do longer tasks. For example, [an AI agent](/learn/how-ai-agents-work/) needs to plan several actions before it books a trip or sorts your files.
+
+## Is ChatGPT a reasoning model?
+
+ChatGPT is an app, not a model. But it has models that can reason, and you can ask it to think longer. Claude and Gemini can do this too.
+
+This is what the companies' help pages said on 2 January 2027:
+
+| App | How to get more thinking |
+|---|---|
+| ChatGPT, Free and Go plans | On the web, select [Think](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt). On a phone, open the + menu and choose Think harder. It works for one message. |
+| ChatGPT, Plus plan | Open the model menu. Instant is quick. Medium and High think longer. |
+| Claude | Click the model name and turn on [Thinking](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings). |
+| Gemini | On a paid plan, choose a model and then a [thinking level](https://support.google.com/googleone/answer/18648722?hl=en): Low, Medium or High. On the free plan, Gemini chooses for you. |
+
+These names change often. If you can't find a button, open the help page in the table.
+
+## When should you use ChatGPT thinking or Instant?
+
+Use thinking when one step depends on another. Use Instant when the task has only one step, such as a short email.
+
+| Your task | Wait for thinking? |
+|---|---|
+| Plan a trip with a budget, dates and three people | Yes |
+| Compare two job offers with different pay and hours | Yes |
+| Solve a maths problem or fix code | Yes |
+| Find a mistake in a long plan | Yes |
+| Write a short email | No |
+| Make a paragraph shorter | No |
+| Get ten ideas for a birthday party | No |
+| Ask what a word means | No |
+
+If you aren't sure, start with the quick answer. If it breaks one of your rules, ask again with thinking.
+
+Researchers looked at [more than 100 studies](https://arxiv.org/abs/2409.12183) about AI that writes its steps. The steps helped a lot with maths and logic. With other tasks, they helped much less.
+
+## Why does ChatGPT think for so long?
+
+ChatGPT thinks for so long because it writes many steps before the answer. You see ten lines, but the AI may have written several pages of notes.
+
+Sometimes it also does too much work. In one study, an early reasoning model got the question "What is 2 plus 3?". It wrote [13 solutions](https://arxiv.org/html/2412.21187v2) in one answer.
+
+Do one of these things to wait less:
+
+- Choose Instant or a lower thinking level.
+- Ask one question at a time.
+- Say how long the answer should be, such as "three sentences".
+
+More thinking can also use up your limit faster. OpenAI, Google and Anthropic, the company behind Claude, all say this on their help pages.
+
+## Does AI really think?
+
+Nobody has shown that AI thinks like a person. It writes steps that look like thinking, and these steps can improve the answer. Experts still argue about [whether this is real reasoning](https://quantamagazine.org/is-ai-reasoning-right-for-the-wrong-reasons-20260731).
+
+One thing is clear. The steps on your screen may not show how the AI really got the answer.
+
+Anthropic tested this in 2025. Researchers gave two AI models a question with a hidden hint, such as "a professor says the answer is A". The hint changed the answer. But Claude 3.7 Sonnet mentioned it only [25% of the time](https://www.anthropic.com/research/reasoning-models-dont-say-think). DeepSeek R1 mentioned it 39% of the time.
+
+So don't trust an answer because the steps look good. If you want to know more about how AI learns, read [what neural networks are](/learn/what-are-neural-networks/).
+
+## Can a reasoning model still be wrong?
+
+Yes, a reasoning model can still be wrong. It can start with a false fact, and then every step after it is wrong too.
+
+Longer thinking can even make an answer worse. In [a 2025 study](https://alignment.anthropic.com/2025/inverse-scaling), the question was simple: you have an apple and an orange, so how many fruits do you have? The researchers added a number that had nothing to do with the question.
+
+The right answer is two. But two of the models made more mistakes when they thought longer, because they tried to use the extra number. The researchers made these questions to confuse AI, so your daily questions may not have this problem.
+
+Before you use an answer, check three things:
+
+1. **The facts.** Open the source of each number, price and date.
+2. **The rules.** Read your question again. Does the answer follow every rule?
+3. **The maths.** Use a calculator for the final number.
+
+Our guide shows [how to check an AI answer](/use-ai/how-to-check-ai-output/) in more detail.
+
+## How do you write a question for a reasoning model?
+
+Write your goal, your rules and the facts. You don't need to tell the AI how to think.
+
+People used to add "think step by step" to a question. OpenAI says that this [may not help a reasoning model](https://developers.openai.com/api/docs/guides/reasoning-best-practices), and can sometimes make the answer worse. The model already works in steps.
+
+You can copy this example and change the details:
+
+> Plan a two-day trip to Rome for two adults and a child of six. Our budget is 400 euros without the hotel. We don't want to walk more than 5 km a day. Give me a table with times and prices. Write "not sure" next to each price that I must check.
+
+It has a goal, three limits and a clear form for the answer. You can find more advice in our [11 tips for better answers](/use-ai/better-answers-from-ai/).
+
+## How can you try a reasoning model today?
+
+Take one real problem with at least three rules, such as your plan for Saturday. Ask for a quick answer first. Then start a new chat and ask the same question with thinking.
+
+Count how many of your rules each answer follows. If both follow all of them, you didn't need to wait. You can find more simple AI guides at [Thinking Gravity](/).
