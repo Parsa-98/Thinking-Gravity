@@ -194,6 +194,8 @@ You get better answers when you work with the way ChatGPT works. Each fact on th
 </table>
 </div>
 
+For more, see our [11 tips for getting better answers](/use-ai/better-answers-from-ai/), with one email improved step by step.
+
 ### My manual check before I use an answer
 
 Before I use an answer from ChatGPT, I ask three questions:
